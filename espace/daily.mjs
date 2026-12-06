@@ -158,14 +158,14 @@ function itemCard(id, index){
     item.versions.slice().reverse().map(x=>'<option value="'+x.version+'" '+(v===x?'selected':'')+'>Version '+x.version+' · '+esc(x.status)+'</option>').join('')+
     (Object.hasOwn(state().editorial,id)&&shared?'<option value="shared" '+(choice==='shared'?'selected':'')+'>Catalogue partagé · v'+currentVersion(shared).version+'</option>':'')+
     '</select></label>' : '';
-  return '<section class="mission-content card" id="content-'+esc(id)+'"><p class="eyebrow">'+esc(kindName[item.kind])+' · v'+v.version+' · '+esc(v.status)+'</p>'+
+  return '<section class="mission-content card" id="content-'+esc(id)+'"><p class="eyebrow">'+esc(id.startsWith('piano3d-youtube-')?'YouTube':kindName[item.kind])+' · v'+v.version+' · '+esc(v.status)+'</p>'+
     '<h3>'+esc(v.title)+'</h3>'+
     (item.kind==='reel'?'<p class="hint">'+esc(v.objective)+'</p>':'')+
     fields.filter(([k])=>k!=='title'&&k!=='objective').map(([key,label])=>
       '<section class="content-field" id="content-'+esc(id)+'-'+key+'"><h4>'+esc(label)+'</h4><div class="script">'+esc(fill(key==='durationSeconds'?v[key]+' s':v[key]||'À compléter'))+'</div>'+
         (key==='description'?'<div class="actions">'+action('Copier la description','copy-content',id+'|description')+'</div>':'')+
       '</section>').join('')+
-    '<div class="actions">'+action(item.kind==='reel'?'Copier le texte à dire':'Copier le texte','copy-content',id+'|'+(item.kind==='reel'?'spoken':'text'))+'</div>'+
+    '<div class="actions">'+action(id.startsWith('piano3d-youtube-')?'Copier le plan':item.kind==='reel'?'Copier le texte à dire':'Copier le texte','copy-content',id+'|'+(item.kind==='reel'?'spoken':'text'))+'</div>'+
     context+
     '<details><summary>Versions et édition</summary><p class="hint">'+esc(v.objective)+' · '+esc(item.id)+'</p>'+
     (isCurrent?'<label class="field">Statut du contenu<select data-editorial-status="'+esc(id)+'">'+
@@ -255,6 +255,7 @@ function parcoursView() {
     '<div class="row"><span class="chip">Jour '+n+'</span><a class="quiet" href="#jour-'+n+'">Toutes les missions</a></div>'+
     '<div class="actions">'+(reel?'<a class="btn primary" href="#jour-'+n+'-reel">'+icon('video')+' Reel</a>':'')+
     (story?'<a class="btn" href="#jour-'+n+'-story">'+icon('story')+' Stories</a>':'')+'</div>'+
+    (c.id===bundled.id?'<details'+([4,9,13].includes(n)?' open':'')+'><summary>▶ YouTube · 3 vidéos de 20 min</summary>'+[4,9,13].map((day,i)=>{const id='piano3d-youtube-0'+(i+1);const item=getItem(id);return item?'<details'+(day===n?' open':'')+'><summary>J'+day+' · '+esc(currentVersion(item).title)+'</summary>'+itemCard(id,i)+'</details>':'';}).join('')+'</details>':'')+
     '<details><summary>Choisir la date de démarrage</summary><form id="start-date-form"><label class="field">Date de démarrage'+
     '<input type="date" name="start" min="2000-01-01" max="2099-12-31" required value="'+esc(r.start||localDate())+'"></label>'+
     '<button class="btn primary" type="submit">Enregistrer la date</button></form></details>'+
