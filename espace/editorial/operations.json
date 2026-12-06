@@ -18,7 +18,7 @@
           "links": [
             "instagram"
           ],
-          "message": "Merci pour ton message ! Le choix des notes ou le rythme : lequel te bloque sans partition ?"
+          "message": "Merci pour ton message ! Tu peux me préciser ce que tu aimerais réussir au piano ?"
         },
         {
           "kind": "welcome",
@@ -52,7 +52,7 @@
             "notifications",
             "profile"
           ],
-          "message": "Le choix des notes ou le rythme : lequel te bloque sans partition ?"
+          "message": "Merci pour ton retour ! Qu’est-ce qui te pose le plus de difficulté dans ce que tu viens de voir ?"
         },
         {
           "kind": "followup",
@@ -120,7 +120,7 @@
           "links": [
             "instagram"
           ],
-          "message": "Merci pour ton message ! Quel refrain aimerais-tu accompagner dans trois mois ?"
+          "message": "Merci pour ton message ! Tu peux me préciser ce que tu aimerais réussir au piano ?"
         },
         {
           "kind": "welcome",
@@ -154,7 +154,7 @@
             "notifications",
             "profile"
           ],
-          "message": "Quel refrain aimerais-tu accompagner dans trois mois ?"
+          "message": "Merci pour ton retour ! Qu’est-ce qui te pose le plus de difficulté dans ce que tu viens de voir ?"
         },
         {
           "kind": "followup",
@@ -175,7 +175,7 @@
         },
         {
           "kind": "reel",
-          "title": "Reel · Objectif piano concret",
+          "title": "Reel · Écoute active",
           "steps": [
             "Prépare la démonstration et filme un essai. Vérifie le son avant publication."
           ],
@@ -190,7 +190,7 @@
         },
         {
           "kind": "story",
-          "title": "Story · Objectif piano concret",
+          "title": "Story · Écoute active",
           "steps": [
             "Utilise un seul écran si tu manques de temps. La publication reste manuelle."
           ],
@@ -222,7 +222,7 @@
           "links": [
             "instagram"
           ],
-          "message": "Merci pour ton message ! Tu bloques pour démarrer ou pour inventer une réponse ?"
+          "message": "Merci pour ton message ! Tu peux me préciser ce que tu aimerais réussir au piano ?"
         },
         {
           "kind": "welcome",
@@ -256,7 +256,7 @@
             "notifications",
             "profile"
           ],
-          "message": "Tu bloques pour démarrer ou pour inventer une réponse ?"
+          "message": "Merci pour ton retour ! Qu’est-ce qui te pose le plus de difficulté dans ce que tu viens de voir ?"
         },
         {
           "kind": "followup",
@@ -324,7 +324,7 @@
           "links": [
             "instagram"
           ],
-          "message": "Merci pour ton message ! Tu veux essayer la différence majeur/mineur au clavier ?"
+          "message": "Merci pour ton message ! Tu peux me préciser ce que tu aimerais réussir au piano ?"
         },
         {
           "kind": "welcome",
@@ -358,7 +358,7 @@
             "notifications",
             "profile"
           ],
-          "message": "Tu veux essayer la différence majeur/mineur au clavier ?"
+          "message": "Merci pour ton retour ! Qu’est-ce qui te pose le plus de difficulté dans ce que tu viens de voir ?"
         },
         {
           "kind": "followup",
@@ -379,7 +379,7 @@
         },
         {
           "kind": "reel",
-          "title": "Reel · Accords majeur et mineur",
+          "title": "Reel · Septième majeure",
           "steps": [
             "Prépare la démonstration et filme un essai. Vérifie le son avant publication."
           ],
@@ -394,7 +394,7 @@
         },
         {
           "kind": "story",
-          "title": "Story · Accords majeur et mineur",
+          "title": "Story · Septième majeure",
           "steps": [
             "Utilise un seul écran si tu manques de temps. La publication reste manuelle."
           ],
@@ -426,7 +426,7 @@
           "links": [
             "instagram"
           ],
-          "message": "Merci pour ton message ! À quel changement précis tes deux mains se perdent ?"
+          "message": "Merci pour ton message ! Tu peux me préciser ce que tu aimerais réussir au piano ?"
         },
         {
           "kind": "welcome",
@@ -460,7 +460,7 @@
             "notifications",
             "profile"
           ],
-          "message": "À quel changement précis tes deux mains se perdent ?"
+          "message": "Merci pour ton retour ! Qu’est-ce qui te pose le plus de difficulté dans ce que tu viens de voir ?"
         },
         {
           "kind": "followup",
@@ -481,7 +481,7 @@
         },
         {
           "kind": "reel",
-          "title": "Reel · Coordination des mains",
+          "title": "Reel · Septième mineure",
           "steps": [
             "Prépare la démonstration et filme un essai. Vérifie le son avant publication."
           ],
@@ -496,7 +496,7 @@
         },
         {
           "kind": "story",
-          "title": "Story · Coordination des mains",
+          "title": "Story · Septième mineure",
           "steps": [
             "Utilise un seul écran si tu manques de temps. La publication reste manuelle."
           ],
@@ -528,7 +528,7 @@
           "links": [
             "instagram"
           ],
-          "message": "Merci pour ton message ! Tu veux un exercice à tenter seul ou un programme guidé ?"
+          "message": "Merci pour ton message ! Tu peux me préciser ce que tu aimerais réussir au piano ?"
         },
         {
           "kind": "welcome",
@@ -562,7 +562,7 @@
             "notifications",
             "profile"
           ],
-          "message": "Tu veux un exercice à tenter seul ou un programme guidé ?"
+          "message": "Merci pour ton retour ! Qu’est-ce qui te pose le plus de difficulté dans ce que tu viens de voir ?"
         },
         {
           "kind": "followup",
@@ -583,7 +583,7 @@
         },
         {
           "kind": "reel",
-          "title": "Reel · Suivi personnalisé",
+          "title": "Reel · Accord diminué",
           "steps": [
             "Prépare la démonstration et filme un essai. Vérifie le son avant publication."
           ],
@@ -598,7 +598,7 @@
         },
         {
           "kind": "story",
-          "title": "Story · Suivi personnalisé",
+          "title": "Story · Accord diminué",
           "steps": [
             "Utilise un seul écran si tu manques de temps. La publication reste manuelle."
           ],
@@ -630,7 +630,7 @@
           "links": [
             "instagram"
           ],
-          "message": "Merci pour ton message ! Quel créneau serait réaliste cette semaine ?"
+          "message": "Merci pour ton message ! Tu peux me préciser ce que tu aimerais réussir au piano ?"
         },
         {
           "kind": "welcome",
@@ -664,7 +664,7 @@
             "notifications",
             "profile"
           ],
-          "message": "Quel créneau serait réaliste cette semaine ?"
+          "message": "Merci pour ton retour ! Qu’est-ce qui te pose le plus de difficulté dans ce que tu viens de voir ?"
         },
         {
           "kind": "followup",
@@ -685,7 +685,7 @@
         },
         {
           "kind": "reel",
-          "title": "Reel · Temps pour jouer",
+          "title": "Reel · Fluidité",
           "steps": [
             "Prépare la démonstration et filme un essai. Vérifie le son avant publication."
           ],
@@ -700,7 +700,7 @@
         },
         {
           "kind": "story",
-          "title": "Story · Temps pour jouer",
+          "title": "Story · Fluidité",
           "steps": [
             "Utilise un seul écran si tu manques de temps. La publication reste manuelle."
           ],
@@ -732,7 +732,7 @@
           "links": [
             "instagram"
           ],
-          "message": "Merci pour ton message ! Tu perds la suite des basses ou le rythme ?"
+          "message": "Merci pour ton message ! Tu peux me préciser ce que tu aimerais réussir au piano ?"
         },
         {
           "kind": "welcome",
@@ -766,7 +766,7 @@
             "notifications",
             "profile"
           ],
-          "message": "Tu perds la suite des basses ou le rythme ?"
+          "message": "Merci pour ton retour ! Qu’est-ce qui te pose le plus de difficulté dans ce que tu viens de voir ?"
         },
         {
           "kind": "followup",
@@ -833,7 +833,7 @@
           "links": [
             "instagram"
           ],
-          "message": "Merci pour ton message ! Quelle chanson voudrais-tu accompagner à ta manière ?"
+          "message": "Merci pour ton message ! Tu peux me préciser ce que tu aimerais réussir au piano ?"
         },
         {
           "kind": "welcome",
@@ -867,7 +867,7 @@
             "notifications",
             "profile"
           ],
-          "message": "Quelle chanson voudrais-tu accompagner à ta manière ?"
+          "message": "Merci pour ton retour ! Qu’est-ce qui te pose le plus de difficulté dans ce que tu viens de voir ?"
         },
         {
           "kind": "followup",
@@ -888,7 +888,7 @@
         },
         {
           "kind": "reel",
-          "title": "Reel · Accompagnement choisi",
+          "title": "Reel · Accents rythmiques",
           "steps": [
             "Prépare la démonstration et filme un essai. Vérifie le son avant publication."
           ],
@@ -903,7 +903,7 @@
         },
         {
           "kind": "story",
-          "title": "Story · Accompagnement choisi",
+          "title": "Story · Accents rythmiques",
           "steps": [
             "Utilise un seul écran si tu manques de temps. La publication reste manuelle."
           ],
@@ -935,7 +935,7 @@
           "links": [
             "instagram"
           ],
-          "message": "Merci pour ton message ! Quelles trois notes veux-tu retrouver à l’oreille ?"
+          "message": "Merci pour ton message ! Tu peux me préciser ce que tu aimerais réussir au piano ?"
         },
         {
           "kind": "welcome",
@@ -969,7 +969,7 @@
             "notifications",
             "profile"
           ],
-          "message": "Quelles trois notes veux-tu retrouver à l’oreille ?"
+          "message": "Merci pour ton retour ! Qu’est-ce qui te pose le plus de difficulté dans ce que tu viens de voir ?"
         },
         {
           "kind": "followup",
@@ -990,7 +990,7 @@
         },
         {
           "kind": "reel",
-          "title": "Reel · Jouer à l’oreille",
+          "title": "Reel · Simplifier un morceau",
           "steps": [
             "Prépare la démonstration et filme un essai. Vérifie le son avant publication."
           ],
@@ -1005,7 +1005,7 @@
         },
         {
           "kind": "story",
-          "title": "Story · Jouer à l’oreille",
+          "title": "Story · Simplifier un morceau",
           "steps": [
             "Utilise un seul écran si tu manques de temps. La publication reste manuelle."
           ],
@@ -1037,7 +1037,7 @@
           "links": [
             "instagram"
           ],
-          "message": "Merci pour ton message ! Tu veux essayer un premier exercice seul ou en parler ?"
+          "message": "Merci pour ton message ! Tu peux me préciser ce que tu aimerais réussir au piano ?"
         },
         {
           "kind": "welcome",
@@ -1071,7 +1071,7 @@
             "notifications",
             "profile"
           ],
-          "message": "Tu veux essayer un premier exercice seul ou en parler ?"
+          "message": "Merci pour ton retour ! Qu’est-ce qui te pose le plus de difficulté dans ce que tu viens de voir ?"
         },
         {
           "kind": "followup",
@@ -1139,7 +1139,7 @@
           "links": [
             "instagram"
           ],
-          "message": "Merci pour ton message ! Où es-tu obligé de recommencer ton morceau ?"
+          "message": "Merci pour ton message ! Tu peux me préciser ce que tu aimerais réussir au piano ?"
         },
         {
           "kind": "welcome",
@@ -1173,7 +1173,7 @@
             "notifications",
             "profile"
           ],
-          "message": "Où es-tu obligé de recommencer ton morceau ?"
+          "message": "Merci pour ton retour ! Qu’est-ce qui te pose le plus de difficulté dans ce que tu viens de voir ?"
         },
         {
           "kind": "followup",
@@ -1194,7 +1194,7 @@
         },
         {
           "kind": "reel",
-          "title": "Reel · Isoler une transition",
+          "title": "Reel · Partition et accords",
           "steps": [
             "Prépare la démonstration et filme un essai. Vérifie le son avant publication."
           ],
@@ -1209,7 +1209,7 @@
         },
         {
           "kind": "story",
-          "title": "Story · Isoler une transition",
+          "title": "Story · Partition et accords",
           "steps": [
             "Utilise un seul écran si tu manques de temps. La publication reste manuelle."
           ],
@@ -1241,7 +1241,7 @@
           "links": [
             "instagram"
           ],
-          "message": "Merci pour ton message ! Tu voudrais mieux entendre ton rythme ou ta mélodie ?"
+          "message": "Merci pour ton message ! Tu peux me préciser ce que tu aimerais réussir au piano ?"
         },
         {
           "kind": "welcome",
@@ -1275,7 +1275,7 @@
             "notifications",
             "profile"
           ],
-          "message": "Tu voudrais mieux entendre ton rythme ou ta mélodie ?"
+          "message": "Merci pour ton retour ! Qu’est-ce qui te pose le plus de difficulté dans ce que tu viens de voir ?"
         },
         {
           "kind": "followup",
@@ -1295,7 +1295,7 @@
         },
         {
           "kind": "reel",
-          "title": "Reel · Écoute ciblée",
+          "title": "Reel · Coordination",
           "steps": [
             "Prépare la démonstration et filme un essai. Vérifie le son avant publication."
           ],
@@ -1310,7 +1310,7 @@
         },
         {
           "kind": "story",
-          "title": "Story · Écoute ciblée",
+          "title": "Story · Coordination",
           "steps": [
             "Utilise un seul écran si tu manques de temps. La publication reste manuelle."
           ],
@@ -1342,7 +1342,7 @@
           "links": [
             "instagram"
           ],
-          "message": "Merci pour ton message ! Tu veux comprendre les accords ou être guidé avec tes morceaux ?"
+          "message": "Merci pour ton message ! Tu peux me préciser ce que tu aimerais réussir au piano ?"
         },
         {
           "kind": "welcome",
@@ -1376,7 +1376,7 @@
             "notifications",
             "profile"
           ],
-          "message": "Tu veux comprendre les accords ou être guidé avec tes morceaux ?"
+          "message": "Merci pour ton retour ! Qu’est-ce qui te pose le plus de difficulté dans ce que tu viens de voir ?"
         },
         {
           "kind": "followup",
@@ -1397,7 +1397,7 @@
         },
         {
           "kind": "reel",
-          "title": "Reel · Deux parcours",
+          "title": "Reel · Diagnostic improvisation",
           "steps": [
             "Prépare la démonstration et filme un essai. Vérifie le son avant publication."
           ],
@@ -1412,7 +1412,7 @@
         },
         {
           "kind": "story",
-          "title": "Story · Deux parcours",
+          "title": "Story · Diagnostic improvisation",
           "steps": [
             "Utilise un seul écran si tu manques de temps. La publication reste manuelle."
           ],
@@ -1444,7 +1444,7 @@
           "links": [
             "instagram"
           ],
-          "message": "Merci pour ton message ! Qu’aimerais-tu jouer plus librement maintenant ?"
+          "message": "Merci pour ton message ! Tu peux me préciser ce que tu aimerais réussir au piano ?"
         },
         {
           "kind": "welcome",
@@ -1478,7 +1478,7 @@
             "notifications",
             "profile"
           ],
-          "message": "Qu’aimerais-tu jouer plus librement maintenant ?"
+          "message": "Merci pour ton retour ! Qu’est-ce qui te pose le plus de difficulté dans ce que tu viens de voir ?"
         },
         {
           "kind": "followup",
@@ -1498,7 +1498,7 @@
         },
         {
           "kind": "reel",
-          "title": "Reel · Bilan de campagne",
+          "title": "Reel · Accompagnement",
           "steps": [
             "Prépare la démonstration et filme un essai. Vérifie le son avant publication."
           ],
@@ -1513,7 +1513,7 @@
         },
         {
           "kind": "story",
-          "title": "Story · Bilan de campagne",
+          "title": "Story · Accompagnement",
           "steps": [
             "Utilise un seul écran si tu manques de temps. La publication reste manuelle."
           ],
