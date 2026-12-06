@@ -160,6 +160,7 @@ function itemCard(id, index){
     '</select></label>' : '';
   return '<section class="mission-content card" id="content-'+esc(id)+'"><p class="eyebrow">'+esc(kindName[item.kind])+' · v'+v.version+' · '+esc(v.status)+'</p>'+
     '<h3>'+esc(v.title)+'</h3>'+
+    (item.kind==='reel'?'<p class="hint">'+esc(v.objective)+'</p>':'')+
     fields.filter(([k])=>k!=='title'&&k!=='objective').map(([key,label])=>
       '<section class="content-field" id="content-'+esc(id)+'-'+key+'"><h4>'+esc(label)+'</h4><div class="script">'+esc(fill(key==='durationSeconds'?v[key]+' s':v[key]||'À compléter'))+'</div>'+
         (key==='description'?'<div class="actions">'+action('Copier la description','copy-content',id+'|description')+'</div>':'')+
