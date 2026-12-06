@@ -780,6 +780,60 @@
           "cta": "Découvre la présentation dans ma bio et réserve un appel si l’accompagnement te correspond."
         }
       ]
+    },
+    {
+      "id": "piano3d-youtube-01",
+      "kind": "reel",
+      "versions": [
+        {
+          "version": 1,
+          "status": "brouillon",
+          "title": "Apprendre le piano seul à l’âge adulte : par où commencer ?",
+          "objective": "J4 · Acquisition — apprendre le piano, apprendre le piano seul, piano adulte. Miniature : PAR OÙ COMMENCER ?",
+          "hook": "0:00–1:00 · Accroche et promesse : à qui s’adresse la vidéo.",
+          "development": "1:00–4:00 · Diagnostic des difficultés de l’adulte autodidacte.\n4:00–8:00 · Présenter ton approche et ses priorités.\n8:00–14:00 · Démonstrations de ton choix.\n14:00–17:00 · Organiser une progression réaliste.\n17:00–19:00 · Synthèse et prochaine étape.\n19:00–20:00 · CTA.",
+          "demonstration": "Choisis librement les morceaux, exercices et exemples. Prévoir un contraste avant/après.",
+          "durationSeconds": 1200,
+          "description": "Apprendre le piano seul à l’âge adulte : comment organiser son apprentissage et devenir plus autonome ? Découvre mon accompagnement Piano 3D : {vsl}",
+          "cta": "Vers 10 min : demander en commentaire depuis combien de temps la personne joue. Fin : découvrir la présentation Piano 3D à 497 € : {vsl}."
+        }
+      ]
+    },
+    {
+      "id": "piano3d-youtube-02",
+      "kind": "reel",
+      "versions": [
+        {
+          "version": 1,
+          "status": "brouillon",
+          "title": "Les accords au piano pour débutants : comprendre et jouer sans partition",
+          "objective": "J9 · Expertise — accords piano débutant, apprendre les accords au piano, construire un accord piano. Miniature : COMPRENDS LES ACCORDS",
+          "hook": "0:00–1:00 · Faire entendre le résultat et annoncer la promesse.",
+          "development": "1:00–4:00 · Expliquer le problème auquel répondent les accords.\n4:00–9:00 · Première partie pédagogique, à ta façon.\n9:00–14:00 · Deuxième partie : application musicale.\n14:00–17:00 · Exercice guidé de ton choix.\n17:00–19:00 · Synthèse et suite logique.\n19:00–20:00 · CTA.",
+          "demonstration": "Choisis toi-même les accords, morceaux, exercices et niveau de détail. Alterner explication et clavier.",
+          "durationSeconds": 1200,
+          "description": "Comprendre les accords au piano pour débuter et gagner en autonomie. Formation gratuite Accord Éclair : {freebie}",
+          "cta": "Vers 10 min : inviter à essayer et à poser une question. Fin : proposer Accord Éclair, lien en description : {freebie}."
+        }
+      ]
+    },
+    {
+      "id": "piano3d-youtube-03",
+      "kind": "reel",
+      "versions": [
+        {
+          "version": 1,
+          "status": "brouillon",
+          "title": "Comment apprendre le piano sans solfège ? La méthode pour devenir autonome",
+          "objective": "J13 · Conversion — apprendre le piano sans solfège, méthode pour apprendre le piano, jouer du piano sans partition. Miniature : JOUE SANS PARTITION",
+          "hook": "0:00–1:00 · Poser le problème et préciser que comprendre la musique ne signifie pas rejeter le solfège.",
+          "development": "1:00–4:00 · Clarifier les objectifs et les idées reçues.\n4:00–9:00 · Présenter les dimensions de ta méthode.\n9:00–14:00 · Démonstrations libres.\n14:00–17:00 · Montrer comment adapter la progression à un élève.\n17:00–19:00 · Expliquer à qui convient un suivi personnalisé.\n19:00–20:00 · CTA.",
+          "demonstration": "Choisis tes propres exemples et démonstrations, sans script imposé.",
+          "durationSeconds": 1200,
+          "description": "Comment apprendre le piano sans solfège compliqué et développer son autonomie ? Présentation de Piano 3D, trois mois de suivi à 497 € : {vsl}",
+          "cta": "Fin : découvrir la présentation à 497 €, puis réserver un appel si le suivi correspond à son objectif : {vsl} · {call}."
+        }
+      ]
     }
   ]
 }
