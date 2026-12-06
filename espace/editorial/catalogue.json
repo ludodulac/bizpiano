@@ -16,6 +16,18 @@
           "durationSeconds": 58,
           "description": "Une basse et trois notes. Le premier pas vers le jeu libre n’est pas de tout réinventer, mais de savoir ce que tu peux garder.",
           "cta": "Écris LIBRE et dis-moi : c’est le choix des notes ou le rythme qui bloque ?"
+        },
+        {
+          "version": 2,
+          "status": "tourné",
+          "title": "Et si tu apprenais le piano de la mauvaise façon ?",
+          "objective": "Harmonie : notes communes et renversements ; autonomie",
+          "hook": "Imagine quelqu’un qui apprend l’anglais en mémorisant des phrases entières, mais qui serait incapable de construire une seule phrase par lui-même.",
+          "development": "Eh bien, c’est exactement ce qui arrive à beaucoup de personnes qui apprennent le piano. Elles apprennent un morceau, puis un deuxième, puis un troisième. Mais chaque fois qu’elles veulent jouer quelque chose de nouveau, elles ont l’impression de repartir de zéro. Pourquoi ? Parce qu’elles ont appris à reproduire de la musique, mais pas forcément à comprendre comment elle fonctionne. Je vais te donner un exemple très concret. Imagine que tu veuilles enchaîner Do majeur et Sol majeur. Ces deux accords ont une note en commun : le Sol. Alors pourquoi déplacer toute ta main ? Je garde mon Sol et je déplace mes deux autres doigts. Écoute la différence. Ce que tu viens d’apprendre, tu peux le réutiliser dans énormément de morceaux. C’est la différence entre apprendre un morceau et acquérir une compétence musicale.",
+          "demonstration": "Do–Mi–Sol puis Sol–Si–Ré ; comparer avec Do–Mi–Sol puis Si–Ré–Sol. Vidéo déjà tournée le 6 décembre.",
+          "durationSeconds": 85,
+          "description": "Tu apprends des morceaux mais tu ne te sens toujours pas autonome ? Et si le problème venait de ta façon d’apprendre ?",
+          "cta": "Envie de jouer plus librement ? Viens m’en parler en MP."
         }
       ]
     },
@@ -30,6 +42,14 @@
           "title": "Story · À partir de quand joues-tu vraiment sans partition ?",
           "text": "Écran 1 — « Ton morceau préféré, tu peux en jouer un bout sans la partition ? » Sondage : « Oui, un peu » / « Je bloque ».\n\nÉcran 2 — « J’ai gardé les trois mêmes notes. Écoute ce qui change quand je les mets dans un autre ordre. » Filmer les deux phrases.\n\nÉcran 3 — « Réponds LIBRE et raconte-moi ce que tes mains font quand tu fermes la partition. »",
           "cta": "Écris LIBRE et dis-moi : c’est le choix des notes ou le rythme qui bloque ?"
+        },
+        {
+          "version": 2,
+          "status": "brouillon",
+          "title": "Story · Et si tu apprenais le piano de la mauvaise façon ?",
+          "objective": "Harmonie : notes communes et renversements ; autonomie",
+          "text": "Arrives-tu à jouer sans partition ni tutoriel ? Sondage Oui / Pas encore. Puis boîte à questions : que voudrais-tu jouer dans trois mois ?",
+          "cta": "Réponds à la boîte à questions."
         }
       ]
     },
@@ -80,6 +100,18 @@
           "durationSeconds": 54,
           "description": "Une question, une réponse et deux secondes d’espace. L’improvisation commence par un choix qu’on peut entendre.",
           "cta": "Écris DEUX NOTES si tu sais déjà jouer des morceaux mais que tu bloques dès qu’il faut improviser."
+        },
+        {
+          "version": 2,
+          "status": "brouillon",
+          "title": "Tu crois que tu n’as pas le sens du rythme ?",
+          "objective": "Rythme : distinguer pulsation et rythme ; lever une croyance",
+          "hook": "Tu crois que tu n’as aucun sens du rythme ? Alors explique-moi comment tu fais pour marcher !",
+          "development": "Quand tu marches, tes pas créent une pulsation. Quand tu parles, tes syllabes ne tombent pas toutes au même moment. La musique fonctionne un peu comme ça. Je vais garder quatre pas réguliers et dire une phrase par-dessus. Maintenant je fais la même chose au piano : ma main gauche garde la pulsation, ma droite joue le rythme de la phrase. Si tu bloques, enlève les notes et frappe simplement le rythme sur tes genoux. Puis remets une seule note. Tu n’as pas besoin de tout gérer en même temps.",
+          "demonstration": "Marcher quatre temps, dire « je veux jouer du piano », frapper les syllabes, puis jouer Do grave régulier et le rythme sur Mi.",
+          "durationSeconds": 65,
+          "description": "Le rythme commence bien avant le clavier. Essaie cet exercice !",
+          "cta": "Dis-moi en commentaire : est-ce la pulsation ou la coordination qui te pose problème ?"
         }
       ]
     },
@@ -94,6 +126,14 @@
           "title": "Story · Improviser avec deux notes et du silence",
           "text": "Écran 1 — « Est-ce que le silence te gêne quand tu improvises ? » Sondage : « Un peu » / « Non, ça m’aide ».\n\nÉcran 2 — « À toi de répondre : je joue mi–sol et je te laisse deux temps. » Filmer la question sans jouer la réponse.\n\nÉcran 3 — « Tu veux être guidé ? Réponds DEUX NOTES et dis-moi à quel moment tu te perds. »",
           "cta": "Écris DEUX NOTES si tu sais déjà jouer des morceaux mais que tu bloques dès qu’il faut improviser."
+        },
+        {
+          "version": 2,
+          "status": "brouillon",
+          "title": "Story · Tu crois que tu n’as pas le sens du rythme ?",
+          "objective": "Rythme : distinguer pulsation et rythme ; lever une croyance",
+          "text": "Sondage : tu perds le rythme quand tu ajoutes la deuxième main ? Oui / Non. Montre quatre pulsations et invite à les reproduire.",
+          "cta": "Réponds au sondage ou au quiz."
         }
       ]
     },
@@ -240,6 +280,18 @@
           "durationSeconds": 62,
           "description": "Teste la pulsation, l’ordre des basses, puis un autre rythme. Aucun de ces tests ne te colle une étiquette.",
           "cta": "Écris NIVEAU et dis-moi à laquelle des trois étapes tu t’arrêtes."
+        },
+        {
+          "version": 2,
+          "status": "brouillon",
+          "title": "Et si tu apprenais ton morceau sur une feuille blanche ?",
+          "objective": "Structure : cartographier les parties et les répétitions",
+          "hook": "Avant de chercher les notes de ton prochain morceau, prends une feuille blanche.",
+          "development": "Écoute ton morceau une première fois sans toucher le clavier. Note simplement ce que tu entends : une introduction, un couplet, un refrain, un passage différent. Pas besoin de connaître les termes techniques. Maintenant écoute encore et entoure les parties qui reviennent. Si ton refrain apparaît trois fois, tu n’as pas trois refrains différents à apprendre ! Ensuite seulement, regarde les accords ou la partition. Tu sais déjà où tu vas. C’est la première dimension de ma méthode : la structure.",
+          "demonstration": "Dessiner Intro–A–B–A–B–C–B ; colorier les répétitions ; jouer un motif original A puis B.",
+          "durationSeconds": 65,
+          "description": "Une feuille, une écoute, et ton morceau devient beaucoup moins intimidant.",
+          "cta": "Enregistre cette méthode pour ton prochain morceau."
         }
       ]
     },
@@ -254,6 +306,14 @@
           "title": "Story · Arrête de mesurer ton niveau avec une étiquette",
           "text": "Écran 1 — « Tu tiens une petite grille avec les accords écrits ? » Sondage : « Oui » / « Pas encore ».\n\nÉcran 2 — « Retourne la feuille et retrouve seulement les basses. » Jouer l’exemple avec do–sol–la–fa.\n\nÉcran 3 — « Réponds NIVEAU et dis-moi ce qui change quand la feuille n’est plus là. »",
           "cta": "Écris NIVEAU et dis-moi à laquelle des trois étapes tu t’arrêtes."
+        },
+        {
+          "version": 2,
+          "status": "brouillon",
+          "title": "Story · Et si tu apprenais ton morceau sur une feuille blanche ?",
+          "objective": "Structure : cartographier les parties et les répétitions",
+          "text": "Photo de la feuille : reconnais-tu les parties de tes morceaux ? Sondage Oui / Pas vraiment.",
+          "cta": "Réponds au sondage ou au quiz."
         }
       ]
     },
@@ -336,6 +396,18 @@
           "durationSeconds": 57,
           "description": "Commence avec deux notes. Sitôt que tu déplaces un silence et que tu entends l’effet, tu fais déjà un choix musical.",
           "cta": "Écris DÉBUT si tu veux une première piste pour jouer librement à ton niveau."
+        },
+        {
+          "version": 2,
+          "status": "brouillon",
+          "title": "C’est quoi ce symbole bizarre Do/Mi ?",
+          "objective": "Harmonie : comprendre les accords avec basse indiquée",
+          "hook": "Tu vois Do/Mi sur une grille et tu crois que tu dois apprendre un nouvel accord ?",
+          "development": "Le premier nom te donne l’accord : Do majeur. Le deuxième te donne la note qui doit être la plus grave : Mi. Je garde donc Do, Mi, Sol à droite, et je joue Mi à gauche. Écoute maintenant pourquoi c’est utile. Je joue Do, Do/Mi, Fa : la basse monte de Do à Mi puis Fa, alors que l’accord de Do n’a pas changé entre les deux premiers. Tu peux ainsi créer un mouvement de basse sans inventer une nouvelle harmonie. La prochaine fois que tu vois une barre oblique, lis séparément l’accord et la basse.",
+          "demonstration": "Jouer Do avec basse Do, Do/Mi avec basse Mi, Fa avec basse Fa ; comparer Do–Do–Fa sans changement de basse.",
+          "durationSeconds": 60,
+          "description": "Une barre oblique, deux informations : l’accord et sa basse.",
+          "cta": "Envoie ACCORD en MP si tu veux ma formation gratuite Accord Éclair."
         }
       ]
     },
@@ -350,6 +422,14 @@
           "title": "Story · Tu n’as pas besoin d’être « prêt » pour improviser",
           "text": "Écran 1 — « Tu attends d’être meilleur avant d’improviser ? » Sondage : « Oui » / « J’essaie déjà ».\n\nÉcran 2 — « Écoute juste où je retarde le sol. Tout le reste est identique. » Montrer les deux prises.\n\nÉcran 3 — « Réponds DÉBUT si tu veux un exercice qui ne demande que deux notes. »",
           "cta": "Écris DÉBUT si tu veux une première piste pour jouer librement à ton niveau."
+        },
+        {
+          "version": 2,
+          "status": "brouillon",
+          "title": "Story · C’est quoi ce symbole bizarre Do/Mi ?",
+          "objective": "Harmonie : comprendre les accords avec basse indiquée",
+          "text": "Quiz : Do/Mi veut dire Do mineur ou Do avec Mi à la basse ? Révéler la réponse en jouant.",
+          "cta": "Réponds au sondage ou au quiz."
         }
       ]
     },
