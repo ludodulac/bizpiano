@@ -1,9 +1,11 @@
-import { METRICS, STAGES, dayNumber, localDate, newRun, openStore, validateCampaign } from './daily-store.mjs';
+import { STAGES, dayNumber, localDate, newRun, openStore, validateCampaign, resultCounts, newMilestones } from './daily-store.mjs?v=operations-2';
 
 import { STATUSES, FIELDS, validateCatalog, currentVersion, editContent, setContentStatus, resolveContent } from './editorial-model.mjs';
 
 const links = Object.freeze({
   instagram: 'https://www.instagram.com/direct/inbox/',
+  notifications: 'https://www.instagram.com/accounts/activity/',
+  profile: 'https://www.instagram.com/',
   prospects: '#prospects',
   resultats: '#resultats',
   vsl: 'https://www.ludovicdulac.com/premium-piano-3d',
@@ -11,7 +13,7 @@ const links = Object.freeze({
   call: 'https://calendly.com/ludovicpiano/rdv-gratuit',
   payment: 'https://www.ludovicdulac.com/premium-piano-3d#formulaire-accompagnement',
 });
-const labels = {instagram:'Messages Instagram', prospects:'Ouvrir Prospects', resultats:'Ouvrir Résultats', vsl:'Présentation à 497 €', freebie:'Formation gratuite', call:'Appel découverte', payment:'Paiement direct'};
+const labels = {notifications:'Activité Instagram', profile:'Ouvrir Instagram',instagram:'Messages Instagram', prospects:'Ouvrir Prospects', resultats:'Ouvrir Résultats', vsl:'Présentation à 497 €', freebie:'Formation gratuite', call:'Appel découverte', payment:'Paiement direct'};
 const esc = v => String(v ?? '').replace(/[&<>"']/g,c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const fill = v => String(v ?? '').replace(/\{(vsl|freebie|call|payment)\}/g,(_,k)=>links[k]);
 const node = document.querySelector('#view');
@@ -19,9 +21,9 @@ const notice = document.querySelector('#notice');
 const routes = new Set(['aujourdhui','parcours','prospects','resultats','ressources']);
 const oldTabs = {accueil:'aujourdhui',taches:'aujourdhui',indicateurs:'resultats',notes:'resultats',archives:'ressources'};
 const stageList = [...new Set([...STAGES, 'Qualifié', 'VSL envoyée', 'Masterclass envoyée', 'Appel réalisé'])];
-let store, bundled, catalog, missionBindings;
+let store, bundled, catalog, missionBindings, operations;
 let preview = null, selectedTask = null, activeProspect = null, messageTimer;
-let shownVersions = new Map();
+let shownVersions = new Map(), agendaDay = null;
 const state = () => store.state;
 const catalogs = () => [bundled,...state().custom];
 const campaign = () => catalogs().find(c=>c.id===state().active) || bundled;
@@ -30,7 +32,7 @@ const today = () => dayNumber(run().start);
 const shownDay = () => preview ?? today();
 const tab = () => {
   const name = location.hash.slice(1);
-  if (/^jour-(?:[1-9]|1[0-5])$/.test(name)) return 'aujourdhui';
+  if (/^jour-(?:[1-9]|1[0-5])(?:-reel|-story)?$/.test(name)) return 'aujourdhui';
   return routes.has(name) ? name : oldTabs[name] || (name ? 'ressources' : 'aujourdhui');
 };
 
@@ -62,7 +64,42 @@ const linkSet = (keys=['vsl','freebie','call','payment']) => keys.filter(k=>Obje
 const action = (label,cmd,value='',cls='') =>
   '<button type="button" class="btn '+cls+'" data-action="'+cmd+'" data-value="'+esc(value)+'">'+label+'</button>';
 const dayTasks = day => (run().done[day] || {});
-const progressFor = n => campaign().days[n-1].tasks.filter(t=>dayTasks(n)[t.id]).length;
+const TASK_KINDS=['inbox','welcome','engagement','followup','reel','story'];
+const statuses={done:['✓','Fait'],empty:['✓','Rien à traiter'],deferred:['◷','Reporté'],skipped:['–','Passé']};
+const pickedIcons={inbox:'inbox',welcome:'person',engagement:'comment',followup:'clock',reel:'video',story:'story'};
+const symbols={
+  inbox:'<path d="M4 5h16v13H4zM4 13h5l2 2h2l2-2h5"/>',
+  person:'<circle cx="10" cy="8" r="3"/><path d="M4 19c0-3 2-5 6-5s6 2 6 5M18 6v6m-3-3h6"/>',
+  comment:'<path d="M4 5h16v11H9l-5 4zM8 9h8m-8 3h6"/>',
+  clock:'<circle cx="12" cy="12" r="7"/><path d="M12 8v4l3 2"/>',
+  video:'<rect x="3" y="6" width="18" height="12" rx="3"/><path d="m10 9 5 3-5 3z"/>',
+  story:'<rect x="7" y="3" width="10" height="18" rx="2"/><path d="M10 7h4m-4 9h4"/>',
+};
+const icon=k=>'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+symbols[k]+'</svg>';
+function tasksFor(n){
+  const d=campaign().days[n-1];
+  if(campaign().id!==bundled.id)return d.tasks.map(t=>({...t,
+    kind:/reel|vidéo|filme|tourne/i.test(t.label)?'reel':/stor(y|ies)|sondage/i.test(t.label)?'story':'inbox'}));
+  const pad=String(n).padStart(2,'0');
+  return operations.days[n-1].tasks.map(t=>{
+    // Keep progress only where the new row covers the same original action.
+    // The ambiguous legacy general task and new Story stay separately archived.
+    const original={
+      inbox:/^réponds/i.test(d.tasks[0].label)?'1':null,
+      welcome:'3',followup:'4',reel:'5',
+    }[t.kind];
+    return {id:'j'+pad+'-'+t.kind,legacyId:original?'j'+pad+'-'+original:null,
+            label:t.title,kind:t.kind,essential:t.kind==='inbox'||t.kind==='welcome',op:t};
+  });
+}
+function statusFor(n,t){
+  const d=dayTasks(n), disp=run().dispositions?.[n]||{};
+  return d[t.id]?'done':disp[t.id]==='reopened'?'':disp[t.id]||(t.legacyId&&d[t.legacyId]?'done':'');
+}
+const terminal = s => ['done','empty','skipped'].includes(s);
+const selectedTasks = n => run().difficult ? tasksFor(n).filter(t=>t.essential) : tasksFor(n);
+const progressFor = n => tasksFor(n).filter(t=>terminal(statusFor(n,t))).length;
+const isFuture = n => Boolean(run().start && run().start>localDate()) || n>today();
 const amount = new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR',maximumFractionDigits:2});
 const prettyDate = iso => !iso ? '' : new Date(iso+'T12:00:00').toLocaleDateString('fr-FR',{day:'numeric',month:'short'});
 const routeTo = name => {location.hash=name;};
@@ -98,7 +135,7 @@ function getItem(id){
 }
 function missionFor(n,t){
   const c=campaign();
-  if(c.id===bundled.id) return missionBindings[t.id];
+  if(c.id===bundled.id) return t.op;
   const label=t.label.toLowerCase();
   const kinds=/reel|vidéo|filme|tourne|publie|démonstration/.test(label)?['reel','story']:
     /story|stories|sondage/.test(label)?['story']:
@@ -123,14 +160,13 @@ function itemCard(id, index){
     '</select></label>' : '';
   return '<section class="mission-content card" id="content-'+esc(id)+'"><p class="eyebrow">'+esc(kindName[item.kind])+' · v'+v.version+' · '+esc(v.status)+'</p>'+
     '<h3>'+esc(v.title)+'</h3>'+
-    (v.status==='brouillon'||v.status==='à valider'?'<p class="hint">Relis et adapte avant de publier ou d’envoyer.</p>':'')+
-    fields.filter(([k])=>k!=='title').map(([key,label])=>
+    fields.filter(([k])=>k!=='title'&&k!=='objective').map(([key,label])=>
       '<section class="content-field" id="content-'+esc(id)+'-'+key+'"><h4>'+esc(label)+'</h4><div class="script">'+esc(fill(key==='durationSeconds'?v[key]+' s':v[key]||'À compléter'))+'</div>'+
         (key==='description'?'<div class="actions">'+action('Copier la description','copy-content',id+'|description')+'</div>':'')+
       '</section>').join('')+
     '<div class="actions">'+action(item.kind==='reel'?'Copier le texte à dire':'Copier le texte','copy-content',id+'|'+(item.kind==='reel'?'spoken':'text'))+'</div>'+
     context+
-    '<details><summary>Versions et édition</summary><p class="hint">Identifiant : '+esc(item.id)+'</p>'+
+    '<details><summary>Versions et édition</summary><p class="hint">'+esc(v.objective)+' · '+esc(item.id)+'</p>'+
     (isCurrent?'<label class="field">Statut du contenu<select data-editorial-status="'+esc(id)+'">'+
       STATUSES.map(x=>'<option '+(x===last.status?'selected':'')+'>'+esc(x)+'</option>').join('')+'</select></label>':'')+
     '<form class="editor-form" data-edit-content="'+esc(id)+'">'+
@@ -141,118 +177,162 @@ function itemCard(id, index){
     '</form></details></section>';
 }
 function missionCard(n,t,allowComplete){
-  const m=missionFor(n,t);
-  const options=campaign().days[n-1].tasks;
-  const here=options.findIndex(x=>x.id===t.id);
+  const m=missionFor(n,t), status=statusFor(n,t);
+  const production=t.kind==='reel'||t.kind==='story';
   const items=m.content.map(getItem).filter(Boolean);
   const reel=items.find(i=>i.kind==='reel');
-  const story=items.find(i=>i.kind==='story');
   const jump=reel?'<div class="actions mission-jumps" aria-label="Aller directement à un support">'+
     action('Démo','jump-content',reel.id+'-demonstration')+
     action('Description','jump-content',reel.id+'-description')+
-    (story?action('Story','jump-content',story.id):'')+'</div>':'';
-  return '<section class="mission-card"><p class="eyebrow">Mission '+(here+1)+' / '+options.length+'</p>'+
-    '<h2>'+esc(t.label)+'</h2><p class="mission-steps">'+esc(m.steps)+'</p>'+
-    '<div class="actions">'+linkSet(m.links)+'</div>'+
-    jump+m.content.map(itemCard).join('')+
-    '<div class="actions mission-bottom">'+(allowComplete?action(dayTasks(n)[t.id]?'Rouvrir la mission':'Valider et passer à la suivante',
-      'finish-task',t.id,'primary'):'<p class="hint">Jour futur : les contenus sont consultables, la validation sera ouverte le jour prévu.</p>')+
-    action('Revenir aux missions','close-mission')+'</div></section>';
+    action('Modifier','edit-jump',reel.id)+'</div>':'';
+  const steps=Array.isArray(m.steps)?m.steps:[m.steps];
+  const support=production?m.content.map(itemCard).join(''):
+    m.message?'<section class="message-box"><h3>Message à adapter</h3><div class="script">'+esc(fill(m.message))+'</div>'+
+    action('Copier le message','copy-operation',t.id)+
+    (m.content.length?'<details><summary>Autres modèles et édition</summary>'+m.content.map(itemCard).join('')+'</details>':'')+
+    '</section>':m.content.map(itemCard).join('');
+  return '<section class="mission-card task-panel"><div class="task-head">'+action('‹ Missions','close-mission','','subtle')+
+    '<span class="chip">J'+n+(status?' · '+esc(statuses[status][1]):'')+'</span></div>'+
+    '<h1>'+icon(pickedIcons[t.kind]||'comment')+' '+esc(t.label)+'</h1>'+
+    (production?'':'<ul class="task-steps">'+steps.filter(Boolean).map(step=>'<li>'+esc(step)+'</li>').join('')+'</ul>'+
+      (m.max!=null?'<p class="chip">Maximum : '+esc(m.max)+' '+(m.max===1?'personne':'personnes')+'</p>':''))+
+    '<div class="actions">'+linkSet(m.links)+'</div>'+jump+support+
+    (production?'<ul class="task-steps">'+steps.filter(Boolean).map(step=>'<li>'+esc(step)+'</li>').join('')+'</ul>':'')+
+    (m.ifEmpty?'<p class="hint empty-option">'+esc(m.ifEmpty)+'</p>':'')+
+    (allowComplete?'<div class="task-dock" role="group" aria-label="Valider la mission">'+
+      action(terminal(status)?'Rouvrir':'Fait','disposition',(terminal(status)?'reset':'done')+'|'+t.id,'primary')+
+      action('Rien à traiter','disposition','empty|'+t.id)+
+      action('Reporter','disposition','deferred|'+t.id)+
+      action('Passer','disposition','skipped|'+t.id)+'</div>':
+      '<p class="hint">En préparation · validation le jour prévu</p>')+
+    '</section>';
 }
 function dayLinks(n,tasks){
-  return '<section class="card"><h2>Missions du jour</h2>'+tasks.map(t=>
-    '<div class="mission-row">'+action((dayTasks(n)[t.id]?'✓ ':'')+esc(t.label),'open-mission',t.id,
-      'wide mission-link'+(selectedTask===t.id?' selected':''))+'</div>').join('')+'</section>';
+  return '<div class="task-list" aria-label="Missions du jour">'+tasks.map(t=>{
+    const st=statusFor(n,t);
+    return action('<span class="task-icon '+esc(t.kind)+'">'+icon(pickedIcons[t.kind]||'comment')+'</span>'+
+      '<span class="task-name">'+esc(t.label)+'</span><span class="task-state" '+(st?'data-state="'+st+'"':'')+'>'+
+      (st?'<span aria-hidden="true">'+statuses[st][0]+'</span><span class="sr-only">'+statuses[st][1]+'</span>':'<span aria-hidden="true">›</span>')+'</span>',
+      'open-mission',t.id,'task-line');
+  }).join('')+'</div>';
 }
 function todayView() {
-  const r=run(), n=shownDay(), d=campaign().days[n-1];
-  const selected=r.difficult ? d.tasks.filter(t=>t.essential) : d.tasks;
-  const count=selected.filter(t=>dayTasks(n)[t.id]).length;
-  const next=selected.find(t=>!dayTasks(n)[t.id]);
-  const opened=d.tasks.find(t=>t.id===selectedTask);
-  const actual=n===today(), upcoming=n>today(), ending=r.start && dayNumber(r.start)>=15 && actual;
-  const reduced=r.difficult?'mode léger':'environ '+esc(d.minutes)+' min';
-  return '<p class="eyebrow">'+esc(campaign().title)+'</p><h1>'+(actual&&preview===null?'Aujourd’hui':'Jour '+n)+'</h1>'+
-    '<div class="bar"><span class="hint">Jour '+n+' / 15 · '+reduced+'</span><span class="chip">'+count+' / '+selected.length+' faites</span>'+
-    '<progress aria-label="Progression du jour" value="'+count+'" max="'+selected.length+'"></progress></div>'+
-    (preview!==null?'<p class="hint"><a href="#aujourdhui" data-action="back-today">Revenir à aujourd’hui</a> · '+esc(d.title)+'</p>':'')+
-    (!opened?'<section class="hero"><p class="eyebrow">'+(next?(upcoming?'À venir':'Une chose maintenant'):'Terminé pour ce mode')+'</p>'+
-    '<h2>'+esc(next?.label || 'Tu peux t’arrêter là.')+'</h2><p class="hint">'+esc(d.title)+'</p>'+
-    (next?(!r.start&&n===1?action('Commencer cette campagne','start-campaign',next.id,'primary wide'):
-      action('Ouvrir la mission','open-mission',next.id,'primary wide')):ending?'<a class="btn primary wide" href="#resultats">Faire le bilan</a>':'<a class="btn wide" href="#parcours">Voir les autres jours</a>')+
-    '</section>':'')+
-    '<div class="row"><label class="toggle"><input type="checkbox" id="difficult" '+(r.difficult?'checked':'')+'> Journée difficile</label><a class="quiet" href="#parcours">Voir les 15 jours</a></div>'+
-    (opened?missionCard(n,opened,!upcoming):'')+
-    dayLinks(n,selected)+(r.difficult?'<details><summary>Voir aussi les missions facultatives</summary>'+dayLinks(n,d.tasks.filter(t=>!t.essential))+'</details>':'');
+  const r=run(), n=shownDay(), all=tasksFor(n), selected=selectedTasks(n);
+  const opened=all.find(t=>t.id===selectedTask);
+  if(opened)return missionCard(n,opened,!isFuture(n));
+  const count=selected.filter(t=>terminal(statusFor(n,t))).length;
+  const previous=Object.keys(dayTasks(n)).filter(k=>/^j\d\d-[1-5]$/.test(k)&&dayTasks(n)[k]).length;
+  const quietDay=['inbox','welcome','engagement','followup'].every(k=>{
+    const t=all.find(x=>x.kind===k);
+    return t&&statusFor(n,t)==='empty';
+  });
+  return '<div class="work-head"><div><p class="eyebrow">'+(isFuture(n)?'À venir':'Campagne Instagram')+'</p><h1>'+
+    (preview===null?'Aujourd’hui':'Jour '+n)+'</h1></div><span class="chip">J'+n+'/15</span></div>'+
+    '<div class="bar"><progress aria-label="Progression du jour" value="'+count+'" max="'+selected.length+'"></progress>'+
+    '<span class="chip">'+count+'/'+selected.length+' traitées</span></div>'+
+    '<div class="row"><label class="toggle"><input type="checkbox" id="difficult" '+(r.difficult?'checked':'')+'> Essentiel</label>'+
+    (preview!==null?'<a class="quiet" href="#aujourdhui" data-action="back-today">Aujourd’hui</a>':'')+'</div>'+
+    dayLinks(n,selected)+(r.difficult?'<details><summary>Autres missions</summary>'+dayLinks(n,all.filter(t=>!t.essential))+'</details>':'')+
+    (quietDay&&all.some(t=>t.kind==='story'&&!terminal(statusFor(n,t)))?
+       '<div class="quiet-day"><span>Pas d’échange aujourd’hui.</span>'+action('Ouvrir la Story','open-mission',all.find(t=>t.kind==='story').id)+'</div>':'')+
+    (previous?'<p class="hint legacy-count">Ancien suivi conservé : '+previous+'/5.</p>':'')+
+    (n===15?'<a class="quiet" href="#resultats">Bilan de campagne</a>':'');
 }
 
 function parcoursView() {
-  const c=campaign(), r=run();
+  const c=campaign(), r=run(), n=agendaDay??today();
   const options=catalogs().map(q=>'<option value="'+esc(q.id)+'" '+(q.id===c.id?'selected':'')+'>'+esc(q.title)+'</option>').join('');
-  return '<p class="eyebrow">Une campagne à la fois</p><h1>Parcours</h1><p class="hint">Les journées suivent le calendrier. Tu peux reprendre aujourd’hui sans rattraper les précédentes.</p>'+
-    '<section class="card"><label class="field">Campagne active<select id="choose-campaign">'+options+'</select></label>'+
-    '<p class="hint">'+(r.start?'Commencée le '+esc(prettyDate(r.start)):'Pas encore commencée')+'</p>'+
-    '<div class="day-grid">'+c.days.map((d,i)=>action(String(i+1),'preview',i+1,((i+1)===today()?'selected ':'')+(progressFor(i+1)===d.tasks.length?'done':''))).join('')+'</div>'+
-    '<a class="btn primary wide" href="#aujourdhui" data-action="back-today">Reprendre aujourd’hui</a></section>'+
-    '<details><summary>Deux parcours commerciaux</summary><h3>Intérêt déjà exprimé</h3><p class="hint">Envoie la présentation, annonce les 497 €, puis propose l’appel si l’offre correspond.</p>'+
-    '<div class="actions">'+linkSet(['vsl','call'])+'</div><h3>Encore hésitant</h3><p class="hint">Propose la masterclass gratuite de 53 min si la personne en a envie. Reviens vers elle pour parler de ce qu’elle a essayé, sans relance automatique.</p>'+
-    '<div class="actions">'+linkSet(['freebie'])+'</div></details>'+
-    '<details><summary>Ajouter une campagne</summary><p class="hint">Importe un fichier JSON de 15 jours. Les autres campagnes et leur progression restent disponibles.</p>'+
-    '<label class="field">Choisir un fichier de campagne<input type="file" id="campaign-file" accept=".json,application/json"></label>'+
-    '<a class="quiet" href="campaigns/campagne-01.json" download>Voir le format de la première campagne</a></details>';
-}
-
-function prospectForm(l) {
-  const stages = [...new Set([...stageList, l.stage].filter(Boolean))];
-  return '<form id="lead-form" class="card"><h2>'+(l.id?'Suivre cette conversation':'Nouvelle conversation')+'</h2>'+
-    '<label class="field">Repère privé<input name="alias" maxlength="300" required placeholder="Ex. Pianiste accord majeur" value="'+esc(l.alias)+'"></label>'+
-    '<label class="field">Étape<select name="stage">'+stages.map(s=>'<option '+(s===l.stage?'selected':'')+'>'+esc(s)+'</option>').join('')+'</select></label>'+
-    '<label class="field">Prochaine action<input name="next" maxlength="1500" value="'+esc(l.next)+'" placeholder="Ex. Demander si la vidéo a été utile"></label>'+
-    '<label class="field">Date de relance (facultative)<input type="date" name="date" value="'+esc(l.date)+'"></label>'+
-    '<label class="toggle"><input type="checkbox" name="vsl" '+(l.vsl?'checked':'')+'> Présentation à 497 € envoyée</label>'+
-    '<label class="toggle"><input type="checkbox" name="freebie" '+(l.freebie?'checked':'')+'> Masterclass gratuite envoyée</label>'+
-    '<details '+(l.note?'open':'')+'><summary>Note facultative</summary><label class="field">Note<textarea name="note" maxlength="10000">'+esc(l.note)+'</textarea></label></details>'+
-    '<p class="hint">Utilise un surnom. Aucun nom complet, e-mail ou DM privé.</p>'+
-    '<div class="actions"><button class="btn primary" type="submit">Enregistrer la fiche</button>'+action('Fermer','close-lead')+'</div></form>';
-}
-const activeStages = l => !['Client','Sans suite'].includes(l.stage);
-const due = l => activeStages(l) && l.date && l.date<=localDate();
-function prospectsView() {
-  const list=[...state().leads].sort((a,b)=>Number(Boolean(due(b)))-Number(Boolean(due(a))) || (a.date||'9999').localeCompare(b.date||'9999'));
-  const picked=activeProspect && list.find(l=>l.id===activeProspect);
-  const items = (arr) => arr.map(l=>
-    '<article class="card"><div class="row"><h3>'+esc(l.alias)+'</h3><span class="chip">'+esc(l.stage)+'</span></div>'+
-    (l.next?'<p>'+esc(l.next)+'</p>':'')+
-    (l.date?'<p class="hint">'+(due(l)?'Relance à vérifier : ':'Prévu : ')+esc(prettyDate(l.date))+'</p>':'')+
-    '<div class="actions">'+action('Ouvrir la fiche','edit-lead',l.id)+'</div></article>').join('');
-  return '<p class="eyebrow">Seulement les conversations utiles</p><h1>Prospects</h1>'+
-    (activeProspect?prospectForm(picked||{alias:'',stage:'À répondre'}):action('+ Nouvelle conversation','add-lead','','primary wide'))+
-    (list.length?items(list.filter(activeStages)):'<p class="hint">Ajoute une fiche quand une vraie conversation mérite une prochaine action.</p>')+
-    (list.some(l=>!activeStages(l))?'<details><summary>Clients et conversations closes</summary>'+items(list.filter(l=>!activeStages(l)))+'</details>':'');
-}
-
-function resultsView() {
-  const c=campaign(), r=run();
-  const s=store.summary(c);
-  const metricFields=Object.entries(METRICS).map(([k,label])=>{
-    const goal=k==='revenue'?amount.format(c.goals[k]):c.goals[k];
-    return '<div class="card"><label class="field">'+esc(label)+
-      '<input type="number" step="'+(k==='revenue'?'.01':'1')+'" min="0" max="1000000" inputmode="'+(k==='revenue'?'decimal':'numeric')+'" data-stat="'+k+'" value="'+esc(r.stats[k]??0)+'"></label><p>Objectif : '+esc(goal)+'</p></div>';
+  const tiles=c.days.map((_,i)=>{
+    const day=i+1, full=progressFor(day)===tasksFor(day).length, current=day===today()&&!isFuture(day);
+    return '<button type="button" class="btn day-tile '+(day===n?'selected ':'')+(full?'done ':'')+(current?'current ':'')+(isFuture(day)?'future':'')+
+      '" aria-pressed="'+(day===n)+'" aria-label="Jour '+day+(current?' · actuel':'')+(full?' · terminé':'')+(isFuture(day)?' · à venir':'')+
+      '" data-action="agenda" data-value="'+day+'">'+ day+(full?'<small>✓</small>':'')+'</button>';
   }).join('');
-  return '<p class="eyebrow">Tes chiffres, pas tes abonnés</p><h1>Résultats</h1>'+
-    '<p class="hint">Saisis les résultats réellement obtenus. Un appel réservé et une vente ne sont pas déduits automatiquement d’un message.</p>'+
-    '<div class="metrics">'+metricFields+'</div>'+
-    '<section class="card"><h2>Bilan de campagne</h2><p class="hint">'+s.daysWorked+' jour(s) avec des actions · '+s.completedTasks+' mission(s) cochée(s).</p><p class="hint">À J15 : quel Reel a ouvert des conversations ? Quel chemin a amené des appels ? Qu’est-ce que tu changes ensuite ?</p>'+
-    '<label class="field">Note privée du bilan<textarea id="reflection" maxlength="5000">'+esc(r.reflection)+'</textarea></label>'+
-    '<p class="hint">Le bilan IA ne contient que les chiffres et la progression. La note et les prospects restent ici.</p>'+
-    '<div class="actions">'+action('Copier le bilan IA','copy-summary','','primary')+'</div></section>'+
-    '<details><summary>Sauvegarde et données précédentes</summary><p class="hint">La sauvegarde JSON est privée ; garde-la dans un endroit protégé. Ne la mets pas sur GitHub.</p>'+
-    '<div class="actions">'+action('Télécharger ma sauvegarde','backup')+'</div>'+
-    '<label class="field">Restaurer un fichier JSON<input id="restore-file" type="file" accept=".json,application/json"></label>'+
-    '<p class="hint">'+state().legacy.tasks.length+' anciennes tâches conservées. Les anciens journaux, chiffres et notes sont inclus dans la sauvegarde.</p>'+
-    (state().legacy.tasks.length?'<ul>'+state().legacy.tasks.map(t=>'<li>'+esc(t.title)+' · '+(t.done?'faite':'à faire')+'</li>').join('')+'</ul>':'')+
-    (state().legacy.notes?'<details><summary>Ancienne note privée</summary><p class="script">'+esc(state().legacy.notes)+'</p></details>':'')+
-    '</details>';
+  const reel=tasksFor(n).find(t=>t.kind==='reel'), story=tasksFor(n).find(t=>t.kind==='story');
+  return '<h1>Parcours</h1><label class="field">Campagne<select id="choose-campaign">'+options+'</select></label>'+
+    '<div class="day-grid">'+tiles+'</div>'+
+    '<div class="row"><span class="chip">Jour '+n+'</span><a class="quiet" href="#jour-'+n+'">Toutes les missions</a></div>'+
+    '<div class="actions">'+(reel?'<a class="btn primary" href="#jour-'+n+'-reel">'+icon('video')+' Reel</a>':'')+
+    (story?'<a class="btn" href="#jour-'+n+'-story">'+icon('story')+' Stories</a>':'')+'</div>'+
+    '<details><summary>Choisir la date de démarrage</summary><form id="start-date-form"><label class="field">Date de démarrage'+
+    '<input type="date" name="start" min="2000-01-01" max="2099-12-31" required value="'+esc(r.start||localDate())+'"></label>'+
+    '<button class="btn primary" type="submit">Enregistrer la date</button></form></details>'+
+    '<details><summary>Ajouter une campagne</summary><label class="field">Fichier JSON de 15 jours<input type="file" id="campaign-file" accept=".json,application/json"></label>'+
+    '<a class="quiet" href="campaigns/campagne-01.json" download>Voir le format</a></details>';
+}
+
+const milestoneLabels={conversation:'Conversation engagée',qualified:'Prospect qualifié',booked:'Appel réservé',completed:'Appel réalisé',sale:'Vente confirmée'};
+function prospectMessage(l){
+  if(l.stage==='Appel réservé')return 'Merci pour ta réservation ! Si tu peux, viens avec un morceau que tu aimerais jouer et le point précis qui te bloque.';
+  if(l.stage==='Qualifié'||l.vsl)return 'Si tu souhaites vérifier que le suivi Piano 3D à 497 € te correspond, on peut en parler ici : {call}.';
+  if(l.freebie)return 'As-tu pu essayer un des exercices d’accords ? Lequel te semble le plus utile ou le moins clair ?';
+  return 'Merci pour ton message ! Quel morceau voudrais-tu jouer plus librement au piano ?';
+}
+function prospectForm(l) {
+  const stages=[...new Set([...stageList,l.stage].filter(Boolean))], m=l.milestones||newMilestones();
+  const related=l.campaignId===campaign().id;
+  return '<div class="row">'+action('‹ Prospects','close-lead','','subtle')+'</div><h1>'+(l.id?esc(l.alias):'Nouveau prospect')+'</h1>'+
+    '<form id="lead-form" class="card lead-form">'+
+    '<label class="field">Surnom<input name="alias" maxlength="300" required value="'+esc(l.alias)+'"></label>'+
+    '<label class="field">Prochaine action<input name="next" maxlength="1500" value="'+esc(l.next)+'" placeholder="Ex. Répondre à sa question"></label>'+
+    '<div class="lead-grid"><label class="field">Statut<select name="stage" aria-label="Statut">'+stages.map(x=>'<option '+(x===l.stage?'selected':'')+'>'+esc(x)+'</option>').join('')+'</select></label>'+
+    '<label class="field">Relance le<input type="date" name="date" value="'+esc(l.date)+'"></label></div>'+
+    '<button class="btn primary wide" type="submit">Enregistrer</button>'+
+    '<details><summary>Chiffres confirmés</summary>'+
+      ((!l.campaignId||related)?'<label class="toggle"><input type="checkbox" name="campaign" '+(!l.id||related?'checked':'')+'> Compter pour la campagne active</label>':
+          '<p class="hint">Cette fiche est rattachée à une autre campagne.</p>')+
+      Object.entries(milestoneLabels).map(([k,label])=>'<label class="toggle"><input type="checkbox" name="milestone-'+k+'" '+(m[k]?'checked':'')+'> '+label+'</label>').join('')+
+      '<label class="field">Montant confirmé (€)<input type="number" step=".01" min="0" max="1000000" inputmode="decimal" name="revenue" value="'+esc(m.revenue||'')+'"></label>'+
+      '<button class="btn" type="submit">Enregistrer les chiffres</button></details>'+
+    '<details><summary>Liens envoyés et note privée</summary>'+
+      '<label class="toggle"><input type="checkbox" name="vsl" '+(l.vsl?'checked':'')+'> Présentation à 497 € envoyée</label>'+
+      '<label class="toggle"><input type="checkbox" name="freebie" '+(l.freebie?'checked':'')+'> Masterclass gratuite envoyée</label>'+
+      '<label class="field">Note<textarea name="note" maxlength="10000">'+esc(l.note)+'</textarea></label>'+
+      '<button class="btn" type="submit">Enregistrer la note</button></details></form>'+
+    (l.id?'<section class="card message-box"><h2>Message suggéré</h2><p class="script">'+esc(fill(prospectMessage(l)))+'</p><div class="actions">'+
+      action('Copier le message','copy-lead-message',l.id)+linkSet(['instagram'])+'</div></section>':'');
+}
+const activeStages=l=>!['Client','Sans suite'].includes(l.stage);
+const due=l=>activeStages(l)&&l.date&&l.date<=localDate();
+function prospectsView(){
+  const list=[...state().leads].sort((a,b)=>Number(Boolean(due(b)))-Number(Boolean(due(a)))||
+     (a.date||'9999').localeCompare(b.date||'9999')||a.alias.localeCompare(b.alias));
+  if(activeProspect)return prospectForm(list.find(x=>x.id===activeProspect)||{alias:'',stage:'À répondre'});
+  const renderRows=rows=>'<div class="task-list">'+rows.map(l=>
+    action('<span class="task-icon '+(due(l)?'due':'')+'">'+icon(due(l)?'clock':'person')+'</span>'+
+      '<span class="task-name">'+esc(l.alias)+'<small>'+(due(l)?'À contacter · ':'')+esc(l.stage)+'</small></span><span aria-hidden="true">›</span>',
+      'edit-lead',l.id,'task-line lead-line')).join('')+'</div>';
+  const open=list.filter(activeStages), finished=list.filter(x=>!activeStages(x));
+  return '<div class="work-head"><h1>Prospects</h1>'+action('+ Ajouter','add-lead','','primary')+'</div>'+
+    (open.length?renderRows(open):'<p class="hint">Aucune conversation à suivre.</p>')+
+    (finished.length?'<details><summary>Clients et discussions closes</summary>'+renderRows(finished)+'</details>':'');
+}
+function resultsView(){
+  const c=campaign(), r=run(), summary=store.summary(c), counts=resultCounts(state().leads,r,c.id);
+  const metrics=[
+    ['conversations','Conversations',c.goals.conversations],['qualified','Qualifiés',c.goals.qualified],
+    ['booked','Appels réservés',null],['completed','Appels réalisés',null],
+    ['sales','Ventes',c.goals.sales],['revenue','Chiffre d’affaires',amount.format(c.goals.revenue)],
+  ];
+  return '<div class="work-head"><h1>Résultats</h1>'+action('Copier le bilan IA','copy-summary','','primary')+'</div>'+
+    '<p class="eyebrow">Confirmés dans Prospects · campagne active</p>'+
+    '<div class="metrics compact-metrics">'+metrics.map(([k,label,goal])=>
+      '<div class="metric-tile"><small>'+label+'</small><strong>'+esc(k==='revenue'?amount.format(counts.recorded[k]):counts.recorded[k])+'</strong>'+
+      (goal!==null?'<small>Objectif '+esc(goal)+'</small>':'')+'</div>').join('')+'</div>'+
+    (Object.values(counts.legacy).some(x=>x>0)?'<details><summary>Anciennes saisies</summary><p class="hint">Conservées à part, non additionnées aux fiches.</p>'+
+      '<p class="hint">Conversations : '+counts.legacy.conversations+' · qualifiés : '+counts.legacy.qualified+
+      ' · appels non ventilés : '+counts.legacy.calls+' · ventes : '+counts.legacy.sales+' · '+esc(amount.format(counts.legacy.revenue))+'</p></details>':'')+
+    (Object.values(counts.unattributed).some(x=>x>0)?'<details><summary>Chiffres hors campagne</summary><p class="hint">Fiches non rattachées, non incluses ci-dessus.</p>'+
+      '<p class="hint">'+counts.unattributed.conversations+' conversations · '+counts.unattributed.qualified+' qualifiés · '+
+      counts.unattributed.booked+' réservés · '+counts.unattributed.completed+' réalisés · '+counts.unattributed.sales+
+      ' ventes · '+esc(amount.format(counts.unattributed.revenue))+'</p></details>':'')+
+    '<details><summary>Note et bilan de campagne</summary><p class="hint">'+summary.daysWorked+' jour(s) d’activité · objectif de campagne : '+c.goals.calls+' appels découverte.</p>'+
+      '<label class="field">Note privée du bilan<textarea id="reflection" maxlength="5000">'+esc(r.reflection)+'</textarea></label></details>'+
+    '<details><summary>Sauvegarde JSON</summary><p class="hint">Fichier privé, à garder hors GitHub.</p>'+
+      '<div class="actions">'+action('Télécharger ma sauvegarde','backup')+'</div>'+
+      '<label class="field">Restaurer un fichier JSON<input id="restore-file" type="file" accept=".json,application/json"></label>'+
+      (state().legacy.tasks.length?'<details><summary>Anciennes tâches</summary><ul>'+state().legacy.tasks.map(t=>'<li>'+esc(t.title)+' · '+(t.done?'faite':'à faire')+'</li>').join('')+'</ul></details>':'')+
+      (state().legacy.notes?'<details><summary>Ancienne note privée</summary><p class="script">'+esc(state().legacy.notes)+'</p></details>':'')+'</details>';
 }
 function resourcesView() {
   return '<p class="eyebrow">En dehors de ta journée</p><h1>Ressources</h1>'+
@@ -296,44 +376,57 @@ function download(name,data){
   const a=document.createElement('a');a.href=url;a.download=name;a.click();
   setTimeout(()=>URL.revokeObjectURL(url),2000);
 }
-function refreshOnRejection(message){render();announce(message,true);}
-function markTask(id,val){
+function markTask(t,value){
   const n=shownDay();
-  if (!run().start && n!==1){refreshOnRejection('Démarre la campagne au jour 1.');return;}
-  if (n>today()){refreshOnRejection('Cette mission n’est pas encore prévue. Tu peux lire le jour en aperçu.');return false;}
+  if (isFuture(n))return false;
   return change(s=>{
     const g=currentRun(s);
     if(!g.start)g.start=localDate();
-    const d=g.done[n] ||= {};
-    if(val)d[id]=true;else delete d[id];
-  },val?'Mission cochée.':'Mission rouverte.');
+    const done=g.done[n] ||= {};
+    const ds=g.dispositions[n] ||= {};
+    delete done[t.id];delete ds[t.id];
+    if(t.legacyId&&value==='reset'&&done[t.legacyId])ds[t.id]='reopened';
+    if(value==='done')done[t.id]=true;
+    else if(value!=='reset')ds[t.id]=value;
+  }, value==='reset'?'Mission rouverte.':statuses[value][1]+'.',false);
+}
+function setOpen(id){
+  selectedTask=id;shownVersions.clear();render(true);
 }
 node.addEventListener('click',e=>{
   const button=e.target.closest('[data-action]');if(!button)return;
   const {action:a,value:v}=button.dataset;
-  if(a==='back-today'){preview=null;selectedTask=null;if(location.hash==='#aujourdhui'){e.preventDefault();render(true);}return;}
-  if(a==='start-campaign'){
-    selectedTask=v;
-    if(!change(s=>{currentRun(s).start=localDate();},'Jour 1 commencé.'))selectedTask=null;
-    else render(true);
+  if(a==='back-today'){
+    preview=null;selectedTask=null;
+    if(location.hash==='#aujourdhui'){e.preventDefault();render(true);}
+    return;
   }
-  if(a==='open-mission'||a==='close-mission'){
-    selectedTask=a==='open-mission'?v:null;
-    shownVersions.clear();
-    render(true);
-    node.querySelector('.mission-card h2')?.scrollIntoView({block:'start'});
+  if(a==='open-mission'){setOpen(v);}
+  if(a==='close-mission'){
+    if(/-(reel|story)$/.test(location.hash)){routeTo('jour-'+shownDay());return;}
+    setOpen(null);
   }
-  if(a==='finish-task'){
-    const n=shownDay(), day=campaign().days[n-1], done=dayTasks(n)[v];
-    if(markTask(v,!done)){
-      selectedTask=done?v:(day.tasks.find(t=>!dayTasks(n)[t.id]&&(!run().difficult||t.essential))?.id??null);
-      shownVersions.clear();render(true);
-      node.querySelector('.mission-card h2')?.scrollIntoView({block:'start'});
+  if(a==='agenda'){agendaDay=Number(v);render();}
+  if(a==='disposition'){
+    const [value,id]=v.split('|'), n=shownDay(), tasks=tasksFor(n);
+    const t=tasks.find(x=>x.id===id);
+    if(!t||!['done','empty','deferred','skipped','reset'].includes(value)||!markTask(t,value))return;
+    if(value==='reset'){setOpen(id);return;}
+    const current=selectedTasks(n), index=current.findIndex(x=>x.id===id);
+    const next=current.slice(index+1).find(x=>!statusFor(n,x))||current.find(x=>!statusFor(n,x));
+    // A report stays on this day's list and never creates a new task tomorrow.
+    if(/-(reel|story)$/.test(location.hash)){
+      history.replaceState(null,'','#jour-'+n);
     }
+    setOpen(next?.id??null);
   }
-  if(a==='preview'){
-    selectedTask=null;shownVersions.clear();
-    routeTo('jour-'+Number(v));
+  if(a==='copy-operation'){
+    const m=tasksFor(shownDay()).find(x=>x.id===v)?.op;
+    if(m?.message)clipboard(fill(m.message));
+  }
+  if(a==='edit-jump'){
+    const target=document.getElementById('content-'+v)?.querySelector('details');
+    if(target){target.open=true;target.scrollIntoView({block:'start'});target.querySelector('summary')?.focus({preventScroll:true});}
   }
   if(a==='jump-content'){
     const target=document.getElementById('content-'+v);
@@ -351,9 +444,13 @@ node.addEventListener('click',e=>{
   if(a==='add-lead'||a==='edit-lead'||a==='close-lead'){
     activeProspect=a==='close-lead'?null:(v||'new');
     render();
-    node.querySelector('#lead-form input')?.focus();
+    if(a==='add-lead')node.querySelector('#lead-form input')?.focus(); else window.scrollTo(0,0);
   }
 
+  if(a==='copy-lead-message'){
+    const l=state().leads.find(l=>l.id===v);
+    if(l)clipboard(fill(prospectMessage(l)));
+  }
   if(a==='copy-summary')clipboard(JSON.stringify(store.summary(campaign()),null,2));
   if(a==='backup')download('bizpiano-sauvegarde-'+localDate()+'.json',store.backup());
 });
@@ -363,19 +460,28 @@ function saveProspect(form, refresh=false){
   const data=new FormData(form), alias=data.get('alias').trim();
   if(!alias){announce('Indique un surnom.',true);return;}
   const existing=state().leads.find(q=>q.id===activeProspect);
+  const otherCampaign=existing?.campaignId&&existing.campaignId!==campaign().id;
+  const milestones=Object.fromEntries(Object.keys(milestoneLabels).map(k=>[k,data.has('milestone-'+k)]));
+  milestones.revenue=Number(data.get('revenue')||0);
   const lead={...existing,id:existing?.id || crypto.randomUUID(),alias,stage:data.get('stage'),
-    next:data.get('next').trim(),date:data.get('date'),vsl:data.has('vsl'),freebie:data.has('freebie'),note:data.get('note').trim()};
+    next:data.get('next').trim(),date:data.get('date'),vsl:data.has('vsl'),freebie:data.has('freebie'),note:data.get('note').trim(),
+    campaignId:otherCampaign?existing.campaignId:data.has('campaign')?campaign().id:'',
+    contactedAt:existing?.contactedAt??'',milestones};
   if(change(s=>{
     const idx=s.leads.findIndex(l=>l.id===lead.id);
     if(idx<0)s.leads.push(lead);else s.leads[idx]=lead;
   },refresh?'Fiche enregistrée.':'Fiche sauvegardée.',false)){
-    activeProspect=lead.id;
-    if(refresh)render();
+    activeProspect=refresh?null:lead.id;
+    if(refresh)render(true);
   }
 }
 node.addEventListener('submit',e=>{
   e.preventDefault();
   if(e.target.id==='lead-form')saveProspect(e.target,true);
+  if(e.target.id==='start-date-form'){
+    const start=new FormData(e.target).get('start');
+    if(start&&change(s=>{currentRun(s).start=start;},'Date enregistrée.'))agendaDay=null;
+  }
   const id=e.target.dataset.editContent;
   if(id){
     const fields=Object.fromEntries(new FormData(e.target));
@@ -394,6 +500,13 @@ node.addEventListener('input',e=>{
 });
 node.addEventListener('change',async e=>{
   const f=e.target;
+  if(f.name==='stage'&&f.form?.id==='lead-form'){
+    // An explicit choice records only the identically named known milestone.
+    // Existing stage strings are never converted on load, nor do we infer sales.
+    const exact={'En discussion':'conversation','Qualifié':'qualified','Appel réservé':'booked','Appel réalisé':'completed'}[f.value];
+    const box=exact&&f.form.elements.namedItem('milestone-'+exact);
+    if(box)box.checked=true;
+  }
   if(f.dataset.editorialView){
     shownVersions.set(f.dataset.editorialView,f.value);
     const id=f.dataset.editorialView;
@@ -414,13 +527,8 @@ node.addEventListener('change',async e=>{
   }
   if(f.id==='difficult')change(s=>{currentRun(s).difficult=f.checked;},'');
   if(f.id==='choose-campaign'){
-    preview=null;change(s=>{s.active=f.value;},'Campagne sélectionnée.');
+    preview=null;agendaDay=null;change(s=>{s.active=f.value;},'Campagne sélectionnée.');
   }
-  if(f.dataset.stat){
-    if(!f.checkValidity()){announce('Entre un nombre positif valide.',true);return;}
-    change(s=>{currentRun(s).stats[f.dataset.stat]=Number(f.value||0);},'',false);
-  }
-  if(f.closest('#lead-form') && activeProspect!=='new')saveProspect(f.form);
   if(f.id!=='restore-file'&&f.id!=='campaign-file')return;
   const file=f.files[0];if(!file)return;
   try {
@@ -439,11 +547,12 @@ node.addEventListener('change',async e=>{
   finally{f.value='';}
 });
 function syncDayRoute(){
-  const m=/^#jour-([1-9]|1[0-5])$/.exec(location.hash);
+  const m=/^#jour-([1-9]|1[0-5])(?:-(reel|story))?$/.exec(location.hash);
   preview=m?Number(m[1]):null;
+  selectedTask=m?.[2]?tasksFor(Number(m[1])).find(x=>x.kind===m[2])?.id??null:null;
 }
-window.addEventListener('hashchange',()=>{syncDayRoute();selectedTask=null;shownVersions.clear();render(true);});
-document.querySelector('[data-tab="aujourdhui"]').addEventListener('click',()=>{preview=null;selectedTask=null;if(tab()==='aujourdhui')render(true);});
+window.addEventListener('hashchange',()=>{syncDayRoute();shownVersions.clear();render(true);});
+document.querySelector('[data-tab="aujourdhui"]').addEventListener('click',()=>{preview=null;selectedTask=null;if(location.hash==='#aujourdhui')render(true);});
 
 try {
   async function json(path){
@@ -451,13 +560,24 @@ try {
     if(!r.ok)throw Error('Ressource indisponible');
     return r.json();
   }
-  const [base,editorial,support,bindings]=await Promise.all([
+  const [base,editorial,support,bindings,operational]=await Promise.all([
     json('./campaigns/campagne-01.json'),json('./editorial/catalogue.json'),
-    json('./editorial/support.json'),json('./editorial/mission-resources.json')
+    json('./editorial/support.json'),json('./editorial/mission-resources.json'),json('./editorial/operations.json')
   ]);
   bundled=validateCampaign(base);
   catalog=validateCatalog({schema:1,items:[...validateCatalog(editorial).items,...validateCatalog(support).items]});
   missionBindings=bindings;
+  if(operational.schema!==1||operational.days?.length!==15||
+     operational.days.some((d,i)=>d.day!==i+1||d.tasks?.length!==6||
+       new Set(d.tasks.map(t=>t.kind)).size!==6||d.tasks.some(t=>
+         !TASK_KINDS.includes(t.kind)||typeof t.title!=='string'||!t.title||
+         !Array.isArray(t.steps)||!t.steps.length||t.steps.some(x=>typeof x!=='string')||
+         !Array.isArray(t.links)||t.links.some(k=>!Object.hasOwn(links,k))||
+         !Array.isArray(t.content)||t.content.some(id=>!catalog.items.some(c=>c.id===id))||
+         (t.max!==null&&(!Number.isInteger(t.max)||t.max<1))||
+         typeof t.ifEmpty!=='string'||(t.message!==undefined&&typeof t.message!=='string'))))
+    throw Error('Plan opérationnel invalide.');
+  operations=operational;
   for(const d of bundled.days) for(const t of d.tasks){
     const m=bindings[t.id];
     if(!m || typeof m.steps!=='string' || !m.content?.length ||
