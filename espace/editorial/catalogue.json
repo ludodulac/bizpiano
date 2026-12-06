@@ -68,6 +68,18 @@
           "durationSeconds": 59,
           "description": "Donne un résultat précis à ta pratique : un refrain tenu en rythme vaut mieux qu’une vague résolution de s’améliorer.",
           "cta": "Écris CHANSON et donne-moi un morceau que tu aimerais accompagner."
+        },
+        {
+          "version": 2,
+          "status": "brouillon",
+          "title": "Pourquoi écouter avant de jouer ?",
+          "objective": "Structure : écoute active",
+          "hook": "Tu veux gagner du temps au piano ? Commence par ne pas jouer.",
+          "development": "Écoute ton morceau une fois sans chercher les notes. À la deuxième écoute, tape la pulsation. À la troisième, repère quand la mélodie revient. Tu viens de découvrir trois informations qui vont guider ton travail. Si tu te jettes directement sur les touches, tu dois découvrir tout cela en même temps. Je te montre : je joue une phrase, puis une autre, puis la première revient. Reconnaître ce retour te permet de réutiliser ce que tu as déjà travaillé.",
+          "demonstration": "Jouer A–B–A avec deux motifs originaux, faire taper la pulsation puis identifier A.",
+          "durationSeconds": 65,
+          "description": "Pourquoi écouter avant de jouer ? 🎹 écoute active. Essaie avec ton morceau préféré et dis-moi ce que tu as découvert.",
+          "cta": "Essaie avec ton morceau préféré et dis-moi ce que tu as découvert."
         }
       ]
     },
@@ -82,6 +94,14 @@
           "title": "Story · Dans trois mois, tu voudrais jouer quoi ?",
           "text": "Écran 1 — « À la fin de ces trois mois, je veux pouvoir… » Boîte à questions à compléter avec un morceau ou une situation.\n\nÉcran 2 — « Jouer un refrain entier sans s’arrêter : voilà un objectif qu’on peut entendre. » Montrer les deux accompagnements.\n\nÉcran 3 — « Réponds CHANSON si tu veux me dire quel morceau tu as en tête. »",
           "cta": "Écris CHANSON et donne-moi un morceau que tu aimerais accompagner."
+        },
+        {
+          "version": 2,
+          "status": "brouillon",
+          "title": "Story · Pourquoi écouter avant de jouer ?",
+          "objective": "Structure : écoute active",
+          "text": "Écran 1 — Pourquoi écouter avant de jouer ?\nÉcran 2 — Montrer un extrait de la démonstration : Jouer A–B–A avec deux motifs originaux, faire taper la pulsation puis identifier A.\nÉcran 3 — Essaie avec ton morceau préféré et dis-moi ce que tu as découvert.",
+          "cta": "Essaie avec ton morceau préféré et dis-moi ce que tu as découvert."
         }
       ]
     },
@@ -152,6 +172,18 @@
           "durationSeconds": 62,
           "description": "Un accord majeur, un mineur, deux notes en commun. Formation gratuite Accord Éclair : la masterclass dure 53 minutes.",
           "cta": "Écris ACCORD pour recevoir la masterclass gratuite Accord Éclair."
+        },
+        {
+          "version": 2,
+          "status": "brouillon",
+          "title": "Une seule note pour une couleur complètement différente",
+          "objective": "Harmonie : septième majeure",
+          "hook": "Tu trouves tes accords un peu plats ? Écoute cette note.",
+          "development": "Je joue Do majeur : Do, Mi, Sol. Maintenant j’ajoute Si. Écoute cette couleur. Ce Si est la septième majeure de Do. Je peux la laisser résonner ou la faire monter vers Do. Essaie ensuite Fa majeur avec Mi. Tu retrouves la même relation, mais sur un autre accord. L’intérêt n’est pas de mettre des septièmes partout : c’est de choisir une couleur quand elle convient à la musique.",
+          "demonstration": "Comparer Do et Do maj7, puis Fa et Fa maj7 ; faire entendre Si vers Do.",
+          "durationSeconds": 65,
+          "description": "Une seule note pour une couleur complètement différente 🎹 septième majeure. Envoie ACCORD en MP pour recevoir Accord Éclair.",
+          "cta": "Envoie ACCORD en MP pour recevoir Accord Éclair."
         }
       ]
     },
@@ -166,6 +198,14 @@
           "title": "Story · Une note qui transforme tout l’accord",
           "text": "Écran 1 — « Accord A. Accord B. Quelle note a bougé ? » Faire écouter les deux avant la réponse.\n\nÉcran 2 — « Je garde do et sol : seul mi descend à mi bémol. Essaie aujourd’hui rien qu’avec ces trois notes. »\n\nÉcran 3 — « Réponds ACCORD si tu veux le lien vers la masterclass gratuite de 53 min. »",
           "cta": "Écris ACCORD pour recevoir la masterclass gratuite Accord Éclair."
+        },
+        {
+          "version": 2,
+          "status": "brouillon",
+          "title": "Story · Une seule note pour une couleur complètement différente",
+          "objective": "Harmonie : septième majeure",
+          "text": "Écran 1 — Une seule note pour une couleur complètement différente\nÉcran 2 — Montrer un extrait de la démonstration : Comparer Do et Do maj7, puis Fa et Fa maj7 ; faire entendre Si vers Do.\nÉcran 3 — Envoie ACCORD en MP pour recevoir Accord Éclair.",
+          "cta": "Envoie ACCORD en MP pour recevoir Accord Éclair."
         }
       ]
     },
@@ -184,6 +224,18 @@
           "durationSeconds": 57,
           "description": "Quand la coordination se défait, garde la pulsation et réduis le nombre d’informations à gérer.",
           "cta": "Écris GAUCHE et raconte-moi à quel changement tes deux mains se perdent."
+        },
+        {
+          "version": 2,
+          "status": "brouillon",
+          "title": "Ton accord mineur peut sonner autrement",
+          "objective": "Harmonie : septième mineure",
+          "hook": "Tu connais La mineur ? Il te manque peut-être une couleur.",
+          "development": "Joue La, Do, Mi. Ajoute maintenant Sol. Tu obtiens La mineur septième. Écoute les deux versions sans chercher laquelle est meilleure. Puis joue Ré mineur avec Do ajouté : même principe. Lorsque tu lis Am7 ou Dm7 sur une grille, tu sais maintenant ce que le 7 signifie dans ce contexte. Essaie de remplacer un accord mineur par sa septième dans un accompagnement et écoute si cela convient à la mélodie.",
+          "demonstration": "Comparer Lam et Lam7, Rém et Rém7, puis une courte progression originale.",
+          "durationSeconds": 65,
+          "description": "Ton accord mineur peut sonner autrement 🎹 septième mineure. Abonne-toi pour découvrir d’autres couleurs d’accords.",
+          "cta": "Abonne-toi pour découvrir d’autres couleurs d’accords."
         }
       ]
     },
@@ -198,6 +250,14 @@
           "title": "Story · Main gauche : commence par lui donner moins de travail",
           "text": "Écran 1 — « Qu’est-ce qui lâche en premier ? » Sondage : « Main gauche » / « Rythme ».\n\nÉcran 2 — « Au lieu de jouer quatre basses, je tiens simplement celle du premier temps. » Montrer la différence.\n\nÉcran 3 — « Réponds GAUCHE avec ton passage, même s’il ne fait que deux mesures. »",
           "cta": "Écris GAUCHE et raconte-moi à quel changement tes deux mains se perdent."
+        },
+        {
+          "version": 2,
+          "status": "brouillon",
+          "title": "Story · Ton accord mineur peut sonner autrement",
+          "objective": "Harmonie : septième mineure",
+          "text": "Écran 1 — Ton accord mineur peut sonner autrement\nÉcran 2 — Montrer un extrait de la démonstration : Comparer Lam et Lam7, Rém et Rém7, puis une courte progression originale.\nÉcran 3 — Abonne-toi pour découvrir d’autres couleurs d’accords.",
+          "cta": "Abonne-toi pour découvrir d’autres couleurs d’accords."
         }
       ]
     },
@@ -216,6 +276,18 @@
           "durationSeconds": 60,
           "description": "Piano 3D : 497 €, un programme personnalisé, un premier appel vidéo d’une heure et trois mois de suivi direct.",
           "cta": "Écris SUIVI pour voir ce que contient l’accompagnement Piano 3D à 497 €."
+        },
+        {
+          "version": 2,
+          "status": "brouillon",
+          "title": "Pourquoi cet accord donne envie d’entendre la suite ?",
+          "objective": "Harmonie : tension et résolution",
+          "hook": "Cet accord te donne presque envie de réclamer la note suivante.",
+          "development": "Écoute Si, Ré, Fa. C’est une triade diminuée. Entre Si et Fa, il y a une tension particulière. Maintenant je vais vers Do majeur : Si monte vers Do, Fa descend vers Mi, Ré peut aller vers Do ou Mi. Écoute le contraste. Ce n’est pas une règle qui oblige tous les accords diminués à se résoudre ainsi, mais c’est une façon très utile de comprendre leur rôle dans une tonalité.",
+          "demonstration": "Jouer Si diminué puis Do majeur ; isoler Si–Do et Fa–Mi.",
+          "durationSeconds": 65,
+          "description": "Pourquoi cet accord donne envie d’entendre la suite ? 🎹 tension et résolution. Essaie cette résolution et raconte-moi ce que tu entends.",
+          "cta": "Essaie cette résolution et raconte-moi ce que tu entends."
         }
       ]
     },
@@ -230,6 +302,14 @@
           "title": "Story · Même passage, deux blocages différents",
           "text": "Écran 1 — « Le plus difficile pour toi ? » Sondage : « Savoir quoi travailler » / « Rester régulier ».\n\nÉcran 2 — « Deux erreurs qui se ressemblent ne demandent pas forcément le même exercice. » Montrer les deux cas.\n\nÉcran 3 — « Réponds SUIVI si tu veux recevoir la présentation de l’accompagnement à 497 €. »",
           "cta": "Écris SUIVI pour voir ce que contient l’accompagnement Piano 3D à 497 €."
+        },
+        {
+          "version": 2,
+          "status": "brouillon",
+          "title": "Story · Pourquoi cet accord donne envie d’entendre la suite ?",
+          "objective": "Harmonie : tension et résolution",
+          "text": "Écran 1 — Pourquoi cet accord donne envie d’entendre la suite ?\nÉcran 2 — Montrer un extrait de la démonstration : Jouer Si diminué puis Do majeur ; isoler Si–Do et Fa–Mi.\nÉcran 3 — Essaie cette résolution et raconte-moi ce que tu entends.",
+          "cta": "Essaie cette résolution et raconte-moi ce que tu entends."
         }
       ]
     },
@@ -248,6 +328,18 @@
           "durationSeconds": 61,
           "description": "Plan 2–3–3–2 : retrouver, enchaîner, jouer, écouter. Un seul objectif suffit.",
           "cta": "Écris TEMPS et dis-moi quel moment de la semaine est réaliste pour toi."
+        },
+        {
+          "version": 2,
+          "status": "brouillon",
+          "title": "Pourquoi jouer plus vite ne rend pas ton piano plus fluide ?",
+          "objective": "Technique : stabilité avant vitesse",
+          "hook": "Tu accélères pour que ton morceau sonne mieux ? Essaie exactement l’inverse.",
+          "development": "Je joue ce passage vite avec une hésitation au milieu. Maintenant je ralentis jusqu’à pouvoir garder un mouvement régulier. Je repère le déplacement qui me gêne et je travaille seulement celui-là. Puis je remets le passage dans son contexte. La vitesse peut venir ensuite. Ce que je cherche d’abord, c’est un geste confortable et une pulsation qui ne s’effondre pas.",
+          "demonstration": "Comparer un motif Do–Mi–Sol–Do puis Fa–La–Do–Fa précipité et régulier ; isoler le raccord.",
+          "durationSeconds": 65,
+          "description": "Pourquoi jouer plus vite ne rend pas ton piano plus fluide ? 🎹 stabilité avant vitesse. Enregistre cette vidéo pour ta prochaine séance.",
+          "cta": "Enregistre cette vidéo pour ta prochaine séance."
         }
       ]
     },
@@ -262,6 +354,14 @@
           "title": "Story · Ton plan de piano quand tu n’as que dix minutes",
           "text": "Écran 1 — « Journée chargée. Tu as 5, 10 ou 20 minutes de piano ? » Boîte à réponses.\n\nÉcran 2 — « Fais le point avec 10 minutes : retrouve, enchaîne, fredonne, écoute. » Afficher les quatre étapes.\n\nÉcran 3 — « Réponds TEMPS : quel créneau pourrais-tu tenir même sur une semaine chargée ? »",
           "cta": "Écris TEMPS et dis-moi quel moment de la semaine est réaliste pour toi."
+        },
+        {
+          "version": 2,
+          "status": "brouillon",
+          "title": "Story · Pourquoi jouer plus vite ne rend pas ton piano plus fluide ?",
+          "objective": "Technique : stabilité avant vitesse",
+          "text": "Écran 1 — Pourquoi jouer plus vite ne rend pas ton piano plus fluide ?\nÉcran 2 — Montrer un extrait de la démonstration : Comparer un motif Do–Mi–Sol–Do puis Fa–La–Do–Fa précipité et régulier ; isoler le raccord.\nÉcran 3 — Enregistre cette vidéo pour ta prochaine séance.",
+          "cta": "Enregistre cette vidéo pour ta prochaine séance."
         }
       ]
     },
@@ -332,6 +432,18 @@
           "durationSeconds": 57,
           "description": "Pour changer la sensation d’une chanson, tu peux modifier d’abord l’accompagnement, sans toucher à ses accords.",
           "cta": "Écris STYLE avec une chanson dont tu voudrais transformer l’accompagnement."
+        },
+        {
+          "version": 2,
+          "status": "brouillon",
+          "title": "Tu comptes quatre temps mais tu ne sens pas la mesure ?",
+          "objective": "Rythme : accents et cycles",
+          "hook": "Compter jusqu’à quatre ne suffit pas toujours pour sentir la musique.",
+          "development": "Je joue quatre notes identiques. Maintenant j’accentue la première de chaque groupe de quatre. Tu entends apparaître un cycle. Puis je fais des groupes de trois. Même note, autre sensation. Attention, toutes les musiques n’accentuent pas systématiquement le premier temps de la même façon. Mais cet exercice t’aide à repérer les retours réguliers. Essaie ensuite de compter sur un morceau que tu aimes.",
+          "demonstration": "Jouer Do répété avec accents tous les quatre puis trois temps ; taper les cycles.",
+          "durationSeconds": 65,
+          "description": "Tu comptes quatre temps mais tu ne sens pas la mesure ? 🎹 accents et cycles. Partage cette astuce à un ami pianiste.",
+          "cta": "Partage cette astuce à un ami pianiste."
         }
       ]
     },
@@ -346,6 +458,14 @@
           "title": "Story · Les mêmes accords, mais pas le même morceau",
           "text": "Écran 1 — « Deux versions, mêmes accords : laquelle ferait mieux respirer ta chanson ? » Sondage « 1 » / « 2 ».\n\nÉcran 2 — « Je change seulement quand tombent les accords, pas les accords eux-mêmes. » Montrer le premier temps.\n\nÉcran 3 — « Réponds STYLE avec une chanson que tu voudrais accompagner à ta manière. »",
           "cta": "Écris STYLE avec une chanson dont tu voudrais transformer l’accompagnement."
+        },
+        {
+          "version": 2,
+          "status": "brouillon",
+          "title": "Story · Tu comptes quatre temps mais tu ne sens pas la mesure ?",
+          "objective": "Rythme : accents et cycles",
+          "text": "Écran 1 — Tu comptes quatre temps mais tu ne sens pas la mesure ?\nÉcran 2 — Montrer un extrait de la démonstration : Jouer Do répété avec accents tous les quatre puis trois temps ; taper les cycles.\nÉcran 3 — Partage cette astuce à un ami pianiste.",
+          "cta": "Partage cette astuce à un ami pianiste."
         }
       ]
     },
@@ -364,6 +484,18 @@
           "durationSeconds": 56,
           "description": "Trois notes : trouve le départ, entends la direction, puis vérifie. Plus simple que de chercher la mélodie entière.",
           "cta": "Écris OREILLE et nomme le morceau avec lequel tu veux tenter trois notes."
+        },
+        {
+          "version": 2,
+          "status": "brouillon",
+          "title": "Ton morceau préféré est-il vraiment trop difficile ?",
+          "objective": "Pédagogie : simplifier sans renoncer au morceau",
+          "hook": "On t’a dit que ton morceau préféré était trop difficile pour toi ?",
+          "development": "La version originale peut effectivement être difficile. Mais tu peux parfois commencer par une version adaptée. Je prends une mélodie simple avec un accompagnement chargé. Je retire les notes intermédiaires de la main gauche et je garde seulement les basses. Puis je réintroduis un accord quand le rythme est stable. Tu n’as pas encore la version complète, mais tu travailles déjà la musique qui te motive.",
+          "demonstration": "Jouer une mélodie originale avec arpèges, puis basses seules, puis accords simples.",
+          "durationSeconds": 65,
+          "description": "Ton morceau préféré est-il vraiment trop difficile ? 🎹 simplifier sans renoncer au morceau. Donne-moi en commentaire le titre du morceau que tu rêves de jouer.",
+          "cta": "Donne-moi en commentaire le titre du morceau que tu rêves de jouer."
         }
       ]
     },
@@ -378,6 +510,14 @@
           "title": "Story · Retrouver trois notes à l’oreille sans tâtonner partout",
           "text": "Écran 1 — « À l’oreille : la deuxième note monte, descend ou reste ? » Chanter une mini-phrase puis lancer un quiz.\n\nÉcran 2 — « Je trouve la première, puis la direction de la suivante. » Montrer le clavier sans accélérer.\n\nÉcran 3 — « Réponds OREILLE avec le morceau que tu aimerais retrouver. »",
           "cta": "Écris OREILLE et nomme le morceau avec lequel tu veux tenter trois notes."
+        },
+        {
+          "version": 2,
+          "status": "brouillon",
+          "title": "Story · Ton morceau préféré est-il vraiment trop difficile ?",
+          "objective": "Pédagogie : simplifier sans renoncer au morceau",
+          "text": "Écran 1 — Ton morceau préféré est-il vraiment trop difficile ?\nÉcran 2 — Montrer un extrait de la démonstration : Jouer une mélodie originale avec arpèges, puis basses seules, puis accords simples.\nÉcran 3 — Donne-moi en commentaire le titre du morceau que tu rêves de jouer.",
+          "cta": "Donne-moi en commentaire le titre du morceau que tu rêves de jouer."
         }
       ]
     },
@@ -448,6 +588,18 @@
           "durationSeconds": 57,
           "description": "Le passage qui coince mérite son propre exercice. Ensuite, remets-le dans le morceau pour vérifier.",
           "cta": "Écris PASSAGE et dis-moi à quel endroit précis de ton morceau tu t’arrêtes."
+        },
+        {
+          "version": 2,
+          "status": "brouillon",
+          "title": "Faut-il vraiment choisir entre partition et accords ?",
+          "objective": "Méthode : deux approches complémentaires",
+          "hook": "Pourquoi opposer les partitions et les grilles d’accords ?",
+          "development": "Sur une partition, je peux lire précisément les notes et les rythmes d’une interprétation. Sur une grille, je vois surtout les accords et je peux choisir mon accompagnement. Regarde : je joue une phrase écrite, puis j’identifie l’accord qui la soutient. Je garde la mélodie et je change l’accompagnement. Les deux outils se complètent. Le bon choix dépend de ce que tu veux apprendre.",
+          "demonstration": "Écrire une phrase originale sur Do puis Fa ; montrer la grille et une variante d’accompagnement.",
+          "durationSeconds": 65,
+          "description": "Faut-il vraiment choisir entre partition et accords ? 🎹 deux approches complémentaires. Dis-moi en commentaire : partition, accords ou les deux ?",
+          "cta": "Dis-moi en commentaire : partition, accords ou les deux ?"
         }
       ]
     },
@@ -462,6 +614,14 @@
           "title": "Story · Tu ne rates pas tout le morceau : tu rates le raccord",
           "text": "Écran 1 — « Quand tu rates une mesure, tu repars du début ? » Sondage « Souvent » / « J’isole déjà ».\n\nÉcran 2 — « Deux temps avant, deux temps après. Puis je remets le raccord dans le morceau. » Filmer l’exemple.\n\nÉcran 3 — « Réponds PASSAGE avec l’endroit qui te fait recommencer. »",
           "cta": "Écris PASSAGE et dis-moi à quel endroit précis de ton morceau tu t’arrêtes."
+        },
+        {
+          "version": 2,
+          "status": "brouillon",
+          "title": "Story · Faut-il vraiment choisir entre partition et accords ?",
+          "objective": "Méthode : deux approches complémentaires",
+          "text": "Écran 1 — Faut-il vraiment choisir entre partition et accords ?\nÉcran 2 — Montrer un extrait de la démonstration : Écrire une phrase originale sur Do puis Fa ; montrer la grille et une variante d’accompagnement.\nÉcran 3 — Dis-moi en commentaire : partition, accords ou les deux ?",
+          "cta": "Dis-moi en commentaire : partition, accords ou les deux ?"
         }
       ]
     },
@@ -480,6 +640,18 @@
           "durationSeconds": 58,
           "description": "Pas besoin de publier la prise. Elle sert à répondre à une question, puis à choisir ton prochain exercice.",
           "cta": "Écris ÉCOUTE si tu veux apprendre à te corriger sans te juger."
+        },
+        {
+          "version": 2,
+          "status": "brouillon",
+          "title": "Tes deux mains se battent au piano ?",
+          "objective": "Coordination : réduire les difficultés",
+          "hook": "Si tes deux mains se désynchronisent, ne répète pas forcément le passage entier.",
+          "development": "Je garde une basse sur le premier temps et je joue une mélodie à droite. Ensuite je repère exactement où les deux mains doivent jouer ensemble. Je travaille ce rendez-vous lentement, puis j’ajoute les notes entre les deux. Si je bloque encore, je frappe les rythmes sur mes genoux sans chercher les touches. Je sépare les difficultés pour mieux les réunir.",
+          "demonstration": "Do grave au temps 1, Mi–Sol–Fa–Mi à droite ; isoler les attaques simultanées puis réintroduire les notes.",
+          "durationSeconds": 65,
+          "description": "Tes deux mains se battent au piano ? 🎹 réduire les difficultés. Décris-moi ton blocage en MP si tu veux qu’on regarde ensemble.",
+          "cta": "Décris-moi ton blocage en MP si tu veux qu’on regarde ensemble."
         }
       ]
     },
@@ -494,6 +666,14 @@
           "title": "Story · Écoute quinze secondes, pas ta valeur au piano",
           "text": "Écran 1 — « Tu t’écoutes parfois jouer ? » Sondage : « Oui » / « J’évite ».\n\nÉcran 2 — « Écoute UNE chose : la basse est-elle sur le temps ? » Faire entendre le décalage et la correction.\n\nÉcran 3 — « Réponds ÉCOUTE et dis-moi ce que tu veux apprendre à repérer. »",
           "cta": "Écris ÉCOUTE si tu veux apprendre à te corriger sans te juger."
+        },
+        {
+          "version": 2,
+          "status": "brouillon",
+          "title": "Story · Tes deux mains se battent au piano ?",
+          "objective": "Coordination : réduire les difficultés",
+          "text": "Écran 1 — Tes deux mains se battent au piano ?\nÉcran 2 — Montrer un extrait de la démonstration : Do grave au temps 1, Mi–Sol–Fa–Mi à droite ; isoler les attaques simultanées puis réintroduire les notes.\nÉcran 3 — Décris-moi ton blocage en MP si tu veux qu’on regarde ensemble.",
+          "cta": "Décris-moi ton blocage en MP si tu veux qu’on regarde ensemble."
         }
       ]
     },
@@ -512,6 +692,18 @@
           "durationSeconds": 64,
           "description": "Accord Éclair pour comprendre les accords. Piano 3D à 497 € pour un programme et un suivi personnalisés.",
           "cta": "Écris ACCORD pour la masterclass ou SUIVI pour la présentation à 497 €."
+        },
+        {
+          "version": 2,
+          "status": "brouillon",
+          "title": "Pourquoi tu bloques quand tu veux improviser ?",
+          "objective": "Diagnostic : identifier le besoin réel",
+          "hook": "Tu veux improviser ? Avant de chercher une nouvelle gamme, demande-toi ce qui te manque.",
+          "development": "Est-ce que tu ne sais pas quelles notes choisir ? Est-ce que tu perds la pulsation ? Ou est-ce que tu sais quoi jouer mais tu n’oses pas ? Ce sont trois difficultés différentes. Pour la première, je repère les notes de l’accord. Pour la deuxième, je garde une pulsation simple. Pour la troisième, je joue une courte phrase et j’accepte de ne pas la juger immédiatement. Le bon exercice dépend du blocage.",
+          "demonstration": "Sur Do majeur, repérer Do Mi Sol, taper quatre temps, jouer une phrase libre sans recommencer.",
+          "durationSeconds": 65,
+          "description": "Pourquoi tu bloques quand tu veux improviser ? 🎹 identifier le besoin réel. Envoie BLOCAGE en MP et dis-moi lequel te ressemble.",
+          "cta": "Envoie BLOCAGE en MP et dis-moi lequel te ressemble."
         }
       ]
     },
@@ -526,6 +718,14 @@
           "title": "Story · Deux bons départs, selon ton blocage",
           "text": "Écran 1 — « Aujourd’hui tu veux… » Sondage : « Comprendre les accords » / « Être guidé avec mes morceaux ».\n\nÉcran 2 — « ACCORD : je t’envoie la masterclass gratuite de 53 min. SUIVI : je t’envoie la présentation de Piano 3D à 497 €. »\n\nÉcran 3 — « Choisis la porte qui te rend service maintenant. Réponds ACCORD ou SUIVI. »",
           "cta": "Écris ACCORD pour la masterclass ou SUIVI pour la présentation à 497 €."
+        },
+        {
+          "version": 2,
+          "status": "brouillon",
+          "title": "Story · Pourquoi tu bloques quand tu veux improviser ?",
+          "objective": "Diagnostic : identifier le besoin réel",
+          "text": "Écran 1 — Pourquoi tu bloques quand tu veux improviser ?\nÉcran 2 — Montrer un extrait de la démonstration : Sur Do majeur, repérer Do Mi Sol, taper quatre temps, jouer une phrase libre sans recommencer.\nÉcran 3 — Envoie BLOCAGE en MP et dis-moi lequel te ressemble.",
+          "cta": "Envoie BLOCAGE en MP et dis-moi lequel te ressemble."
         }
       ]
     },
@@ -544,6 +744,18 @@
           "durationSeconds": 60,
           "description": "Avancer, c’est pouvoir essayer deux interprétations et en choisir une pour une raison que tu entends.",
           "cta": "Écris PIANO avec le geste, le morceau ou le style que tu voudrais jouer librement."
+        },
+        {
+          "version": 2,
+          "status": "brouillon",
+          "title": "Pourquoi la même méthode ne marche pas pour tout le monde ?",
+          "objective": "Conversion : personnalisation et accompagnement",
+          "hook": "Deux élèves peuvent avoir le même niveau et avoir besoin de cours complètement différents.",
+          "development": "L’un veut accompagner sa voix, l’autre veut interpréter du classique. Le premier peut travailler les grilles et le rythme ; le second peut avoir besoin de lecture et de technique. Je ne leur donnerais pas automatiquement le même programme. C’est pour cela que mon accompagnement Piano 3D commence par un bilan personnel, puis trois mois de suivi. La formation complète est incluse et l’accompagnement coûte 497 euros. Si tu veux savoir si cela correspond à ton objectif, regarde la présentation dans ma bio.",
+          "demonstration": "Montrer une grille d’accords puis une courte phrase écrite originale ; jouer les deux approches.",
+          "durationSeconds": 65,
+          "description": "Pourquoi la même méthode ne marche pas pour tout le monde ? 🎹 personnalisation et accompagnement. Découvre la présentation dans ma bio et réserve un appel si l’accompagnement te correspond.",
+          "cta": "Découvre la présentation dans ma bio et réserve un appel si l’accompagnement te correspond."
         }
       ]
     },
@@ -558,6 +770,14 @@
           "title": "Story · Est-ce que ton piano te laisse choisir ?",
           "text": "Écran 1 — « Quelle idée de ces quinze jours as-tu vraiment essayée au piano ? » Boîte à questions.\n\nÉcran 2 — « Écoute deux versions du même passage. Laquelle choisirais-tu, et pourquoi ? »\n\nÉcran 3 — « Réponds PIANO avec la question qu’on devrait traiter la prochaine fois. »",
           "cta": "Écris PIANO avec le geste, le morceau ou le style que tu voudrais jouer librement."
+        },
+        {
+          "version": 2,
+          "status": "brouillon",
+          "title": "Story · Pourquoi la même méthode ne marche pas pour tout le monde ?",
+          "objective": "Conversion : personnalisation et accompagnement",
+          "text": "Écran 1 — Pourquoi la même méthode ne marche pas pour tout le monde ?\nÉcran 2 — Montrer un extrait de la démonstration : Montrer une grille d’accords puis une courte phrase écrite originale ; jouer les deux approches.\nÉcran 3 — Découvre la présentation dans ma bio et réserve un appel si l’accompagnement te correspond.",
+          "cta": "Découvre la présentation dans ma bio et réserve un appel si l’accompagnement te correspond."
         }
       ]
     }
