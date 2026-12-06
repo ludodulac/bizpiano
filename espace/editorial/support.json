@@ -1,0 +1,761 @@
+{
+  "schema": 1,
+  "items": [
+    {
+      "id": "piano3d-j01-dm",
+      "kind": "dm",
+      "versions": [
+        {
+          "version": 1,
+          "status": "brouillon",
+          "title": "Message du jour",
+          "objective": "Ouvrir une conversation et comprendre le blocage avant de proposer une ressource.",
+          "text": "Merci pour ton message ! Quand tu enlèves la partition, tu bloques plutôt pour choisir les notes ou pour trouver un rythme ?",
+          "cta": "Écris LIBRE et dis-moi : sans partition, c’est le choix des notes ou le rythme qui bloque ?"
+        }
+      ]
+    },
+    {
+      "id": "piano3d-j01-welcome",
+      "kind": "dm",
+      "versions": [
+        {
+          "version": 1,
+          "status": "brouillon",
+          "title": "Accueil après une interaction",
+          "objective": "Encourager une réponse spontanée, sans message de masse.",
+          "text": "Merci pour ton retour ! Tu joues déjà un peu, ou tu aimerais te remettre au piano ?",
+          "cta": "Choisis seulement la prochaine action utile."
+        }
+      ]
+    },
+    {
+      "id": "piano3d-j01-followup",
+      "kind": "followup",
+      "versions": [
+        {
+          "version": 1,
+          "status": "brouillon",
+          "title": "Relance après un intérêt exprimé",
+          "objective": "Savoir si la personne souhaite poursuivre sans insister.",
+          "text": "Coucou ! Tu as eu l’occasion d’essayer ce dont on parlait ? Si ce n’est plus le bon moment, aucun souci.",
+          "cta": "Choisis seulement la prochaine action utile."
+        }
+      ]
+    },
+    {
+      "id": "piano3d-j02-dm",
+      "kind": "dm",
+      "versions": [
+        {
+          "version": 1,
+          "status": "brouillon",
+          "title": "Message du jour",
+          "objective": "Ouvrir une conversation et comprendre le blocage avant de proposer une ressource.",
+          "text": "Si j’ai bien compris, tu veux jouer sans devoir attendre d’avoir trouvé la partition parfaite. Est-ce que tu cherches une piste à essayer seul ou quelqu’un qui t’aide à construire une méthode ? J’explique mon accompagnement Piano 3D à 497 € ici : {vsl}",
+          "cta": "Écris CHANSON et donne-moi un morceau que tu aimerais accompagner."
+        }
+      ]
+    },
+    {
+      "id": "piano3d-j02-welcome",
+      "kind": "dm",
+      "versions": [
+        {
+          "version": 1,
+          "status": "brouillon",
+          "title": "Accueil après une interaction",
+          "objective": "Encourager une réponse spontanée, sans message de masse.",
+          "text": "Merci pour ton retour ! Tu joues déjà un peu, ou tu aimerais te remettre au piano ?",
+          "cta": "Choisis seulement la prochaine action utile."
+        }
+      ]
+    },
+    {
+      "id": "piano3d-j02-followup",
+      "kind": "followup",
+      "versions": [
+        {
+          "version": 1,
+          "status": "brouillon",
+          "title": "Relance après un intérêt exprimé",
+          "objective": "Savoir si la personne souhaite poursuivre sans insister.",
+          "text": "Coucou ! Tu as eu l’occasion d’essayer ce dont on parlait ? Si ce n’est plus le bon moment, aucun souci.",
+          "cta": "Choisis seulement la prochaine action utile."
+        }
+      ]
+    },
+    {
+      "id": "piano3d-j02-vsl",
+      "kind": "dm",
+      "versions": [
+        {
+          "version": 1,
+          "status": "brouillon",
+          "title": "Présenter le programme et son tarif",
+          "objective": "Qualifier une demande de suivi avant tout rendez-vous.",
+          "text": "Voici la présentation de mon accompagnement Piano 3D de trois mois à 497 € : {vsl}. Si ça correspond à ce que tu cherches, dis-moi ce que tu aimerais réussir à jouer.",
+          "cta": "Choisis seulement la prochaine action utile."
+        }
+      ]
+    },
+    {
+      "id": "piano3d-j03-dm",
+      "kind": "dm",
+      "versions": [
+        {
+          "version": 1,
+          "status": "brouillon",
+          "title": "Message du jour",
+          "objective": "Ouvrir une conversation et comprendre le blocage avant de proposer une ressource.",
+          "text": "D’après ce que tu m’as expliqué, un accompagnement personnalisé pourrait être adapté. Piano 3D coûte 497 € et comprend trois mois de suivi. Voici la présentation : {vsl}. Si le cadre te convient, l’appel découverte est gratuit : {call}",
+          "cta": "Écris DEUX NOTES si tu veux passer de jouer un texte à inventer une réponse."
+        }
+      ]
+    },
+    {
+      "id": "piano3d-j03-welcome",
+      "kind": "dm",
+      "versions": [
+        {
+          "version": 1,
+          "status": "brouillon",
+          "title": "Accueil après une interaction",
+          "objective": "Encourager une réponse spontanée, sans message de masse.",
+          "text": "Merci pour ton retour ! Tu joues déjà un peu, ou tu aimerais te remettre au piano ?",
+          "cta": "Choisis seulement la prochaine action utile."
+        }
+      ]
+    },
+    {
+      "id": "piano3d-j03-followup",
+      "kind": "followup",
+      "versions": [
+        {
+          "version": 1,
+          "status": "brouillon",
+          "title": "Relance après un intérêt exprimé",
+          "objective": "Savoir si la personne souhaite poursuivre sans insister.",
+          "text": "Coucou ! Tu as eu l’occasion d’essayer ce dont on parlait ? Si ce n’est plus le bon moment, aucun souci.",
+          "cta": "Choisis seulement la prochaine action utile."
+        }
+      ]
+    },
+    {
+      "id": "piano3d-j03-call",
+      "kind": "call",
+      "versions": [
+        {
+          "version": 1,
+          "status": "brouillon",
+          "title": "Proposer ou préparer un appel",
+          "objective": "Réserver un appel seulement si le besoin et le budget correspondent.",
+          "text": "Si le suivi de trois mois à 497 € correspond à ton projet, tu peux choisir un créneau ici : {call}. Qu’aimerais-tu pouvoir jouer ou comprendre dans trois mois ?",
+          "cta": "Choisis seulement la prochaine action utile."
+        }
+      ]
+    },
+    {
+      "id": "piano3d-j04-dm",
+      "kind": "dm",
+      "versions": [
+        {
+          "version": 1,
+          "status": "brouillon",
+          "title": "Message du jour",
+          "objective": "Ouvrir une conversation et comprendre le blocage avant de proposer une ressource.",
+          "text": "Voici Accord Éclair, ma masterclass gratuite de 53 minutes pour comprendre les accords : {freebie}. Essaie de comparer un accord majeur et mineur au clavier. Qu’est-ce que tu entends quand tu ne changes qu’une note ?",
+          "cta": "Écris ACCORD pour recevoir la masterclass gratuite Accord Éclair (53 min)."
+        }
+      ]
+    },
+    {
+      "id": "piano3d-j04-welcome",
+      "kind": "dm",
+      "versions": [
+        {
+          "version": 1,
+          "status": "brouillon",
+          "title": "Accueil après une interaction",
+          "objective": "Encourager une réponse spontanée, sans message de masse.",
+          "text": "Merci pour ton retour ! Tu joues déjà un peu, ou tu aimerais te remettre au piano ?",
+          "cta": "Choisis seulement la prochaine action utile."
+        }
+      ]
+    },
+    {
+      "id": "piano3d-j04-followup",
+      "kind": "followup",
+      "versions": [
+        {
+          "version": 1,
+          "status": "brouillon",
+          "title": "Relance après un intérêt exprimé",
+          "objective": "Savoir si la personne souhaite poursuivre sans insister.",
+          "text": "Coucou ! Tu as eu l’occasion d’essayer ce dont on parlait ? Si ce n’est plus le bon moment, aucun souci.",
+          "cta": "Choisis seulement la prochaine action utile."
+        }
+      ]
+    },
+    {
+      "id": "piano3d-j04-freebie",
+      "kind": "dm",
+      "versions": [
+        {
+          "version": 1,
+          "status": "brouillon",
+          "title": "Envoyer la masterclass Accords Éclairs",
+          "objective": "Aider la personne à essayer quelque chose avant de décider.",
+          "text": "Tu peux commencer par ma masterclass gratuite de 53 min sur les accords : {freebie}. Si tu l’essaies, dis-moi lequel des exercices t’aide le plus.",
+          "cta": "Choisis seulement la prochaine action utile."
+        }
+      ]
+    },
+    {
+      "id": "piano3d-j05-dm",
+      "kind": "dm",
+      "versions": [
+        {
+          "version": 1,
+          "status": "brouillon",
+          "title": "Message du jour",
+          "objective": "Ouvrir une conversation et comprendre le blocage avant de proposer une ressource.",
+          "text": "Petit retour sur Accord Éclair : tu as eu l’occasion d’essayer un accord ? Si ça n’a pas été le moment, aucun souci. Si tu l’as essayé, dis-moi juste où ça coince et je te proposerai un point de départ.",
+          "cta": "Écris GAUCHE et raconte-moi à quel moment tes deux mains se perdent."
+        }
+      ]
+    },
+    {
+      "id": "piano3d-j05-welcome",
+      "kind": "dm",
+      "versions": [
+        {
+          "version": 1,
+          "status": "brouillon",
+          "title": "Accueil après une interaction",
+          "objective": "Encourager une réponse spontanée, sans message de masse.",
+          "text": "Merci pour ton retour ! Tu joues déjà un peu, ou tu aimerais te remettre au piano ?",
+          "cta": "Choisis seulement la prochaine action utile."
+        }
+      ]
+    },
+    {
+      "id": "piano3d-j05-followup",
+      "kind": "followup",
+      "versions": [
+        {
+          "version": 1,
+          "status": "brouillon",
+          "title": "Relance après un intérêt exprimé",
+          "objective": "Savoir si la personne souhaite poursuivre sans insister.",
+          "text": "Coucou ! Tu as eu l’occasion d’essayer ce dont on parlait ? Si ce n’est plus le bon moment, aucun souci.",
+          "cta": "Choisis seulement la prochaine action utile."
+        }
+      ]
+    },
+    {
+      "id": "piano3d-j06-dm",
+      "kind": "dm",
+      "versions": [
+        {
+          "version": 1,
+          "status": "brouillon",
+          "title": "Message du jour",
+          "objective": "Ouvrir une conversation et comprendre le blocage avant de proposer une ressource.",
+          "text": "Piano 3D à 497 €, c’est la formation complète, un premier appel vidéo d’une heure, un programme personnalisé, trois mois de suivi direct et cinq formations bonus. Je réponds habituellement sous 24 à 48 h, sauf circonstance exceptionnelle. La présentation est ici : {vsl}",
+          "cta": "Écris SUIVI pour voir ce que contient Piano 3D, à 497 €."
+        }
+      ]
+    },
+    {
+      "id": "piano3d-j06-welcome",
+      "kind": "dm",
+      "versions": [
+        {
+          "version": 1,
+          "status": "brouillon",
+          "title": "Accueil après une interaction",
+          "objective": "Encourager une réponse spontanée, sans message de masse.",
+          "text": "Merci pour ton retour ! Tu joues déjà un peu, ou tu aimerais te remettre au piano ?",
+          "cta": "Choisis seulement la prochaine action utile."
+        }
+      ]
+    },
+    {
+      "id": "piano3d-j06-followup",
+      "kind": "followup",
+      "versions": [
+        {
+          "version": 1,
+          "status": "brouillon",
+          "title": "Relance après un intérêt exprimé",
+          "objective": "Savoir si la personne souhaite poursuivre sans insister.",
+          "text": "Coucou ! Tu as eu l’occasion d’essayer ce dont on parlait ? Si ce n’est plus le bon moment, aucun souci.",
+          "cta": "Choisis seulement la prochaine action utile."
+        }
+      ]
+    },
+    {
+      "id": "piano3d-j06-vsl",
+      "kind": "dm",
+      "versions": [
+        {
+          "version": 1,
+          "status": "brouillon",
+          "title": "Présenter le programme et son tarif",
+          "objective": "Qualifier une demande de suivi avant tout rendez-vous.",
+          "text": "Voici la présentation de mon accompagnement Piano 3D de trois mois à 497 € : {vsl}. Si ça correspond à ce que tu cherches, dis-moi ce que tu aimerais réussir à jouer.",
+          "cta": "Choisis seulement la prochaine action utile."
+        }
+      ]
+    },
+    {
+      "id": "piano3d-j07-dm",
+      "kind": "dm",
+      "versions": [
+        {
+          "version": 1,
+          "status": "brouillon",
+          "title": "Message du jour",
+          "objective": "Ouvrir une conversation et comprendre le blocage avant de proposer une ressource.",
+          "text": "Je comprends : ce n’est pas seulement le prix, c’est aussi la peur de ne pas trouver le temps. Quel créneau serait réellement possible dans ta semaine ? Si tu veux examiner le cadre avant de décider, voici la présentation des 497 € : {vsl}",
+          "cta": "Écris TEMPS et dis-moi quel moment de la semaine est réaliste pour toi."
+        }
+      ]
+    },
+    {
+      "id": "piano3d-j07-welcome",
+      "kind": "dm",
+      "versions": [
+        {
+          "version": 1,
+          "status": "brouillon",
+          "title": "Accueil après une interaction",
+          "objective": "Encourager une réponse spontanée, sans message de masse.",
+          "text": "Merci pour ton retour ! Tu joues déjà un peu, ou tu aimerais te remettre au piano ?",
+          "cta": "Choisis seulement la prochaine action utile."
+        }
+      ]
+    },
+    {
+      "id": "piano3d-j07-followup",
+      "kind": "followup",
+      "versions": [
+        {
+          "version": 1,
+          "status": "brouillon",
+          "title": "Relance après un intérêt exprimé",
+          "objective": "Savoir si la personne souhaite poursuivre sans insister.",
+          "text": "Coucou ! Tu as eu l’occasion d’essayer ce dont on parlait ? Si ce n’est plus le bon moment, aucun souci.",
+          "cta": "Choisis seulement la prochaine action utile."
+        }
+      ]
+    },
+    {
+      "id": "piano3d-j07-call",
+      "kind": "call",
+      "versions": [
+        {
+          "version": 1,
+          "status": "brouillon",
+          "title": "Proposer ou préparer un appel",
+          "objective": "Réserver un appel seulement si le besoin et le budget correspondent.",
+          "text": "Si le suivi de trois mois à 497 € correspond à ton projet, tu peux choisir un créneau ici : {call}. Qu’aimerais-tu pouvoir jouer ou comprendre dans trois mois ?",
+          "cta": "Choisis seulement la prochaine action utile."
+        }
+      ]
+    },
+    {
+      "id": "piano3d-j08-dm",
+      "kind": "dm",
+      "versions": [
+        {
+          "version": 1,
+          "status": "brouillon",
+          "title": "Message du jour",
+          "objective": "Ouvrir une conversation et comprendre le blocage avant de proposer une ressource.",
+          "text": "Merci d’avoir fait le test. Est-ce que le blocage arrive quand tu retrouves les basses ou seulement quand tu changes le rythme ? Pour répondre, prends un morceau qui te plaît, pas un exercice parfait.",
+          "cta": "Écris NIVEAU avec l’étape qui te bloque ; je te réponds sur ce point précis."
+        }
+      ]
+    },
+    {
+      "id": "piano3d-j08-welcome",
+      "kind": "dm",
+      "versions": [
+        {
+          "version": 1,
+          "status": "brouillon",
+          "title": "Accueil après une interaction",
+          "objective": "Encourager une réponse spontanée, sans message de masse.",
+          "text": "Merci pour ton retour ! Tu joues déjà un peu, ou tu aimerais te remettre au piano ?",
+          "cta": "Choisis seulement la prochaine action utile."
+        }
+      ]
+    },
+    {
+      "id": "piano3d-j08-followup",
+      "kind": "followup",
+      "versions": [
+        {
+          "version": 1,
+          "status": "brouillon",
+          "title": "Relance après un intérêt exprimé",
+          "objective": "Savoir si la personne souhaite poursuivre sans insister.",
+          "text": "Coucou ! Tu as eu l’occasion d’essayer ce dont on parlait ? Si ce n’est plus le bon moment, aucun souci.",
+          "cta": "Choisis seulement la prochaine action utile."
+        }
+      ]
+    },
+    {
+      "id": "piano3d-j08-metrics",
+      "kind": "dm",
+      "versions": [
+        {
+          "version": 1,
+          "status": "brouillon",
+          "title": "Faire le point",
+          "objective": "Mesurer ce qui a produit de vraies conversations.",
+          "text": "Question de bilan : « Quel message ou sujet a donné lieu à une vraie réponse ? »",
+          "cta": "Choisis seulement la prochaine action utile."
+        }
+      ]
+    },
+    {
+      "id": "piano3d-j09-dm",
+      "kind": "dm",
+      "versions": [
+        {
+          "version": 1,
+          "status": "brouillon",
+          "title": "Message du jour",
+          "objective": "Ouvrir une conversation et comprendre le blocage avant de proposer une ressource.",
+          "text": "Tu m’avais demandé la présentation de Piano 3D à 497 €. Est-ce qu’il te reste une question sur le programme ou le suivi ? Si tu te reconnais dans l’offre et veux vérifier que c’est adapté, voici l’appel gratuit : {call}",
+          "cta": "Écris STYLE avec une chanson dont tu voudrais changer l’accompagnement."
+        }
+      ]
+    },
+    {
+      "id": "piano3d-j09-welcome",
+      "kind": "dm",
+      "versions": [
+        {
+          "version": 1,
+          "status": "brouillon",
+          "title": "Accueil après une interaction",
+          "objective": "Encourager une réponse spontanée, sans message de masse.",
+          "text": "Merci pour ton retour ! Tu joues déjà un peu, ou tu aimerais te remettre au piano ?",
+          "cta": "Choisis seulement la prochaine action utile."
+        }
+      ]
+    },
+    {
+      "id": "piano3d-j09-followup",
+      "kind": "followup",
+      "versions": [
+        {
+          "version": 1,
+          "status": "brouillon",
+          "title": "Relance après un intérêt exprimé",
+          "objective": "Savoir si la personne souhaite poursuivre sans insister.",
+          "text": "Coucou ! Tu as eu l’occasion d’essayer ce dont on parlait ? Si ce n’est plus le bon moment, aucun souci.",
+          "cta": "Choisis seulement la prochaine action utile."
+        }
+      ]
+    },
+    {
+      "id": "piano3d-j09-call",
+      "kind": "call",
+      "versions": [
+        {
+          "version": 1,
+          "status": "brouillon",
+          "title": "Proposer ou préparer un appel",
+          "objective": "Réserver un appel seulement si le besoin et le budget correspondent.",
+          "text": "Si le suivi de trois mois à 497 € correspond à ton projet, tu peux choisir un créneau ici : {call}. Qu’aimerais-tu pouvoir jouer ou comprendre dans trois mois ?",
+          "cta": "Choisis seulement la prochaine action utile."
+        }
+      ]
+    },
+    {
+      "id": "piano3d-j10-welcome",
+      "kind": "dm",
+      "versions": [
+        {
+          "version": 1,
+          "status": "brouillon",
+          "title": "Accueil après une interaction",
+          "objective": "Encourager une réponse spontanée, sans message de masse.",
+          "text": "Merci pour ton retour ! Tu joues déjà un peu, ou tu aimerais te remettre au piano ?",
+          "cta": "Choisis seulement la prochaine action utile."
+        }
+      ]
+    },
+    {
+      "id": "piano3d-j10-followup",
+      "kind": "followup",
+      "versions": [
+        {
+          "version": 1,
+          "status": "brouillon",
+          "title": "Relance après un intérêt exprimé",
+          "objective": "Savoir si la personne souhaite poursuivre sans insister.",
+          "text": "Coucou ! Tu as eu l’occasion d’essayer ce dont on parlait ? Si ce n’est plus le bon moment, aucun souci.",
+          "cta": "Choisis seulement la prochaine action utile."
+        }
+      ]
+    },
+    {
+      "id": "piano3d-j10-call",
+      "kind": "call",
+      "versions": [
+        {
+          "version": 1,
+          "status": "brouillon",
+          "title": "Proposer ou préparer un appel",
+          "objective": "Réserver un appel seulement si le besoin et le budget correspondent.",
+          "text": "Si le suivi de trois mois à 497 € correspond à ton projet, tu peux choisir un créneau ici : {call}. Qu’aimerais-tu pouvoir jouer ou comprendre dans trois mois ?",
+          "cta": "Choisis seulement la prochaine action utile."
+        }
+      ]
+    },
+    {
+      "id": "piano3d-j11-dm",
+      "kind": "dm",
+      "versions": [
+        {
+          "version": 1,
+          "status": "brouillon",
+          "title": "Message du jour",
+          "objective": "Ouvrir une conversation et comprendre le blocage avant de proposer une ressource.",
+          "text": "Tu n’as pas besoin de me montrer un morceau difficile. Si tu veux essayer sans pression, voici Accord Éclair : {freebie}. Prends une idée, teste-la au piano et dis-moi si tu arrives à la refaire sans aide.",
+          "cta": "Écris DÉBUT si tu veux une première piste pour jouer librement à ton niveau."
+        }
+      ]
+    },
+    {
+      "id": "piano3d-j11-welcome",
+      "kind": "dm",
+      "versions": [
+        {
+          "version": 1,
+          "status": "brouillon",
+          "title": "Accueil après une interaction",
+          "objective": "Encourager une réponse spontanée, sans message de masse.",
+          "text": "Merci pour ton retour ! Tu joues déjà un peu, ou tu aimerais te remettre au piano ?",
+          "cta": "Choisis seulement la prochaine action utile."
+        }
+      ]
+    },
+    {
+      "id": "piano3d-j11-followup",
+      "kind": "followup",
+      "versions": [
+        {
+          "version": 1,
+          "status": "brouillon",
+          "title": "Relance après un intérêt exprimé",
+          "objective": "Savoir si la personne souhaite poursuivre sans insister.",
+          "text": "Coucou ! Tu as eu l’occasion d’essayer ce dont on parlait ? Si ce n’est plus le bon moment, aucun souci.",
+          "cta": "Choisis seulement la prochaine action utile."
+        }
+      ]
+    },
+    {
+      "id": "piano3d-j11-freebie",
+      "kind": "dm",
+      "versions": [
+        {
+          "version": 1,
+          "status": "brouillon",
+          "title": "Envoyer la masterclass Accords Éclairs",
+          "objective": "Aider la personne à essayer quelque chose avant de décider.",
+          "text": "Tu peux commencer par ma masterclass gratuite de 53 min sur les accords : {freebie}. Si tu l’essaies, dis-moi lequel des exercices t’aide le plus.",
+          "cta": "Choisis seulement la prochaine action utile."
+        }
+      ]
+    },
+    {
+      "id": "piano3d-j12-welcome",
+      "kind": "dm",
+      "versions": [
+        {
+          "version": 1,
+          "status": "brouillon",
+          "title": "Accueil après une interaction",
+          "objective": "Encourager une réponse spontanée, sans message de masse.",
+          "text": "Merci pour ton retour ! Tu joues déjà un peu, ou tu aimerais te remettre au piano ?",
+          "cta": "Choisis seulement la prochaine action utile."
+        }
+      ]
+    },
+    {
+      "id": "piano3d-j12-followup",
+      "kind": "followup",
+      "versions": [
+        {
+          "version": 1,
+          "status": "brouillon",
+          "title": "Relance après un intérêt exprimé",
+          "objective": "Savoir si la personne souhaite poursuivre sans insister.",
+          "text": "Coucou ! Tu as eu l’occasion d’essayer ce dont on parlait ? Si ce n’est plus le bon moment, aucun souci.",
+          "cta": "Choisis seulement la prochaine action utile."
+        }
+      ]
+    },
+    {
+      "id": "piano3d-j12-followcall",
+      "kind": "followup",
+      "versions": [
+        {
+          "version": 1,
+          "status": "brouillon",
+          "title": "Suite d’un appel",
+          "objective": "Clarifier la prochaine étape sans pression.",
+          "text": "On avait retenu comme prochaine étape : [rappeler la décision convenue]. Est-ce que ça correspond toujours à ce que tu veux faire ? Si tu souhaites démarrer, je peux te redonner le lien.",
+          "cta": "Choisis seulement la prochaine action utile."
+        }
+      ]
+    },
+    {
+      "id": "piano3d-j13-welcome",
+      "kind": "dm",
+      "versions": [
+        {
+          "version": 1,
+          "status": "brouillon",
+          "title": "Accueil après une interaction",
+          "objective": "Encourager une réponse spontanée, sans message de masse.",
+          "text": "Merci pour ton retour ! Tu joues déjà un peu, ou tu aimerais te remettre au piano ?",
+          "cta": "Choisis seulement la prochaine action utile."
+        }
+      ]
+    },
+    {
+      "id": "piano3d-j13-followup",
+      "kind": "followup",
+      "versions": [
+        {
+          "version": 1,
+          "status": "brouillon",
+          "title": "Relance après un intérêt exprimé",
+          "objective": "Savoir si la personne souhaite poursuivre sans insister.",
+          "text": "Coucou ! Tu as eu l’occasion d’essayer ce dont on parlait ? Si ce n’est plus le bon moment, aucun souci.",
+          "cta": "Choisis seulement la prochaine action utile."
+        }
+      ]
+    },
+    {
+      "id": "piano3d-j14-welcome",
+      "kind": "dm",
+      "versions": [
+        {
+          "version": 1,
+          "status": "brouillon",
+          "title": "Accueil après une interaction",
+          "objective": "Encourager une réponse spontanée, sans message de masse.",
+          "text": "Merci pour ton retour ! Tu joues déjà un peu, ou tu aimerais te remettre au piano ?",
+          "cta": "Choisis seulement la prochaine action utile."
+        }
+      ]
+    },
+    {
+      "id": "piano3d-j14-followup",
+      "kind": "followup",
+      "versions": [
+        {
+          "version": 1,
+          "status": "brouillon",
+          "title": "Relance après un intérêt exprimé",
+          "objective": "Savoir si la personne souhaite poursuivre sans insister.",
+          "text": "Coucou ! Tu as eu l’occasion d’essayer ce dont on parlait ? Si ce n’est plus le bon moment, aucun souci.",
+          "cta": "Choisis seulement la prochaine action utile."
+        }
+      ]
+    },
+    {
+      "id": "piano3d-j14-call",
+      "kind": "call",
+      "versions": [
+        {
+          "version": 1,
+          "status": "brouillon",
+          "title": "Proposer ou préparer un appel",
+          "objective": "Réserver un appel seulement si le besoin et le budget correspondent.",
+          "text": "Si le suivi de trois mois à 497 € correspond à ton projet, tu peux choisir un créneau ici : {call}. Qu’aimerais-tu pouvoir jouer ou comprendre dans trois mois ?",
+          "cta": "Choisis seulement la prochaine action utile."
+        }
+      ]
+    },
+    {
+      "id": "piano3d-j14-switch",
+      "kind": "dm",
+      "versions": [
+        {
+          "version": 1,
+          "status": "brouillon",
+          "title": "Choisir le bon parcours",
+          "objective": "Fournir la ressource adaptée au niveau d’intérêt.",
+          "text": "Option essai : « Si tu veux faire un essai d’abord, voici ma masterclass gratuite : {freebie}. »\nOption suivi : « Voici la présentation du suivi de trois mois à 497 € : {vsl}. »",
+          "cta": "Choisis seulement la prochaine action utile."
+        }
+      ]
+    },
+    {
+      "id": "piano3d-j15-welcome",
+      "kind": "dm",
+      "versions": [
+        {
+          "version": 1,
+          "status": "brouillon",
+          "title": "Accueil après une interaction",
+          "objective": "Encourager une réponse spontanée, sans message de masse.",
+          "text": "Merci pour ton retour ! Tu joues déjà un peu, ou tu aimerais te remettre au piano ?",
+          "cta": "Choisis seulement la prochaine action utile."
+        }
+      ]
+    },
+    {
+      "id": "piano3d-j15-followup",
+      "kind": "followup",
+      "versions": [
+        {
+          "version": 1,
+          "status": "brouillon",
+          "title": "Relance après un intérêt exprimé",
+          "objective": "Savoir si la personne souhaite poursuivre sans insister.",
+          "text": "Coucou ! Tu as eu l’occasion d’essayer ce dont on parlait ? Si ce n’est plus le bon moment, aucun souci.",
+          "cta": "Choisis seulement la prochaine action utile."
+        }
+      ]
+    },
+    {
+      "id": "piano3d-j15-metrics",
+      "kind": "dm",
+      "versions": [
+        {
+          "version": 1,
+          "status": "brouillon",
+          "title": "Faire le point",
+          "objective": "Mesurer ce qui a produit de vraies conversations.",
+          "text": "Question de bilan : « Quel message ou sujet a donné lieu à une vraie réponse ? »",
+          "cta": "Choisis seulement la prochaine action utile."
+        }
+      ]
+    },
+    {
+      "id": "piano3d-j15-plan",
+      "kind": "dm",
+      "versions": [
+        {
+          "version": 1,
+          "status": "brouillon",
+          "title": "Préparer la campagne suivante",
+          "objective": "Proposer un seul test d’amélioration commercial.",
+          "text": "Pour le prochain test, je garde [ce qui a déclenché des échanges] et je change uniquement [le point à tester].",
+          "cta": "Choisis seulement la prochaine action utile."
+        }
+      ]
+    }
+  ]
+}

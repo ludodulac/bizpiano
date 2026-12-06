@@ -1,0 +1,747 @@
+{
+  "j01-1": {
+    "content": [
+      "piano3d-j01-dm"
+    ],
+    "links": [
+      "instagram",
+      "prospects"
+    ],
+    "steps": "Ouvre Instagram, reprends le dernier message et adapte le texte à ce que la personne a dit. Pose une seule question ; n’envoie pas de lien si elle n’en a pas demandé."
+  },
+  "j01-2": {
+    "content": [
+      "piano3d-j01-dm"
+    ],
+    "links": [
+      "instagram",
+      "prospects"
+    ],
+    "steps": "Ouvre Instagram, reprends le dernier message et adapte le texte à ce que la personne a dit. Pose une seule question ; n’envoie pas de lien si elle n’en a pas demandé."
+  },
+  "j01-3": {
+    "content": [
+      "piano3d-j01-welcome"
+    ],
+    "links": [
+      "instagram"
+    ],
+    "steps": "Dans Instagram, ouvre les nouvelles interactions. Écris seulement à une personne qui a déjà répondu, commenté ou demandé quelque chose."
+  },
+  "j01-4": {
+    "content": [
+      "piano3d-j01-followup"
+    ],
+    "links": [
+      "instagram",
+      "prospects"
+    ],
+    "steps": "Dans Prospects, vérifie la prochaine action et la date. N’envoie qu’une relance si une suite était attendue. Sans réponse ensuite, laisse la porte ouverte."
+  },
+  "j01-5": {
+    "content": [
+      "piano3d-j01-reel",
+      "piano3d-j01-story"
+    ],
+    "links": [
+      "instagram"
+    ],
+    "steps": "Lis le Reel et sa description, tourne la démonstration au piano, puis adapte la story à la conversation que tu veux ouvrir."
+  },
+  "j02-1": {
+    "content": [
+      "piano3d-j02-dm"
+    ],
+    "links": [
+      "instagram",
+      "prospects"
+    ],
+    "steps": "Ouvre Instagram, reprends le dernier message et adapte le texte à ce que la personne a dit. Pose une seule question ; n’envoie pas de lien si elle n’en a pas demandé."
+  },
+  "j02-2": {
+    "content": [
+      "piano3d-j02-vsl"
+    ],
+    "links": [
+      "vsl",
+      "prospects"
+    ],
+    "steps": "Vérifie que la personne cherche un accompagnement. Donne le prix avant l’appel. Ne promets pas de résultat ni de place sans l’avoir vérifiée."
+  },
+  "j02-3": {
+    "content": [
+      "piano3d-j02-welcome"
+    ],
+    "links": [
+      "instagram"
+    ],
+    "steps": "Dans Instagram, ouvre les nouvelles interactions. Écris seulement à une personne qui a déjà répondu, commenté ou demandé quelque chose."
+  },
+  "j02-4": {
+    "content": [
+      "piano3d-j02-followup"
+    ],
+    "links": [
+      "instagram",
+      "prospects"
+    ],
+    "steps": "Dans Prospects, vérifie la prochaine action et la date. N’envoie qu’une relance si une suite était attendue. Sans réponse ensuite, laisse la porte ouverte."
+  },
+  "j02-5": {
+    "content": [
+      "piano3d-j02-reel",
+      "piano3d-j02-story"
+    ],
+    "links": [
+      "instagram"
+    ],
+    "steps": "Lis le Reel et sa description, tourne la démonstration au piano, puis adapte la story à la conversation que tu veux ouvrir."
+  },
+  "j03-1": {
+    "content": [
+      "piano3d-j03-call"
+    ],
+    "links": [
+      "call",
+      "vsl",
+      "prospects"
+    ],
+    "steps": "1. Vérifie le besoin musical et que la personne connaît les 497 €.\n2. Consulte les réponses dans Calendly si elle a réservé.\n3. Note un résultat concret à lui demander pour préparer l’appel."
+  },
+  "j03-2": {
+    "content": [
+      "piano3d-j03-dm"
+    ],
+    "links": [
+      "instagram",
+      "prospects"
+    ],
+    "steps": "Ouvre Instagram, reprends le dernier message et adapte le texte à ce que la personne a dit. Pose une seule question ; n’envoie pas de lien si elle n’en a pas demandé."
+  },
+  "j03-3": {
+    "content": [
+      "piano3d-j03-welcome"
+    ],
+    "links": [
+      "instagram"
+    ],
+    "steps": "Dans Instagram, ouvre les nouvelles interactions. Écris seulement à une personne qui a déjà répondu, commenté ou demandé quelque chose."
+  },
+  "j03-4": {
+    "content": [
+      "piano3d-j03-followup"
+    ],
+    "links": [
+      "instagram",
+      "prospects"
+    ],
+    "steps": "Dans Prospects, vérifie la prochaine action et la date. N’envoie qu’une relance si une suite était attendue. Sans réponse ensuite, laisse la porte ouverte."
+  },
+  "j03-5": {
+    "content": [
+      "piano3d-j03-reel",
+      "piano3d-j03-story"
+    ],
+    "links": [
+      "instagram"
+    ],
+    "steps": "Lis le Reel et sa description, tourne la démonstration au piano, puis adapte la story à la conversation que tu veux ouvrir."
+  },
+  "j04-1": {
+    "content": [
+      "piano3d-j04-dm"
+    ],
+    "links": [
+      "instagram",
+      "prospects"
+    ],
+    "steps": "Ouvre Instagram, reprends le dernier message et adapte le texte à ce que la personne a dit. Pose une seule question ; n’envoie pas de lien si elle n’en a pas demandé."
+  },
+  "j04-2": {
+    "content": [
+      "piano3d-j04-freebie"
+    ],
+    "links": [
+      "freebie",
+      "instagram"
+    ],
+    "steps": "Confirme que la personne a envie de faire un essai sur les accords. Envoie le formulaire, pas la page de destination. Note ensuite l’envoi seulement si la conversation mérite un suivi."
+  },
+  "j04-3": {
+    "content": [
+      "piano3d-j04-welcome"
+    ],
+    "links": [
+      "instagram"
+    ],
+    "steps": "Dans Instagram, ouvre les nouvelles interactions. Écris seulement à une personne qui a déjà répondu, commenté ou demandé quelque chose."
+  },
+  "j04-4": {
+    "content": [
+      "piano3d-j04-followup"
+    ],
+    "links": [
+      "instagram",
+      "prospects"
+    ],
+    "steps": "Dans Prospects, vérifie la prochaine action et la date. N’envoie qu’une relance si une suite était attendue. Sans réponse ensuite, laisse la porte ouverte."
+  },
+  "j04-5": {
+    "content": [
+      "piano3d-j04-reel",
+      "piano3d-j04-story"
+    ],
+    "links": [
+      "instagram"
+    ],
+    "steps": "Lis le Reel et sa description, tourne la démonstration au piano, puis adapte la story à la conversation que tu veux ouvrir."
+  },
+  "j05-1": {
+    "content": [
+      "piano3d-j05-dm"
+    ],
+    "links": [
+      "instagram",
+      "prospects"
+    ],
+    "steps": "Ouvre Instagram, reprends le dernier message et adapte le texte à ce que la personne a dit. Pose une seule question ; n’envoie pas de lien si elle n’en a pas demandé."
+  },
+  "j05-2": {
+    "content": [
+      "piano3d-j05-followup"
+    ],
+    "links": [
+      "instagram",
+      "prospects"
+    ],
+    "steps": "Dans Prospects, vérifie la prochaine action et la date. N’envoie qu’une relance si une suite était attendue. Sans réponse ensuite, laisse la porte ouverte."
+  },
+  "j05-3": {
+    "content": [
+      "piano3d-j05-welcome"
+    ],
+    "links": [
+      "instagram"
+    ],
+    "steps": "Dans Instagram, ouvre les nouvelles interactions. Écris seulement à une personne qui a déjà répondu, commenté ou demandé quelque chose."
+  },
+  "j05-4": {
+    "content": [
+      "piano3d-j05-followup"
+    ],
+    "links": [
+      "instagram",
+      "prospects"
+    ],
+    "steps": "Dans Prospects, vérifie la prochaine action et la date. N’envoie qu’une relance si une suite était attendue. Sans réponse ensuite, laisse la porte ouverte."
+  },
+  "j05-5": {
+    "content": [
+      "piano3d-j05-reel",
+      "piano3d-j05-story"
+    ],
+    "links": [
+      "instagram"
+    ],
+    "steps": "Lis le Reel et sa description, tourne la démonstration au piano, puis adapte la story à la conversation que tu veux ouvrir."
+  },
+  "j06-1": {
+    "content": [
+      "piano3d-j06-dm"
+    ],
+    "links": [
+      "instagram",
+      "prospects"
+    ],
+    "steps": "Ouvre Instagram, reprends le dernier message et adapte le texte à ce que la personne a dit. Pose une seule question ; n’envoie pas de lien si elle n’en a pas demandé."
+  },
+  "j06-2": {
+    "content": [
+      "piano3d-j06-vsl"
+    ],
+    "links": [
+      "vsl",
+      "prospects"
+    ],
+    "steps": "Vérifie que la personne cherche un accompagnement. Donne le prix avant l’appel. Ne promets pas de résultat ni de place sans l’avoir vérifiée."
+  },
+  "j06-3": {
+    "content": [
+      "piano3d-j06-welcome"
+    ],
+    "links": [
+      "instagram"
+    ],
+    "steps": "Dans Instagram, ouvre les nouvelles interactions. Écris seulement à une personne qui a déjà répondu, commenté ou demandé quelque chose."
+  },
+  "j06-4": {
+    "content": [
+      "piano3d-j06-followup"
+    ],
+    "links": [
+      "instagram",
+      "prospects"
+    ],
+    "steps": "Dans Prospects, vérifie la prochaine action et la date. N’envoie qu’une relance si une suite était attendue. Sans réponse ensuite, laisse la porte ouverte."
+  },
+  "j06-5": {
+    "content": [
+      "piano3d-j06-reel",
+      "piano3d-j06-story"
+    ],
+    "links": [
+      "instagram"
+    ],
+    "steps": "Lis le Reel et sa description, tourne la démonstration au piano, puis adapte la story à la conversation que tu veux ouvrir."
+  },
+  "j07-1": {
+    "content": [
+      "piano3d-j07-dm"
+    ],
+    "links": [
+      "instagram",
+      "prospects"
+    ],
+    "steps": "Ouvre Instagram, reprends le dernier message et adapte le texte à ce que la personne a dit. Pose une seule question ; n’envoie pas de lien si elle n’en a pas demandé."
+  },
+  "j07-2": {
+    "content": [
+      "piano3d-j07-call"
+    ],
+    "links": [
+      "call",
+      "vsl",
+      "prospects"
+    ],
+    "steps": "1. Vérifie le besoin musical et que la personne connaît les 497 €.\n2. Consulte les réponses dans Calendly si elle a réservé.\n3. Note un résultat concret à lui demander pour préparer l’appel."
+  },
+  "j07-3": {
+    "content": [
+      "piano3d-j07-welcome"
+    ],
+    "links": [
+      "instagram"
+    ],
+    "steps": "Dans Instagram, ouvre les nouvelles interactions. Écris seulement à une personne qui a déjà répondu, commenté ou demandé quelque chose."
+  },
+  "j07-4": {
+    "content": [
+      "piano3d-j07-followup"
+    ],
+    "links": [
+      "instagram",
+      "prospects"
+    ],
+    "steps": "Dans Prospects, vérifie la prochaine action et la date. N’envoie qu’une relance si une suite était attendue. Sans réponse ensuite, laisse la porte ouverte."
+  },
+  "j07-5": {
+    "content": [
+      "piano3d-j07-reel",
+      "piano3d-j07-story"
+    ],
+    "links": [
+      "instagram"
+    ],
+    "steps": "Lis le Reel et sa description, tourne la démonstration au piano, puis adapte la story à la conversation que tu veux ouvrir."
+  },
+  "j08-1": {
+    "content": [
+      "piano3d-j08-metrics"
+    ],
+    "links": [
+      "resultats",
+      "call"
+    ],
+    "steps": "Dans Résultats, note seulement les conversations engagées, prospects qualifiés, appels et ventes constatés. Un clic ou une vue ne compte pas comme une conversation."
+  },
+  "j08-2": {
+    "content": [
+      "piano3d-j08-dm"
+    ],
+    "links": [
+      "instagram",
+      "prospects"
+    ],
+    "steps": "Ouvre Instagram, reprends le dernier message et adapte le texte à ce que la personne a dit. Pose une seule question ; n’envoie pas de lien si elle n’en a pas demandé."
+  },
+  "j08-3": {
+    "content": [
+      "piano3d-j08-welcome"
+    ],
+    "links": [
+      "instagram"
+    ],
+    "steps": "Dans Instagram, ouvre les nouvelles interactions. Écris seulement à une personne qui a déjà répondu, commenté ou demandé quelque chose."
+  },
+  "j08-4": {
+    "content": [
+      "piano3d-j08-followup"
+    ],
+    "links": [
+      "instagram",
+      "prospects"
+    ],
+    "steps": "Dans Prospects, vérifie la prochaine action et la date. N’envoie qu’une relance si une suite était attendue. Sans réponse ensuite, laisse la porte ouverte."
+  },
+  "j08-5": {
+    "content": [
+      "piano3d-j08-reel",
+      "piano3d-j08-story"
+    ],
+    "links": [
+      "instagram"
+    ],
+    "steps": "Lis le Reel et sa description, tourne la démonstration au piano, puis adapte la story à la conversation que tu veux ouvrir."
+  },
+  "j09-1": {
+    "content": [
+      "piano3d-j09-dm"
+    ],
+    "links": [
+      "instagram",
+      "prospects"
+    ],
+    "steps": "Ouvre Instagram, reprends le dernier message et adapte le texte à ce que la personne a dit. Pose une seule question ; n’envoie pas de lien si elle n’en a pas demandé."
+  },
+  "j09-2": {
+    "content": [
+      "piano3d-j09-call"
+    ],
+    "links": [
+      "call",
+      "vsl",
+      "prospects"
+    ],
+    "steps": "1. Vérifie le besoin musical et que la personne connaît les 497 €.\n2. Consulte les réponses dans Calendly si elle a réservé.\n3. Note un résultat concret à lui demander pour préparer l’appel."
+  },
+  "j09-3": {
+    "content": [
+      "piano3d-j09-welcome"
+    ],
+    "links": [
+      "instagram"
+    ],
+    "steps": "Dans Instagram, ouvre les nouvelles interactions. Écris seulement à une personne qui a déjà répondu, commenté ou demandé quelque chose."
+  },
+  "j09-4": {
+    "content": [
+      "piano3d-j09-followup"
+    ],
+    "links": [
+      "instagram",
+      "prospects"
+    ],
+    "steps": "Dans Prospects, vérifie la prochaine action et la date. N’envoie qu’une relance si une suite était attendue. Sans réponse ensuite, laisse la porte ouverte."
+  },
+  "j09-5": {
+    "content": [
+      "piano3d-j09-reel",
+      "piano3d-j09-story"
+    ],
+    "links": [
+      "instagram"
+    ],
+    "steps": "Lis le Reel et sa description, tourne la démonstration au piano, puis adapte la story à la conversation que tu veux ouvrir."
+  },
+  "j10-1": {
+    "content": [
+      "piano3d-j10-call"
+    ],
+    "links": [
+      "call",
+      "vsl",
+      "prospects"
+    ],
+    "steps": "1. Vérifie le besoin musical et que la personne connaît les 497 €.\n2. Consulte les réponses dans Calendly si elle a réservé.\n3. Note un résultat concret à lui demander pour préparer l’appel."
+  },
+  "j10-2": {
+    "content": [
+      "piano3d-j10-call"
+    ],
+    "links": [
+      "call",
+      "vsl",
+      "prospects"
+    ],
+    "steps": "1. Vérifie le besoin musical et que la personne connaît les 497 €.\n2. Consulte les réponses dans Calendly si elle a réservé.\n3. Note un résultat concret à lui demander pour préparer l’appel."
+  },
+  "j10-3": {
+    "content": [
+      "piano3d-j10-welcome"
+    ],
+    "links": [
+      "instagram"
+    ],
+    "steps": "Dans Instagram, ouvre les nouvelles interactions. Écris seulement à une personne qui a déjà répondu, commenté ou demandé quelque chose."
+  },
+  "j10-4": {
+    "content": [
+      "piano3d-j10-followup"
+    ],
+    "links": [
+      "instagram",
+      "prospects"
+    ],
+    "steps": "Dans Prospects, vérifie la prochaine action et la date. N’envoie qu’une relance si une suite était attendue. Sans réponse ensuite, laisse la porte ouverte."
+  },
+  "j10-5": {
+    "content": [
+      "piano3d-j10-reel",
+      "piano3d-j10-story"
+    ],
+    "links": [
+      "instagram"
+    ],
+    "steps": "Lis le Reel et sa description, tourne la démonstration au piano, puis adapte la story à la conversation que tu veux ouvrir."
+  },
+  "j11-1": {
+    "content": [
+      "piano3d-j11-dm"
+    ],
+    "links": [
+      "instagram",
+      "prospects"
+    ],
+    "steps": "Ouvre Instagram, reprends le dernier message et adapte le texte à ce que la personne a dit. Pose une seule question ; n’envoie pas de lien si elle n’en a pas demandé."
+  },
+  "j11-2": {
+    "content": [
+      "piano3d-j11-freebie"
+    ],
+    "links": [
+      "freebie",
+      "instagram"
+    ],
+    "steps": "Confirme que la personne a envie de faire un essai sur les accords. Envoie le formulaire, pas la page de destination. Note ensuite l’envoi seulement si la conversation mérite un suivi."
+  },
+  "j11-3": {
+    "content": [
+      "piano3d-j11-welcome"
+    ],
+    "links": [
+      "instagram"
+    ],
+    "steps": "Dans Instagram, ouvre les nouvelles interactions. Écris seulement à une personne qui a déjà répondu, commenté ou demandé quelque chose."
+  },
+  "j11-4": {
+    "content": [
+      "piano3d-j11-followup"
+    ],
+    "links": [
+      "instagram",
+      "prospects"
+    ],
+    "steps": "Dans Prospects, vérifie la prochaine action et la date. N’envoie qu’une relance si une suite était attendue. Sans réponse ensuite, laisse la porte ouverte."
+  },
+  "j11-5": {
+    "content": [
+      "piano3d-j11-reel",
+      "piano3d-j11-story"
+    ],
+    "links": [
+      "instagram"
+    ],
+    "steps": "Lis le Reel et sa description, tourne la démonstration au piano, puis adapte la story à la conversation que tu veux ouvrir."
+  },
+  "j12-1": {
+    "content": [
+      "piano3d-j12-followcall"
+    ],
+    "links": [
+      "payment",
+      "vsl",
+      "prospects"
+    ],
+    "steps": "Relis ce qui a été convenu. Rappelle le prochain pas. Ne donne le lien de paiement que si la personne souhaite démarrer."
+  },
+  "j12-2": {
+    "content": [
+      "piano3d-j12-followcall"
+    ],
+    "links": [
+      "payment",
+      "vsl",
+      "prospects"
+    ],
+    "steps": "Relis ce qui a été convenu. Rappelle le prochain pas. Ne donne le lien de paiement que si la personne souhaite démarrer."
+  },
+  "j12-3": {
+    "content": [
+      "piano3d-j12-welcome"
+    ],
+    "links": [
+      "instagram"
+    ],
+    "steps": "Dans Instagram, ouvre les nouvelles interactions. Écris seulement à une personne qui a déjà répondu, commenté ou demandé quelque chose."
+  },
+  "j12-4": {
+    "content": [
+      "piano3d-j12-followup"
+    ],
+    "links": [
+      "instagram",
+      "prospects"
+    ],
+    "steps": "Dans Prospects, vérifie la prochaine action et la date. N’envoie qu’une relance si une suite était attendue. Sans réponse ensuite, laisse la porte ouverte."
+  },
+  "j12-5": {
+    "content": [
+      "piano3d-j12-reel",
+      "piano3d-j12-story"
+    ],
+    "links": [
+      "instagram"
+    ],
+    "steps": "Lis le Reel et sa description, tourne la démonstration au piano, puis adapte la story à la conversation que tu veux ouvrir."
+  },
+  "j13-1": {
+    "content": [
+      "piano3d-j13-followup"
+    ],
+    "links": [
+      "instagram",
+      "prospects"
+    ],
+    "steps": "Dans Prospects, vérifie la prochaine action et la date. N’envoie qu’une relance si une suite était attendue. Sans réponse ensuite, laisse la porte ouverte."
+  },
+  "j13-2": {
+    "content": [
+      "piano3d-j13-followup"
+    ],
+    "links": [
+      "instagram",
+      "prospects"
+    ],
+    "steps": "Dans Prospects, vérifie la prochaine action et la date. N’envoie qu’une relance si une suite était attendue. Sans réponse ensuite, laisse la porte ouverte."
+  },
+  "j13-3": {
+    "content": [
+      "piano3d-j13-welcome"
+    ],
+    "links": [
+      "instagram"
+    ],
+    "steps": "Dans Instagram, ouvre les nouvelles interactions. Écris seulement à une personne qui a déjà répondu, commenté ou demandé quelque chose."
+  },
+  "j13-4": {
+    "content": [
+      "piano3d-j13-followup"
+    ],
+    "links": [
+      "instagram",
+      "prospects"
+    ],
+    "steps": "Dans Prospects, vérifie la prochaine action et la date. N’envoie qu’une relance si une suite était attendue. Sans réponse ensuite, laisse la porte ouverte."
+  },
+  "j13-5": {
+    "content": [
+      "piano3d-j13-reel",
+      "piano3d-j13-story"
+    ],
+    "links": [
+      "instagram"
+    ],
+    "steps": "Lis le Reel et sa description, tourne la démonstration au piano, puis adapte la story à la conversation que tu veux ouvrir."
+  },
+  "j14-1": {
+    "content": [
+      "piano3d-j14-switch"
+    ],
+    "links": [
+      "freebie",
+      "vsl",
+      "prospects"
+    ],
+    "steps": "Si la personne veut d’abord tester une façon d’apprendre, propose les accords gratuits. Si elle cherche un accompagnement, annonce les 497 € et envoie la présentation."
+  },
+  "j14-2": {
+    "content": [
+      "piano3d-j14-call"
+    ],
+    "links": [
+      "call",
+      "vsl",
+      "prospects"
+    ],
+    "steps": "1. Vérifie le besoin musical et que la personne connaît les 497 €.\n2. Consulte les réponses dans Calendly si elle a réservé.\n3. Note un résultat concret à lui demander pour préparer l’appel."
+  },
+  "j14-3": {
+    "content": [
+      "piano3d-j14-welcome"
+    ],
+    "links": [
+      "instagram"
+    ],
+    "steps": "Dans Instagram, ouvre les nouvelles interactions. Écris seulement à une personne qui a déjà répondu, commenté ou demandé quelque chose."
+  },
+  "j14-4": {
+    "content": [
+      "piano3d-j14-followup"
+    ],
+    "links": [
+      "instagram",
+      "prospects"
+    ],
+    "steps": "Dans Prospects, vérifie la prochaine action et la date. N’envoie qu’une relance si une suite était attendue. Sans réponse ensuite, laisse la porte ouverte."
+  },
+  "j14-5": {
+    "content": [
+      "piano3d-j14-reel",
+      "piano3d-j14-story"
+    ],
+    "links": [
+      "instagram"
+    ],
+    "steps": "Lis le Reel et sa description, tourne la démonstration au piano, puis adapte la story à la conversation que tu veux ouvrir."
+  },
+  "j15-1": {
+    "content": [
+      "piano3d-j15-metrics"
+    ],
+    "links": [
+      "resultats",
+      "call"
+    ],
+    "steps": "Dans Résultats, note seulement les conversations engagées, prospects qualifiés, appels et ventes constatés. Un clic ou une vue ne compte pas comme une conversation."
+  },
+  "j15-2": {
+    "content": [
+      "piano3d-j15-plan"
+    ],
+    "links": [
+      "resultats",
+      "prospects"
+    ],
+    "steps": "Ouvre Résultats et vérifie une seule différence entre les deux parcours : conversations, qualification, appels ou ventes. Donne une prochaine action aux conversations ouvertes."
+  },
+  "j15-3": {
+    "content": [
+      "piano3d-j15-welcome"
+    ],
+    "links": [
+      "instagram"
+    ],
+    "steps": "Dans Instagram, ouvre les nouvelles interactions. Écris seulement à une personne qui a déjà répondu, commenté ou demandé quelque chose."
+  },
+  "j15-4": {
+    "content": [
+      "piano3d-j15-followup"
+    ],
+    "links": [
+      "instagram",
+      "prospects"
+    ],
+    "steps": "Dans Prospects, vérifie la prochaine action et la date. N’envoie qu’une relance si une suite était attendue. Sans réponse ensuite, laisse la porte ouverte."
+  },
+  "j15-5": {
+    "content": [
+      "piano3d-j15-reel",
+      "piano3d-j15-story"
+    ],
+    "links": [
+      "instagram",
+      "resultats"
+    ],
+    "steps": "Lis le Reel et sa description, tourne la démonstration au piano, puis adapte la story à la conversation que tu veux ouvrir."
+  }
+}

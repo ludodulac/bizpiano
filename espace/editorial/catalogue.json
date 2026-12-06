@@ -1,0 +1,485 @@
+{
+  "schema": 1,
+  "items": [
+    {
+      "id": "piano3d-j01-reel",
+      "kind": "reel",
+      "versions": [
+        {
+          "version": 1,
+          "status": "brouillon",
+          "objective": "Reconnaître le premier blocage sans partition et ouvrir un échange",
+          "title": "À partir de quand joues-tu vraiment sans partition ?",
+          "hook": "Tu peux jouer ton morceau du début à la fin… mais ferme la partition et tes mains ne trouvent plus rien ?",
+          "development": "Ce n’est pas le signe qu’il faut abandonner les partitions. Il te manque une étape entre reproduire et inventer. Je vais garder les trois mêmes notes et changer seulement leur ordre. Écoute : la deuxième phrase ne copie pas la première, pourtant les notes vont toujours bien avec la basse. Puis je reprends exactement l’ordre initial, mais j’étire la dernière note. Je n’ai changé ni l’accord ni le doigté de départ. Si tu veux essayer seul, choisis trois notes dans un passage que tu connais, modifie une seule chose et demande-toi ce que tu entends.",
+          "demonstration": "Sur un do grave tenu, jouer do4–mi4–sol4 au même rythme, deux fois. Puis sol4–mi4–do4 et pause. Revenir au premier ordre, tenir sol4 deux temps au lieu d’un. Gros plan de la main droite et laisser sonner chaque variante.",
+          "durationSeconds": 58,
+          "description": "Une basse et trois notes. Le premier pas vers le jeu libre n’est pas de tout réinventer, mais de savoir ce que tu peux garder.",
+          "cta": "Écris LIBRE et dis-moi : c’est le choix des notes ou le rythme qui bloque ?"
+        }
+      ]
+    },
+    {
+      "id": "piano3d-j01-story",
+      "kind": "story",
+      "versions": [
+        {
+          "version": 1,
+          "status": "brouillon",
+          "objective": "Reconnaître le premier blocage sans partition et ouvrir un échange",
+          "title": "Story · À partir de quand joues-tu vraiment sans partition ?",
+          "text": "Écran 1 — « Ton morceau préféré, tu peux en jouer un bout sans la partition ? » Sondage : « Oui, un peu » / « Je bloque ».\n\nÉcran 2 — « J’ai gardé les trois mêmes notes. Écoute ce qui change quand je les mets dans un autre ordre. » Filmer les deux phrases.\n\nÉcran 3 — « Réponds LIBRE et raconte-moi ce que tes mains font quand tu fermes la partition. »",
+          "cta": "Écris LIBRE et dis-moi : c’est le choix des notes ou le rythme qui bloque ?"
+        }
+      ]
+    },
+    {
+      "id": "piano3d-j02-reel",
+      "kind": "reel",
+      "versions": [
+        {
+          "version": 1,
+          "status": "brouillon",
+          "objective": "Identifier l’objectif musical concret d’un débutant ou d’une personne qui reprend",
+          "title": "Dans trois mois, tu voudrais jouer quoi ?",
+          "hook": "« Je veux devenir meilleur au piano » : c’est une intention, pas encore un objectif que tu peux jouer.",
+          "development": "Ton objectif pourrait être d’accompagner le refrain d’une chanson en gardant un rythme stable. Pour commencer, je prends deux accords seulement. Une version : je pose l’accord au premier temps et je laisse résonner. Une autre : je joue la basse au premier temps, puis l’accord au troisième. Je chante le début de la même phrase par-dessus les deux façons. L’exercice n’est pas de faire la version la plus compliquée. C’est de choisir laquelle laisse de la place à ta voix et te permet de tenir le tempo. Prends un refrain que tu aimes et décide ce qui doit marcher à la fin de la semaine.",
+          "demonstration": "Sur quatre temps par accord, faire do majeur puis sol majeur, deux fois. Démo A : accords sur temps 1. Démo B : do puis sol à gauche sur temps 1, accord à droite sur temps 3. Fredonner la même courte phrase originale.",
+          "durationSeconds": 59,
+          "description": "Donne un résultat précis à ta pratique : un refrain tenu en rythme vaut mieux qu’une vague résolution de s’améliorer.",
+          "cta": "Écris CHANSON et donne-moi un morceau que tu aimerais accompagner."
+        }
+      ]
+    },
+    {
+      "id": "piano3d-j02-story",
+      "kind": "story",
+      "versions": [
+        {
+          "version": 1,
+          "status": "brouillon",
+          "objective": "Identifier l’objectif musical concret d’un débutant ou d’une personne qui reprend",
+          "title": "Story · Dans trois mois, tu voudrais jouer quoi ?",
+          "text": "Écran 1 — « À la fin de ces trois mois, je veux pouvoir… » Boîte à questions à compléter avec un morceau ou une situation.\n\nÉcran 2 — « Jouer un refrain entier sans s’arrêter : voilà un objectif qu’on peut entendre. » Montrer les deux accompagnements.\n\nÉcran 3 — « Réponds CHANSON si tu veux me dire quel morceau tu as en tête. »",
+          "cta": "Écris CHANSON et donne-moi un morceau que tu aimerais accompagner."
+        }
+      ]
+    },
+    {
+      "id": "piano3d-j03-reel",
+      "kind": "reel",
+      "versions": [
+        {
+          "version": 1,
+          "status": "brouillon",
+          "objective": "Provoquer une première improvisation courte et reconnaître les demandes d’accompagnement",
+          "title": "Improviser avec deux notes et du silence",
+          "hook": "Quand on te dit « improvise », tu cherches une mélodie géniale ? Commence par répondre à deux notes.",
+          "development": "Prends un do grave, puis choisis mi et sol à la main droite. Fais une petite phrase et n’essaie surtout pas de remplir tout le temps. Laisse deux temps vides. Dans ta réponse, utilise les mêmes notes à l’envers. Tu obtiens une question et une réponse sans inventer d’autres notes. Si tu veux développer le jeu, garde mi et sol, mais place la deuxième note un peu plus tard. Le silence te donne le temps d’écouter et de préparer la suite. C’est souvent le rythme de la phrase qui fait la différence, pas le nombre de touches.",
+          "demonstration": "Compter quatre temps régulièrement. Do2 au temps 1. Question : mi4 temps 1, sol4 temps 2, silence 3–4. Réponse : sol4 temps 1, mi4 temps 2, silence 3–4. Rejouer en décalant la deuxième note sur 3.",
+          "durationSeconds": 54,
+          "description": "Une question, une réponse et deux secondes d’espace. L’improvisation commence par un choix qu’on peut entendre.",
+          "cta": "Écris DEUX NOTES si tu sais déjà jouer des morceaux mais que tu bloques dès qu’il faut improviser."
+        }
+      ]
+    },
+    {
+      "id": "piano3d-j03-story",
+      "kind": "story",
+      "versions": [
+        {
+          "version": 1,
+          "status": "brouillon",
+          "objective": "Provoquer une première improvisation courte et reconnaître les demandes d’accompagnement",
+          "title": "Story · Improviser avec deux notes et du silence",
+          "text": "Écran 1 — « Est-ce que le silence te gêne quand tu improvises ? » Sondage : « Un peu » / « Non, ça m’aide ».\n\nÉcran 2 — « À toi de répondre : je joue mi–sol et je te laisse deux temps. » Filmer la question sans jouer la réponse.\n\nÉcran 3 — « Tu veux être guidé ? Réponds DEUX NOTES et dis-moi à quel moment tu te perds. »",
+          "cta": "Écris DEUX NOTES si tu sais déjà jouer des morceaux mais que tu bloques dès qu’il faut improviser."
+        }
+      ]
+    },
+    {
+      "id": "piano3d-j04-reel",
+      "kind": "reel",
+      "versions": [
+        {
+          "version": 1,
+          "status": "brouillon",
+          "objective": "Rendre tangible le mécanisme des accords et orienter vers Accord Éclair",
+          "title": "Une note qui transforme tout l’accord",
+          "hook": "Tu n’as pas besoin d’apprendre deux formes de main par cœur : regarde ce qui se passe si tu ne changes qu’une seule note.",
+          "development": "Je joue do, mi, sol ensemble. Maintenant je garde do et sol et je fais descendre mi sur la touche juste avant : mi bémol. Tu entends le changement ? Do ne bouge pas. Sol ne bouge pas. C’est la note du milieu, la tierce, qui fait ici la différence entre majeur et mineur. Refais le test note par note : do, mi, sol ; puis do, mi bémol, sol. Enfin, ferme les yeux et écoute les deux accords à nouveau. L’idée n’est pas d’associer chaque accord à une émotion obligatoire, mais d’entendre une distinction et de comprendre comment tu viens de la produire.",
+          "demonstration": "Plan clavier rapproché, do4 et sol4 gardés au pouce et petit doigt. Jouer mi4 avec le majeur, puis mi bémol4 avec un doigt à l’aise. Faire une prise groupée puis une prise en arpège. Ne pas couvrir le son avec la voix.",
+          "durationSeconds": 62,
+          "description": "Un accord majeur, un mineur, deux notes en commun. Formation gratuite Accord Éclair : la masterclass dure 53 minutes.",
+          "cta": "Écris ACCORD pour recevoir la masterclass gratuite Accord Éclair."
+        }
+      ]
+    },
+    {
+      "id": "piano3d-j04-story",
+      "kind": "story",
+      "versions": [
+        {
+          "version": 1,
+          "status": "brouillon",
+          "objective": "Rendre tangible le mécanisme des accords et orienter vers Accord Éclair",
+          "title": "Story · Une note qui transforme tout l’accord",
+          "text": "Écran 1 — « Accord A. Accord B. Quelle note a bougé ? » Faire écouter les deux avant la réponse.\n\nÉcran 2 — « Je garde do et sol : seul mi descend à mi bémol. Essaie aujourd’hui rien qu’avec ces trois notes. »\n\nÉcran 3 — « Réponds ACCORD si tu veux le lien vers la masterclass gratuite de 53 min. »",
+          "cta": "Écris ACCORD pour recevoir la masterclass gratuite Accord Éclair."
+        }
+      ]
+    },
+    {
+      "id": "piano3d-j05-reel",
+      "kind": "reel",
+      "versions": [
+        {
+          "version": 1,
+          "status": "brouillon",
+          "objective": "Aider à débloquer la coordination sans empiler les exercices",
+          "title": "Main gauche : commence par lui donner moins de travail",
+          "hook": "C’est la main gauche qui te désorganise ? Avant d’essayer plus vite, enlève-lui presque tout son travail.",
+          "development": "Je commence par garder la basse pendant quatre temps. À droite, je joue deux notes seulement. Si la basse ne tient pas ou que la droite s’arrête, je recommence à un seul accord en comptant à voix basse. Ensuite j’alterne do et sol, mais je ne change rien au rythme. Dernière étape : j’ajoute une note à droite une fois seulement. Si ça coince, je retire cette note, pas tout l’exercice. Tu peux reprendre exactement ce principe dans ton morceau : une seule difficulté à la fois, et seulement quand la pulsation tient.",
+          "demonstration": "Do2 tenu quatre temps avec mi4 puis sol4 aux temps 1 et 3. Même motif sur sol2 avec ré4 et sol4. Refaire une boucle complète puis ajouter une note au temps 4 sur la seconde mesure. Montrer quand revenir à la version simple.",
+          "durationSeconds": 57,
+          "description": "Quand la coordination se défait, garde la pulsation et réduis le nombre d’informations à gérer.",
+          "cta": "Écris GAUCHE et raconte-moi à quel changement tes deux mains se perdent."
+        }
+      ]
+    },
+    {
+      "id": "piano3d-j05-story",
+      "kind": "story",
+      "versions": [
+        {
+          "version": 1,
+          "status": "brouillon",
+          "objective": "Aider à débloquer la coordination sans empiler les exercices",
+          "title": "Story · Main gauche : commence par lui donner moins de travail",
+          "text": "Écran 1 — « Qu’est-ce qui lâche en premier ? » Sondage : « Main gauche » / « Rythme ».\n\nÉcran 2 — « Au lieu de jouer quatre basses, je tiens simplement celle du premier temps. » Montrer la différence.\n\nÉcran 3 — « Réponds GAUCHE avec ton passage, même s’il ne fait que deux mesures. »",
+          "cta": "Écris GAUCHE et raconte-moi à quel changement tes deux mains se perdent."
+        }
+      ]
+    },
+    {
+      "id": "piano3d-j06-reel",
+      "kind": "reel",
+      "versions": [
+        {
+          "version": 1,
+          "status": "brouillon",
+          "objective": "Expliquer pourquoi le suivi change l’exercice proposé",
+          "title": "Même passage, deux blocages différents",
+          "hook": "Deux personnes jouent la même erreur au piano. Est-ce qu’elles ont besoin du même exercice ? Pas forcément.",
+          "development": "Écoute cette transition. Dans la première version, je connais les deux formes, mais j’arrête de compter au changement. Ici, je garde mes accords ; je ralentis et je travaille seulement deux temps avant et deux temps après. Dans la deuxième version, la pulsation tient, mais mes doigts cherchent les notes d’après. Là, je retire le rythme pour repérer les deux formes et je le remets ensuite. C’est ce que je cherche dans un suivi : comprendre ce qui bloque et choisir la prochaine étape adaptée, plutôt que d’ajouter un exercice de plus à une longue liste.",
+          "demonstration": "Faire do majeur → fa majeur. Version 1 : pause exagérée avant fa ; puis boucler temps 3–4 en do et temps 1–2 en fa. Version 2 : compter régulièrement mais chercher fa–la–do, isoler la pose des doigts sans pulsation, puis rejouer.",
+          "durationSeconds": 60,
+          "description": "Piano 3D : 497 €, un programme personnalisé, un premier appel vidéo d’une heure et trois mois de suivi direct.",
+          "cta": "Écris SUIVI pour voir ce que contient l’accompagnement Piano 3D à 497 €."
+        }
+      ]
+    },
+    {
+      "id": "piano3d-j06-story",
+      "kind": "story",
+      "versions": [
+        {
+          "version": 1,
+          "status": "brouillon",
+          "objective": "Expliquer pourquoi le suivi change l’exercice proposé",
+          "title": "Story · Même passage, deux blocages différents",
+          "text": "Écran 1 — « Le plus difficile pour toi ? » Sondage : « Savoir quoi travailler » / « Rester régulier ».\n\nÉcran 2 — « Deux erreurs qui se ressemblent ne demandent pas forcément le même exercice. » Montrer les deux cas.\n\nÉcran 3 — « Réponds SUIVI si tu veux recevoir la présentation de l’accompagnement à 497 €. »",
+          "cta": "Écris SUIVI pour voir ce que contient l’accompagnement Piano 3D à 497 €."
+        }
+      ]
+    },
+    {
+      "id": "piano3d-j07-reel",
+      "kind": "reel",
+      "versions": [
+        {
+          "version": 1,
+          "status": "brouillon",
+          "objective": "Lever l’objection de temps sans promettre de résultat",
+          "title": "Ton plan de piano quand tu n’as que dix minutes",
+          "hook": "Si tu n’as que dix minutes aujourd’hui, ne les passe pas à décider quoi jouer.",
+          "development": "Choisis deux accords d’un refrain. Pendant deux minutes, retrouve leurs notes lentement, sans te presser. Pendant trois minutes, enchaîne-les avec une pulsation stable : compte et laisse sonner. Pendant trois minutes, mets une courte mélodie ou fredonne dessus, sans ajouter de difficulté. Les deux dernières, enregistre quinze secondes et écoute si tu t’arrêtes au changement. S’il reste un trou, tu sais quoi reprendre demain. Si c’est fluide, essaie une autre façon d’accompagner. Dix minutes ne remplacent pas une pratique régulière, mais elles deviennent utiles quand tu sais exactement ce que tu cherches.",
+          "demonstration": "Chrono à l’écran avec repères 2/3/3/2. Montrer do et fa à mains séparées, une alternance lente, puis fredonner au-dessus. Fin sur l’écoute d’une prise courte, pas besoin de chronométrer de vraies minutes.",
+          "durationSeconds": 61,
+          "description": "Plan 2–3–3–2 : retrouver, enchaîner, jouer, écouter. Un seul objectif suffit.",
+          "cta": "Écris TEMPS et dis-moi quel moment de la semaine est réaliste pour toi."
+        }
+      ]
+    },
+    {
+      "id": "piano3d-j07-story",
+      "kind": "story",
+      "versions": [
+        {
+          "version": 1,
+          "status": "brouillon",
+          "objective": "Lever l’objection de temps sans promettre de résultat",
+          "title": "Story · Ton plan de piano quand tu n’as que dix minutes",
+          "text": "Écran 1 — « Journée chargée. Tu as 5, 10 ou 20 minutes de piano ? » Boîte à réponses.\n\nÉcran 2 — « Fais le point avec 10 minutes : retrouve, enchaîne, fredonne, écoute. » Afficher les quatre étapes.\n\nÉcran 3 — « Réponds TEMPS : quel créneau pourrais-tu tenir même sur une semaine chargée ? »",
+          "cta": "Écris TEMPS et dis-moi quel moment de la semaine est réaliste pour toi."
+        }
+      ]
+    },
+    {
+      "id": "piano3d-j08-reel",
+      "kind": "reel",
+      "versions": [
+        {
+          "version": 1,
+          "status": "brouillon",
+          "objective": "Permettre à l’audience d’identifier un point de rupture",
+          "title": "Arrête de mesurer ton niveau avec une étiquette",
+          "hook": "Au lieu de me demander si tu es débutant ou intermédiaire, montre-moi à quelle étape tu perds le fil.",
+          "development": "Première étape : joue une grille de quatre accords en gardant les noms visibles. Est-ce que tu gardes la pulsation ? Deuxième étape : retourne la grille et ne cherche plus que les basses. As-tu retenu l’ordre ? Troisième étape : garde cet ordre mais change le rythme, par exemple une basse longue, puis deux courtes. Si tu te perds dès l’étape deux, ce n’est pas le moment d’ajouter les deux mains. Travaille la mémoire des basses. Si la suite est claire mais que le changement rythmique coince, entraîne seulement le rythme sur une note.",
+          "demonstration": "Grille do–sol–la mineur–fa au clavier ; jouer un accord par mesure. Retourner la feuille et enchaîner do2–sol2–la2–fa2. Sur la même grille, alterner basse tenue quatre temps puis basse frappée temps 1 et 3.",
+          "durationSeconds": 62,
+          "description": "Teste la pulsation, l’ordre des basses, puis un autre rythme. Aucun de ces tests ne te colle une étiquette.",
+          "cta": "Écris NIVEAU et dis-moi à laquelle des trois étapes tu t’arrêtes."
+        }
+      ]
+    },
+    {
+      "id": "piano3d-j08-story",
+      "kind": "story",
+      "versions": [
+        {
+          "version": 1,
+          "status": "brouillon",
+          "objective": "Permettre à l’audience d’identifier un point de rupture",
+          "title": "Story · Arrête de mesurer ton niveau avec une étiquette",
+          "text": "Écran 1 — « Tu tiens une petite grille avec les accords écrits ? » Sondage : « Oui » / « Pas encore ».\n\nÉcran 2 — « Retourne la feuille et retrouve seulement les basses. » Jouer l’exemple avec do–sol–la–fa.\n\nÉcran 3 — « Réponds NIVEAU et dis-moi ce qui change quand la feuille n’est plus là. »",
+          "cta": "Écris NIVEAU et dis-moi à laquelle des trois étapes tu t’arrêtes."
+        }
+      ]
+    },
+    {
+      "id": "piano3d-j09-reel",
+      "kind": "reel",
+      "versions": [
+        {
+          "version": 1,
+          "status": "brouillon",
+          "objective": "Faire entendre un accompagnement choisi pour le style",
+          "title": "Les mêmes accords, mais pas le même morceau",
+          "hook": "Le morceau paraît plat alors que tes accords sont justes ? Le problème n’est peut-être pas l’harmonie.",
+          "development": "Je prends do et fa et je te joue deux fois la même petite mélodie. D’abord, je plaque l’accord sur le premier temps et je laisse tout résonner. Ensuite je pose une basse au premier temps et je fais sonner l’accord aux deuxième et quatrième temps. Les notes sont toujours les mêmes, mais le mouvement change. Écoute la version qui te donne le plus envie de continuer à chanter par-dessus. Maintenant prends une chanson lente que tu connais ; essaie les deux rythmes sans changer les accords. Ce que tu gardes dépend de ce que tu veux faire entendre.",
+          "demonstration": "Au piano, compter à 72 bpm sur deux mesures. Do puis fa, une mesure chacun. Alterner version accord plaqué, puis basses do/fa et accords sur 2 et 4. Fredonner la même mélodie originale dans les deux prises.",
+          "durationSeconds": 57,
+          "description": "Pour changer la sensation d’une chanson, tu peux modifier d’abord l’accompagnement, sans toucher à ses accords.",
+          "cta": "Écris STYLE avec une chanson dont tu voudrais transformer l’accompagnement."
+        }
+      ]
+    },
+    {
+      "id": "piano3d-j09-story",
+      "kind": "story",
+      "versions": [
+        {
+          "version": 1,
+          "status": "brouillon",
+          "objective": "Faire entendre un accompagnement choisi pour le style",
+          "title": "Story · Les mêmes accords, mais pas le même morceau",
+          "text": "Écran 1 — « Deux versions, mêmes accords : laquelle ferait mieux respirer ta chanson ? » Sondage « 1 » / « 2 ».\n\nÉcran 2 — « Je change seulement quand tombent les accords, pas les accords eux-mêmes. » Montrer le premier temps.\n\nÉcran 3 — « Réponds STYLE avec une chanson que tu voudrais accompagner à ta manière. »",
+          "cta": "Écris STYLE avec une chanson dont tu voudrais transformer l’accompagnement."
+        }
+      ]
+    },
+    {
+      "id": "piano3d-j10-reel",
+      "kind": "reel",
+      "versions": [
+        {
+          "version": 1,
+          "status": "brouillon",
+          "objective": "Donner un exercice d’oreille faisable dès maintenant",
+          "title": "Retrouver trois notes à l’oreille sans tâtonner partout",
+          "hook": "Si tu cherches sept touches d’un coup, tu vas probablement corriger ton piano au hasard. Chante d’abord trois notes.",
+          "development": "Je chante une mini-phrase et je la répète avant de toucher le clavier. Je trouve la première note sans me préoccuper des autres. Sur la deuxième, je décide seulement si la voix monte, descend ou reste à la même hauteur. Je teste une touche dans cette direction, puis je compare en chantant encore. Une fois les deux premières justes pour mon oreille, je cherche la troisième. Si j’ai perdu la phrase, je la rechante au lieu de recommencer dix essais. Ce n’est pas une épreuve de mémoire : à chaque étape tu réduis la question.",
+          "demonstration": "Chanter mi4–sol4–fa4 en vocalise. Retrouver mi4 seul. Tester fa4 puis sol4 pour montrer le contraste de la montée. Tester fa4 pour la descente. Jouer la phrase complète une fois après vérification.",
+          "durationSeconds": 56,
+          "description": "Trois notes : trouve le départ, entends la direction, puis vérifie. Plus simple que de chercher la mélodie entière.",
+          "cta": "Écris OREILLE et nomme le morceau avec lequel tu veux tenter trois notes."
+        }
+      ]
+    },
+    {
+      "id": "piano3d-j10-story",
+      "kind": "story",
+      "versions": [
+        {
+          "version": 1,
+          "status": "brouillon",
+          "objective": "Donner un exercice d’oreille faisable dès maintenant",
+          "title": "Story · Retrouver trois notes à l’oreille sans tâtonner partout",
+          "text": "Écran 1 — « À l’oreille : la deuxième note monte, descend ou reste ? » Chanter une mini-phrase puis lancer un quiz.\n\nÉcran 2 — « Je trouve la première, puis la direction de la suivante. » Montrer le clavier sans accélérer.\n\nÉcran 3 — « Réponds OREILLE avec le morceau que tu aimerais retrouver. »",
+          "cta": "Écris OREILLE et nomme le morceau avec lequel tu veux tenter trois notes."
+        }
+      ]
+    },
+    {
+      "id": "piano3d-j11-reel",
+      "kind": "reel",
+      "versions": [
+        {
+          "version": 1,
+          "status": "brouillon",
+          "objective": "Rassurer les débutants et proposer un premier essai contrôlé",
+          "title": "Tu n’as pas besoin d’être « prêt » pour improviser",
+          "hook": "Si tu attends de bien jouer pour improviser, tu attends peut-être de savoir faire quelque chose que tu n’as jamais pratiqué.",
+          "development": "Je joue un do grave et je le tiens. À droite je prends deux mi, puis un sol plus long. Écoute la fin de cette phrase. Maintenant je garde exactement les mêmes notes et je laisse un temps de silence avant le sol. La deuxième phrase a une autre intention, même si je ne connais aucun nouvel accord. Pour essayer, ne cherche pas à faire joli du premier coup. Choisis l’une des deux versions, refais-la sans regarder et dis laquelle te donne envie de répondre. Ton premier choix musical n’a pas besoin d’impressionner quelqu’un.",
+          "demonstration": "La basse do2 reste tenue dans deux mesures lentes. À droite : mi4 aux temps 1 et 2, sol4 aux temps 3–4 ; puis mi4 temps 1 et 2, silence temps 3, sol4 temps 4. Jouer à l’identique deux fois.",
+          "durationSeconds": 57,
+          "description": "Commence avec deux notes. Sitôt que tu déplaces un silence et que tu entends l’effet, tu fais déjà un choix musical.",
+          "cta": "Écris DÉBUT si tu veux une première piste pour jouer librement à ton niveau."
+        }
+      ]
+    },
+    {
+      "id": "piano3d-j11-story",
+      "kind": "story",
+      "versions": [
+        {
+          "version": 1,
+          "status": "brouillon",
+          "objective": "Rassurer les débutants et proposer un premier essai contrôlé",
+          "title": "Story · Tu n’as pas besoin d’être « prêt » pour improviser",
+          "text": "Écran 1 — « Tu attends d’être meilleur avant d’improviser ? » Sondage : « Oui » / « J’essaie déjà ».\n\nÉcran 2 — « Écoute juste où je retarde le sol. Tout le reste est identique. » Montrer les deux prises.\n\nÉcran 3 — « Réponds DÉBUT si tu veux un exercice qui ne demande que deux notes. »",
+          "cta": "Écris DÉBUT si tu veux une première piste pour jouer librement à ton niveau."
+        }
+      ]
+    },
+    {
+      "id": "piano3d-j12-reel",
+      "kind": "reel",
+      "versions": [
+        {
+          "version": 1,
+          "status": "brouillon",
+          "objective": "Isoler une transition plutôt que répéter tout un morceau",
+          "title": "Tu ne rates pas tout le morceau : tu rates le raccord",
+          "hook": "Si tu recommences à la première mesure dès qu’une transition coince, tu entraînes surtout le début du morceau.",
+          "development": "Je prends un do suivi d’un fa. Mon hésitation est juste au changement : je ne reprends donc pas du début. Je travaille deux temps avant le fa et deux temps après, à une vitesse où je peux rester en rythme. Je fais la boucle trois fois. Ensuite j’ajoute une mesure avant pour vérifier que je peux entrer dans la transition sans me préparer artificiellement. Si le trou revient, je ralentis ou simplifie la main gauche. Demain, je reprends directement cet endroit. Une transition réussie dans son contexte est plus utile qu’un début répété vingt fois.",
+          "demonstration": "Marquer do majeur temps 3–4 puis fa majeur temps 1–2 au métronome lent. Boucler trois fois, puis reprendre avec une mesure complète avant. À l’écran, écrire « 2 temps avant + 2 après ».",
+          "durationSeconds": 57,
+          "description": "Le passage qui coince mérite son propre exercice. Ensuite, remets-le dans le morceau pour vérifier.",
+          "cta": "Écris PASSAGE et dis-moi à quel endroit précis de ton morceau tu t’arrêtes."
+        }
+      ]
+    },
+    {
+      "id": "piano3d-j12-story",
+      "kind": "story",
+      "versions": [
+        {
+          "version": 1,
+          "status": "brouillon",
+          "objective": "Isoler une transition plutôt que répéter tout un morceau",
+          "title": "Story · Tu ne rates pas tout le morceau : tu rates le raccord",
+          "text": "Écran 1 — « Quand tu rates une mesure, tu repars du début ? » Sondage « Souvent » / « J’isole déjà ».\n\nÉcran 2 — « Deux temps avant, deux temps après. Puis je remets le raccord dans le morceau. » Filmer l’exemple.\n\nÉcran 3 — « Réponds PASSAGE avec l’endroit qui te fait recommencer. »",
+          "cta": "Écris PASSAGE et dis-moi à quel endroit précis de ton morceau tu t’arrêtes."
+        }
+      ]
+    },
+    {
+      "id": "piano3d-j13-reel",
+      "kind": "reel",
+      "versions": [
+        {
+          "version": 1,
+          "status": "brouillon",
+          "objective": "Proposer une auto-écoute ciblée sans jugement sur le niveau",
+          "title": "Écoute quinze secondes, pas ta valeur au piano",
+          "hook": "S’enregistrer peut aider, mais pas si tu te demandes seulement si tu es « bon » ou « mauvais ».",
+          "development": "Choisis une question que ta prise peut vraiment résoudre : ma basse arrive-t-elle à temps au changement d’accord ? Je joue quinze secondes et je réécoute en tapant doucement les temps. Si la basse arrive après le temps deux fois de suite, je garde la mélodie de côté : je travaille le déplacement de main gauche seul. Si la basse tient, je ne corrige pas tout pour autant ; je note simplement que ce point est stable. Au prochain essai, je pourrai écouter les silences ou la mélodie. Une prise, une question, une décision.",
+          "demonstration": "Enregistrer la grille do–fa avec une basse volontairement tardive sur fa. Mimer la réécoute, taper la pulsation, puis reprendre seulement do2→fa2 sur le temps 1. Rejouer la phrase pour faire entendre l’écart.",
+          "durationSeconds": 58,
+          "description": "Pas besoin de publier la prise. Elle sert à répondre à une question, puis à choisir ton prochain exercice.",
+          "cta": "Écris ÉCOUTE si tu veux apprendre à te corriger sans te juger."
+        }
+      ]
+    },
+    {
+      "id": "piano3d-j13-story",
+      "kind": "story",
+      "versions": [
+        {
+          "version": 1,
+          "status": "brouillon",
+          "objective": "Proposer une auto-écoute ciblée sans jugement sur le niveau",
+          "title": "Story · Écoute quinze secondes, pas ta valeur au piano",
+          "text": "Écran 1 — « Tu t’écoutes parfois jouer ? » Sondage : « Oui » / « J’évite ».\n\nÉcran 2 — « Écoute UNE chose : la basse est-elle sur le temps ? » Faire entendre le décalage et la correction.\n\nÉcran 3 — « Réponds ÉCOUTE et dis-moi ce que tu veux apprendre à repérer. »",
+          "cta": "Écris ÉCOUTE si tu veux apprendre à te corriger sans te juger."
+        }
+      ]
+    },
+    {
+      "id": "piano3d-j14-reel",
+      "kind": "reel",
+      "versions": [
+        {
+          "version": 1,
+          "status": "brouillon",
+          "objective": "Orienter vers la masterclass ou présenter l’accompagnement selon le besoin",
+          "title": "Deux bons départs, selon ton blocage",
+          "hook": "Tu n’as pas toujours besoin d’une formation de plus. Tu as besoin de savoir quel problème tu veux résoudre.",
+          "development": "Si tu ne comprends pas encore pourquoi do majeur et do mineur sont différents, prends le clavier et change une seule note : mi devient mi bémol. Accord Éclair t’aide à reprendre cette logique et à l’essayer seul. Mais si tu comprends déjà le principe et que tu ne sais pas comment avancer avec tes morceaux, te donner une autre astuce n’est pas suffisant. Dans Piano 3D, on part de ton objectif et on construit un programme avec trois mois de suivi. L’accompagnement est à 497 €. Demande-moi la ressource qui répond vraiment à ta situation.",
+          "demonstration": "Au clavier, do–mi–sol puis do–mi bémol–sol ; faire entendre le contraste. Montrer ensuite une courte grille et pointer un seul changement à travailler. Incruster « Accord Éclair : gratuit, 53 min » et « Piano 3D : 497 € ».",
+          "durationSeconds": 64,
+          "description": "Accord Éclair pour comprendre les accords. Piano 3D à 497 € pour un programme et un suivi personnalisés.",
+          "cta": "Écris ACCORD pour la masterclass ou SUIVI pour la présentation à 497 €."
+        }
+      ]
+    },
+    {
+      "id": "piano3d-j14-story",
+      "kind": "story",
+      "versions": [
+        {
+          "version": 1,
+          "status": "brouillon",
+          "objective": "Orienter vers la masterclass ou présenter l’accompagnement selon le besoin",
+          "title": "Story · Deux bons départs, selon ton blocage",
+          "text": "Écran 1 — « Aujourd’hui tu veux… » Sondage : « Comprendre les accords » / « Être guidé avec mes morceaux ».\n\nÉcran 2 — « ACCORD : je t’envoie la masterclass gratuite de 53 min. SUIVI : je t’envoie la présentation de Piano 3D à 497 €. »\n\nÉcran 3 — « Choisis la porte qui te rend service maintenant. Réponds ACCORD ou SUIVI. »",
+          "cta": "Écris ACCORD pour la masterclass ou SUIVI pour la présentation à 497 €."
+        }
+      ]
+    },
+    {
+      "id": "piano3d-j15-reel",
+      "kind": "reel",
+      "versions": [
+        {
+          "version": 1,
+          "status": "brouillon",
+          "objective": "Recueillir les besoins réels pour orienter le bilan et la campagne suivante",
+          "title": "Est-ce que ton piano te laisse choisir ?",
+          "hook": "Le signe que tu progresses n’est pas toujours de jouer plus difficile. C’est de pouvoir décider comment jouer la même phrase.",
+          "development": "Je te joue la même mélodie deux fois. Une première, avec de longues basses pour lui laisser de l’air. Une deuxième, avec des accords plus rythmés. Je n’ai ajouté aucune note à la mélodie, mais j’ai changé l’intention. Essaie sur deux mesures que tu connais : commence très simple, change une seule chose, puis dis quelle version ressemble le plus à ce que tu voulais entendre. Si aucune ne te convient, c’est déjà une information pour le prochain essai. Mon travail, c’est de t’aider à savoir quoi essayer, pas à te faire copier ma version pour toujours.",
+          "demonstration": "Jouer une mélodie originale de deux mesures sur do puis fa. Main gauche : basses longues sur les deux temps 1, puis basses et petits accords sur 2 et 4. Faire entendre les deux prises à la suite, avec le même tempo.",
+          "durationSeconds": 60,
+          "description": "Avancer, c’est pouvoir essayer deux interprétations et en choisir une pour une raison que tu entends.",
+          "cta": "Écris PIANO avec le geste, le morceau ou le style que tu voudrais jouer librement."
+        }
+      ]
+    },
+    {
+      "id": "piano3d-j15-story",
+      "kind": "story",
+      "versions": [
+        {
+          "version": 1,
+          "status": "brouillon",
+          "objective": "Recueillir les besoins réels pour orienter le bilan et la campagne suivante",
+          "title": "Story · Est-ce que ton piano te laisse choisir ?",
+          "text": "Écran 1 — « Quelle idée de ces quinze jours as-tu vraiment essayée au piano ? » Boîte à questions.\n\nÉcran 2 — « Écoute deux versions du même passage. Laquelle choisirais-tu, et pourquoi ? »\n\nÉcran 3 — « Réponds PIANO avec la question qu’on devrait traiter la prochaine fois. »",
+          "cta": "Écris PIANO avec le geste, le morceau ou le style que tu voudrais jouer librement."
+        }
+      ]
+    }
+  ]
+}
