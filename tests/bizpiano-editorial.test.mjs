@@ -110,3 +110,28 @@ test('all 75 bundled missions have actionable resources and no final-marked draf
     assert.ok(reel.development.length>250 && reel.demonstration.length>=60 && reel.description.length>=60);
   }
 });
+
+test('operational plan separates six daily actions without rewriting any editorial content', async () => {
+  const {readFile}=await import('node:fs/promises');
+  const read=async n=>JSON.parse(await readFile(new URL('../espace/editorial/'+n,import.meta.url),'utf8'));
+  const [catalog,ops]=await Promise.all([read('catalogue.json'),read('operations.json')]);
+  const byId=new Map(catalog.items.map(x=>[x.id,x]));
+  assert.equal(ops.days.length,15);
+  for(const [i,d] of ops.days.entries()){
+    assert.equal(d.day,i+1);
+    assert.deepEqual(d.tasks.map(t=>t.kind),['inbox','welcome','engagement','followup','reel','story']);
+    for(const t of d.tasks.slice(0,4)){
+      assert.ok(t.steps.length>=3&&t.max>0&&t.ifEmpty);
+    }
+    const wel=d.tasks[1], engage=d.tasks[2];
+    assert.match(wel.steps.join(' '),/même sans commentaire/);
+    assert.match(wel.steps.join(' '),/Jamais sur un J’aime seul/);
+    assert.match(engage.steps.join(' '),/Un vote inspire un contenu, pas un DM/);
+    for(const t of d.tasks.slice(4)){
+      assert.equal(t.content.length,1);
+      const item=byId.get(t.content[0]);
+      assert.equal(item.kind,t.kind);
+      assert.match(item.id,new RegExp('-j'+String(i+1).padStart(2,'0')+'-'));
+    }
+  }
+});

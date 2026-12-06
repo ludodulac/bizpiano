@@ -60,7 +60,7 @@ function numericStats(value) {
 
 export function newRun() {
   return {
-    start: "", done: {}, difficult: false,
+    start: "", done: {}, dispositions: {}, difficult: false,
     stats: Object.fromEntries(Object.keys(METRICS).map(k => [k, 0])), reflection: "",
   };
 }
@@ -95,11 +95,53 @@ const blank = () => ({
 });
 
 const leadFields = ["id", "alias", "stage", "note", "next", "date", "vsl", "freebie"];
+const optionalLeadFields = ["campaignId", "contactedAt", "milestones"];
+const milestoneNames = ["conversation", "qualified", "booked", "completed", "sale"];
+export const newMilestones = () => ({
+  conversation: false, qualified: false, booked: false, completed: false, sale: false, revenue: 0,
+});
+const nonnegativeAmount = (n) => typeof n === "number" && Number.isFinite(n) && n >= 0 && n <= 1e9;
+const validMilestones = (m) => sameFields(m, [...milestoneNames, "revenue"]) &&
+  milestoneNames.every(k => typeof m[k] === "boolean") && nonnegativeAmount(m.revenue);
+const withFields = (value, required, optional) => isObject(value) &&
+  required.every(k => own(value, k)) &&
+  Object.keys(value).every(k => required.includes(k) || optional.includes(k));
+
+/** Counts confirmed events once per fiche, never from a stage or message send. */
+export function resultCounts(leads, run, campaignId) {
+  const empty = () => ({conversations: 0, qualified: 0, booked: 0, completed: 0, sales: 0, revenue: 0});
+  const recorded = empty(), unattributed = empty();
+  const seen = new Set();
+  for (const lead of (leads ?? [])) {
+    if (!lead || !idValid(lead.id) || !validMilestones(lead.milestones) || seen.has(lead.id)) continue;
+    const target = !lead.campaignId ? unattributed :
+      idValid(campaignId) && lead.campaignId === campaignId ? recorded : null;
+    if (!target) continue;
+    seen.add(lead.id);
+    const m = lead.milestones;
+    target.conversations += Number(m.conversation);
+    target.qualified += Number(m.qualified);
+    target.booked += Number(m.booked);
+    target.completed += Number(m.completed);
+    target.sales += Number(m.sale);
+    if (m.sale) target.revenue += m.revenue;
+  }
+  for (const totals of [recorded, unattributed]) {
+    totals.revenue = Math.round(totals.revenue*100)/100;
+  }
+  // Old 'calls' did not distinguish proposed, booked and completed. Leave
+  // legacy data as entered, separate from the attributed prospect counts.
+  const legacy = numericStats(run?.stats) ? {...run.stats} : newRun().stats;
+  return {recorded, legacy, unattributed};
+}
 function leadValid(l) {
-  return sameFields(l, leadFields) && idValid(l.id) &&
+  return withFields(l, leadFields, optionalLeadFields) && idValid(l.id) &&
     textValid(l.alias, 300) && l.alias.trim() && textValid(l.stage, 100) &&
     textValid(l.note) && textValid(l.next, 1500) && dateValid(l.date) &&
-    typeof l.vsl === "boolean" && typeof l.freebie === "boolean";
+    typeof l.vsl === "boolean" && typeof l.freebie === "boolean" &&
+    (!own(l, "campaignId") || l.campaignId === "" || idValid(l.campaignId)) &&
+    (!own(l, "contactedAt") || dateValid(l.contactedAt)) &&
+    (!own(l, "milestones") || validMilestones(l.milestones));
 }
 
 function legacyValid(legacy) {
@@ -113,13 +155,15 @@ function legacyValid(legacy) {
     textValid(legacy.notes, 150_000);
 }
 
+const dispositions = new Set(["empty", "deferred", "skipped", "reopened"]);
+const taskMap = (map, valid) => isObject(map) && Object.entries(map).every(([day, tasks]) =>
+  /^(?:[1-9]|1[0-5])$/.test(day) && isObject(tasks) && Object.keys(tasks).length <= 35 &&
+  Object.entries(tasks).every(([id, value]) => idValid(id) && valid(value)));
 function validRun(r) {
-  return sameFields(r, ["start", "done", "difficult", "stats", "reflection"]) &&
+  return withFields(r, ["start", "done", "difficult", "stats", "reflection"], ["dispositions"]) &&
     dateValid(r.start) && typeof r.difficult === "boolean" && numericStats(r.stats) &&
-    textValid(r.reflection, 150_000) && isObject(r.done) &&
-    Object.entries(r.done).every(([day, tasks]) =>
-      /^(?:[1-9]|1[0-5])$/.test(day) && isObject(tasks) && Object.keys(tasks).length <= 35 &&
-      Object.entries(tasks).every(([k, v]) => idValid(k) && typeof v === "boolean"));
+    textValid(r.reflection, 150_000) && taskMap(r.done, v => typeof v === "boolean") &&
+    (!own(r, "dispositions") || taskMap(r.dispositions, v => dispositions.has(v)));
 }
 
 function validateState(s) {
@@ -138,7 +182,14 @@ function validateState(s) {
     check(!customIds.has(c.id), "Identifiant de campagne dupliqué.");
     customIds.add(c.id);
   }
-  return s;
+  // Supply defaults only after validation; do not strip invalid incoming data
+  // or infer milestones from historical statuses.
+  const campaigns = Object.fromEntries(Object.entries(s.campaigns).map(([id, r]) =>
+    [id, own(r, "dispositions") ? r : {...r, dispositions: {}}]));
+  const leads = s.leads.map(l => ({
+    campaignId: "", contactedAt: "", milestones: newMilestones(), ...l,
+  }));
+  return {...s, campaigns, leads};
 }
 
 function readV2(payload) {
@@ -159,6 +210,7 @@ function oldLead(l) {
   const result = {
     id: l.id, alias: l.alias, stage: l.stage, note: l.note ?? "",
     next: l.next ?? "", date: l.date ?? "", vsl: l.vsl ?? false, freebie: l.freebie ?? false,
+    campaignId: "", contactedAt: "", milestones: newMilestones(),
   };
   check(leadValid(result), "Fiche de l’ancien CRM invalide.");
   return result;
@@ -169,23 +221,24 @@ function mergeLegacy(current, payload) {
     arrayValid(payload.leads, 10000) && arrayValid(payload.history, 5000),
   "Ancienne sauvegarde CRM invalide.");
   const result = clone(current);
-  const known = new Map(result.leads.map(l => [l.id, JSON.stringify(l)]));
+  const packLead = l => JSON.stringify([...leadFields, ...optionalLeadFields].map(k => l[k]));
+  const known = new Map(result.leads.map(l => [l.id, packLead(l)]));
   const addLead = (l) => {
     result.leads.push(l);
-    known.set(l.id, JSON.stringify(l));
+    known.set(l.id, packLead(l));
   };
   for (const [i, item] of payload.leads.entries()) {
     const lead = oldLead(item);
     const existing = known.get(lead.id);
     if (existing === undefined) addLead(lead);
-    else if (existing !== JSON.stringify(lead)) {
+    else if (existing !== packLead(lead)) {
       // Both versions survive a conflict; identical successive imports don't
       // generate another copy.
       const id = "ancien-" + i + "-" + lead.id.slice(0, 40);
       let candidate = { ...lead, id };
       let counter = 0;
       while (known.has(candidate.id) &&
-        known.get(candidate.id) !== JSON.stringify(candidate)) candidate = { ...lead, id: id + "-" + ++counter };
+        known.get(candidate.id) !== packLead(candidate)) candidate = { ...lead, id: id + "-" + ++counter };
       if (!known.has(candidate.id)) addLead(candidate);
     }
   }
@@ -256,6 +309,9 @@ export function openStore(storage) {
         completedTasks: days.reduce((sum, d) => sum + Object.values(d).filter(Boolean).length, 0),
         daysWorked: days.filter(d => Object.values(d).some(Boolean)).length,
         ...run.stats,
+        // Existing keys remain manual (historical), while confirmed attributed
+        // results get separate numeric keys that carry no CRM identifiers.
+        recorded: resultCounts(state.leads, run, id).recorded,
       };
     },
   };

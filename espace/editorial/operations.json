@@ -1,0 +1,1532 @@
+{
+  "schema": 1,
+  "days": [
+    {
+      "day": 1,
+      "tasks": [
+        {
+          "kind": "inbox",
+          "title": "Répondre aux DM",
+          "steps": [
+            "Boîte Instagram → DM qui attendent et réponses écrites aux stories.",
+            "Choisis les demandes laissées ouvertes. Réponds sur le même fil ; pose une question si besoin.",
+            "Un J’aime ou un vote seul ne devient pas un DM à traiter."
+          ],
+          "max": 3,
+          "ifEmpty": "Aucun DM qui attend ? Rien à traiter.",
+          "content": [],
+          "links": [
+            "instagram"
+          ],
+          "message": "Merci pour ton message ! Le choix des notes ou le rythme : lequel te bloque sans partition ?"
+        },
+        {
+          "kind": "welcome",
+          "title": "Accueillir les abonnés",
+          "steps": [
+            "Notifications d’Instagram → nouveaux abonnés.",
+            "Choisis une personne récemment abonnée dont le profil public montre un intérêt clair pour le piano, même sans commentaire.",
+            "Un seul accueil personnalisé, sans lien ni vente. Jamais sur un J’aime seul."
+          ],
+          "max": 2,
+          "ifEmpty": "Personne de pertinent ? Rien à traiter.",
+          "content": [],
+          "links": [
+            "notifications",
+            "profile"
+          ],
+          "message": "Bonjour, merci de suivre ! Si tu as envie de me dire : tu débutes au piano ou tu reprends ?"
+        },
+        {
+          "kind": "engagement",
+          "title": "Commentaires et sondages",
+          "steps": [
+            "Activité → commentaires sur tes contenus ; ta story → résultats du sondage.",
+            "Réponds publiquement aux commentaires utiles. Les réponses écrites aux stories sont déjà traitées dans DM.",
+            "Un vote inspire un contenu, pas un DM. Ne poursuis en privé qu’avec l’accord de la personne."
+          ],
+          "max": 2,
+          "ifEmpty": "Aucune interaction ? Rien à traiter. La Story du jour peut ouvrir un échange.",
+          "content": [],
+          "links": [
+            "notifications",
+            "profile"
+          ],
+          "message": "Le choix des notes ou le rythme : lequel te bloque sans partition ?"
+        },
+        {
+          "kind": "followup",
+          "title": "Suivi promis",
+          "steps": [
+            "Prospects → prochaines actions.",
+            "Une personne à qui tu avais promis une réponse.",
+            "Réponds au moment convenu. Ne reprends pas un fil déjà traité aujourd’hui."
+          ],
+          "max": 1,
+          "ifEmpty": "Personne concernée ? Rien à traiter.",
+          "content": [],
+          "links": [
+            "prospects",
+            "instagram"
+          ],
+          "message": "Tu veux qu’on reprenne la question piano dont on avait parlé ?"
+        },
+        {
+          "kind": "reel",
+          "title": "Reel · Jeu sans partition",
+          "steps": [
+            "Prépare la démonstration et filme un essai. Vérifie le son avant publication."
+          ],
+          "max": null,
+          "ifEmpty": "",
+          "content": [
+            "piano3d-j01-reel"
+          ],
+          "links": [
+            "profile"
+          ]
+        },
+        {
+          "kind": "story",
+          "title": "Story · Jeu sans partition",
+          "steps": [
+            "Utilise un seul écran si tu manques de temps. La publication reste manuelle."
+          ],
+          "max": null,
+          "ifEmpty": "",
+          "content": [
+            "piano3d-j01-story"
+          ],
+          "links": [
+            "profile"
+          ]
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "tasks": [
+        {
+          "kind": "inbox",
+          "title": "Répondre aux DM",
+          "steps": [
+            "Boîte Instagram → DM qui attendent et réponses écrites aux stories.",
+            "Choisis les demandes laissées ouvertes. Réponds sur le même fil ; pose une question si besoin.",
+            "Un J’aime ou un vote seul ne devient pas un DM à traiter."
+          ],
+          "max": 3,
+          "ifEmpty": "Aucun DM qui attend ? Rien à traiter.",
+          "content": [],
+          "links": [
+            "instagram"
+          ],
+          "message": "Merci pour ton message ! Quel refrain aimerais-tu accompagner dans trois mois ?"
+        },
+        {
+          "kind": "welcome",
+          "title": "Accueillir les abonnés",
+          "steps": [
+            "Notifications d’Instagram → nouveaux abonnés.",
+            "Choisis une personne récemment abonnée dont le profil public montre un intérêt clair pour le piano, même sans commentaire.",
+            "Un seul accueil personnalisé, sans lien ni vente. Jamais sur un J’aime seul."
+          ],
+          "max": 2,
+          "ifEmpty": "Personne de pertinent ? Rien à traiter.",
+          "content": [],
+          "links": [
+            "notifications",
+            "profile"
+          ],
+          "message": "Bonjour, merci de suivre ! Si tu as envie de me dire : tu débutes au piano ou tu reprends ?"
+        },
+        {
+          "kind": "engagement",
+          "title": "Commentaires et sondages",
+          "steps": [
+            "Activité → commentaires sur tes contenus ; ta story → résultats du sondage.",
+            "Réponds publiquement aux commentaires utiles. Les réponses écrites aux stories sont déjà traitées dans DM.",
+            "Un vote inspire un contenu, pas un DM. Ne poursuis en privé qu’avec l’accord de la personne."
+          ],
+          "max": 2,
+          "ifEmpty": "Aucune interaction ? Rien à traiter. La Story du jour peut ouvrir un échange.",
+          "content": [],
+          "links": [
+            "notifications",
+            "profile"
+          ],
+          "message": "Quel refrain aimerais-tu accompagner dans trois mois ?"
+        },
+        {
+          "kind": "followup",
+          "title": "Envoyer la présentation demandée",
+          "steps": [
+            "Prospects → prochaines actions.",
+            "Une personne qui a demandé les modalités ou cherche explicitement un suivi.",
+            "Annonce 497 € avec la présentation, seulement si la réponse est attendue. Ne reprends pas un fil déjà traité aujourd’hui."
+          ],
+          "max": 1,
+          "ifEmpty": "Personne concernée ? Rien à traiter.",
+          "content": [],
+          "links": [
+            "prospects",
+            "vsl"
+          ],
+          "message": "Voici la présentation de mon accompagnement Piano 3D à 497 € : {vsl}. Dis-moi ce qui reste à éclaircir."
+        },
+        {
+          "kind": "reel",
+          "title": "Reel · Objectif piano concret",
+          "steps": [
+            "Prépare la démonstration et filme un essai. Vérifie le son avant publication."
+          ],
+          "max": null,
+          "ifEmpty": "",
+          "content": [
+            "piano3d-j02-reel"
+          ],
+          "links": [
+            "profile"
+          ]
+        },
+        {
+          "kind": "story",
+          "title": "Story · Objectif piano concret",
+          "steps": [
+            "Utilise un seul écran si tu manques de temps. La publication reste manuelle."
+          ],
+          "max": null,
+          "ifEmpty": "",
+          "content": [
+            "piano3d-j02-story"
+          ],
+          "links": [
+            "profile"
+          ]
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "tasks": [
+        {
+          "kind": "inbox",
+          "title": "Répondre aux DM",
+          "steps": [
+            "Boîte Instagram → DM qui attendent et réponses écrites aux stories.",
+            "Choisis les demandes laissées ouvertes. Réponds sur le même fil ; pose une question si besoin.",
+            "Un J’aime ou un vote seul ne devient pas un DM à traiter."
+          ],
+          "max": 3,
+          "ifEmpty": "Aucun DM qui attend ? Rien à traiter.",
+          "content": [],
+          "links": [
+            "instagram"
+          ],
+          "message": "Merci pour ton message ! Tu bloques pour démarrer ou pour inventer une réponse ?"
+        },
+        {
+          "kind": "welcome",
+          "title": "Accueillir les abonnés",
+          "steps": [
+            "Notifications d’Instagram → nouveaux abonnés.",
+            "Choisis une personne récemment abonnée dont le profil public montre un intérêt clair pour le piano, même sans commentaire.",
+            "Un seul accueil personnalisé, sans lien ni vente. Jamais sur un J’aime seul."
+          ],
+          "max": 2,
+          "ifEmpty": "Personne de pertinent ? Rien à traiter.",
+          "content": [],
+          "links": [
+            "notifications",
+            "profile"
+          ],
+          "message": "Bonjour, merci de suivre ! Si tu as envie de me dire : tu débutes au piano ou tu reprends ?"
+        },
+        {
+          "kind": "engagement",
+          "title": "Commentaires et sondages",
+          "steps": [
+            "Activité → commentaires sur tes contenus ; ta story → résultats du sondage.",
+            "Réponds publiquement aux commentaires utiles. Les réponses écrites aux stories sont déjà traitées dans DM.",
+            "Un vote inspire un contenu, pas un DM. Ne poursuis en privé qu’avec l’accord de la personne."
+          ],
+          "max": 2,
+          "ifEmpty": "Aucune interaction ? Rien à traiter. La Story du jour peut ouvrir un échange.",
+          "content": [],
+          "links": [
+            "notifications",
+            "profile"
+          ],
+          "message": "Tu bloques pour démarrer ou pour inventer une réponse ?"
+        },
+        {
+          "kind": "followup",
+          "title": "Proposer un appel si pertinent",
+          "steps": [
+            "Prospects → prochaines actions.",
+            "Une personne intéressée, dont l’objectif et le blocage sont clairs, et qui connaît déjà les 497 €.",
+            "Propose l’appel dès qu’elle veut vérifier que l’offre lui convient. Ne reprends pas un fil déjà traité aujourd’hui."
+          ],
+          "max": 1,
+          "ifEmpty": "Personne concernée ? Rien à traiter.",
+          "content": [],
+          "links": [
+            "prospects",
+            "call"
+          ],
+          "message": "Si l’accompagnement Piano 3D à 497 € te convient et que tu veux vérifier que c’est adapté, voici l’appel gratuit : {call}."
+        },
+        {
+          "kind": "reel",
+          "title": "Reel · Première improvisation",
+          "steps": [
+            "Prépare la démonstration et filme un essai. Vérifie le son avant publication."
+          ],
+          "max": null,
+          "ifEmpty": "",
+          "content": [
+            "piano3d-j03-reel"
+          ],
+          "links": [
+            "profile"
+          ]
+        },
+        {
+          "kind": "story",
+          "title": "Story · Première improvisation",
+          "steps": [
+            "Utilise un seul écran si tu manques de temps. La publication reste manuelle."
+          ],
+          "max": null,
+          "ifEmpty": "",
+          "content": [
+            "piano3d-j03-story"
+          ],
+          "links": [
+            "profile"
+          ]
+        }
+      ]
+    },
+    {
+      "day": 4,
+      "tasks": [
+        {
+          "kind": "inbox",
+          "title": "Répondre aux DM",
+          "steps": [
+            "Boîte Instagram → DM qui attendent et réponses écrites aux stories.",
+            "Choisis les demandes laissées ouvertes. Réponds sur le même fil ; pose une question si besoin.",
+            "Un J’aime ou un vote seul ne devient pas un DM à traiter."
+          ],
+          "max": 3,
+          "ifEmpty": "Aucun DM qui attend ? Rien à traiter.",
+          "content": [],
+          "links": [
+            "instagram"
+          ],
+          "message": "Merci pour ton message ! Tu veux essayer la différence majeur/mineur au clavier ?"
+        },
+        {
+          "kind": "welcome",
+          "title": "Accueillir les abonnés",
+          "steps": [
+            "Notifications d’Instagram → nouveaux abonnés.",
+            "Choisis une personne récemment abonnée dont le profil public montre un intérêt clair pour le piano, même sans commentaire.",
+            "Un seul accueil personnalisé, sans lien ni vente. Jamais sur un J’aime seul."
+          ],
+          "max": 2,
+          "ifEmpty": "Personne de pertinent ? Rien à traiter.",
+          "content": [],
+          "links": [
+            "notifications",
+            "profile"
+          ],
+          "message": "Bonjour, merci de suivre ! Si tu as envie de me dire : tu débutes au piano ou tu reprends ?"
+        },
+        {
+          "kind": "engagement",
+          "title": "Commentaires et sondages",
+          "steps": [
+            "Activité → commentaires sur tes contenus ; ta story → résultats du sondage.",
+            "Réponds publiquement aux commentaires utiles. Les réponses écrites aux stories sont déjà traitées dans DM.",
+            "Un vote inspire un contenu, pas un DM. Ne poursuis en privé qu’avec l’accord de la personne."
+          ],
+          "max": 2,
+          "ifEmpty": "Aucune interaction ? Rien à traiter. La Story du jour peut ouvrir un échange.",
+          "content": [],
+          "links": [
+            "notifications",
+            "profile"
+          ],
+          "message": "Tu veux essayer la différence majeur/mineur au clavier ?"
+        },
+        {
+          "kind": "followup",
+          "title": "Partager le cours gratuit",
+          "steps": [
+            "Prospects → prochaines actions.",
+            "Une personne qui a demandé ou accepté le lien de la formation.",
+            "Partage le lien une fois ; ne poursuis pas sans réponse. Ne reprends pas un fil déjà traité aujourd’hui."
+          ],
+          "max": 2,
+          "ifEmpty": "Personne concernée ? Rien à traiter.",
+          "content": [],
+          "links": [
+            "prospects",
+            "freebie"
+          ],
+          "message": "Voici Accord Éclair, la masterclass gratuite de 53 min : {freebie}. Essaie une idée au clavier et dis-moi si tu bloques quelque part."
+        },
+        {
+          "kind": "reel",
+          "title": "Reel · Accords majeur et mineur",
+          "steps": [
+            "Prépare la démonstration et filme un essai. Vérifie le son avant publication."
+          ],
+          "max": null,
+          "ifEmpty": "",
+          "content": [
+            "piano3d-j04-reel"
+          ],
+          "links": [
+            "profile"
+          ]
+        },
+        {
+          "kind": "story",
+          "title": "Story · Accords majeur et mineur",
+          "steps": [
+            "Utilise un seul écran si tu manques de temps. La publication reste manuelle."
+          ],
+          "max": null,
+          "ifEmpty": "",
+          "content": [
+            "piano3d-j04-story"
+          ],
+          "links": [
+            "profile"
+          ]
+        }
+      ]
+    },
+    {
+      "day": 5,
+      "tasks": [
+        {
+          "kind": "inbox",
+          "title": "Répondre aux DM",
+          "steps": [
+            "Boîte Instagram → DM qui attendent et réponses écrites aux stories.",
+            "Choisis les demandes laissées ouvertes. Réponds sur le même fil ; pose une question si besoin.",
+            "Un J’aime ou un vote seul ne devient pas un DM à traiter."
+          ],
+          "max": 3,
+          "ifEmpty": "Aucun DM qui attend ? Rien à traiter.",
+          "content": [],
+          "links": [
+            "instagram"
+          ],
+          "message": "Merci pour ton message ! À quel changement précis tes deux mains se perdent ?"
+        },
+        {
+          "kind": "welcome",
+          "title": "Accueillir les abonnés",
+          "steps": [
+            "Notifications d’Instagram → nouveaux abonnés.",
+            "Choisis une personne récemment abonnée dont le profil public montre un intérêt clair pour le piano, même sans commentaire.",
+            "Un seul accueil personnalisé, sans lien ni vente. Jamais sur un J’aime seul."
+          ],
+          "max": 2,
+          "ifEmpty": "Personne de pertinent ? Rien à traiter.",
+          "content": [],
+          "links": [
+            "notifications",
+            "profile"
+          ],
+          "message": "Bonjour, merci de suivre ! Si tu as envie de me dire : tu débutes au piano ou tu reprends ?"
+        },
+        {
+          "kind": "engagement",
+          "title": "Commentaires et sondages",
+          "steps": [
+            "Activité → commentaires sur tes contenus ; ta story → résultats du sondage.",
+            "Réponds publiquement aux commentaires utiles. Les réponses écrites aux stories sont déjà traitées dans DM.",
+            "Un vote inspire un contenu, pas un DM. Ne poursuis en privé qu’avec l’accord de la personne."
+          ],
+          "max": 2,
+          "ifEmpty": "Aucune interaction ? Rien à traiter. La Story du jour peut ouvrir un échange.",
+          "content": [],
+          "links": [
+            "notifications",
+            "profile"
+          ],
+          "message": "À quel changement précis tes deux mains se perdent ?"
+        },
+        {
+          "kind": "followup",
+          "title": "Reprendre après le cours",
+          "steps": [
+            "Prospects → prochaines actions.",
+            "Une personne qui avait demandé la ressource et avec qui une suite était attendue.",
+            "Relance une seule fois après le délai convenu. Si elle a décliné ou déjà ignoré une relance, passe. Ne reprends pas un fil déjà traité aujourd’hui."
+          ],
+          "max": 1,
+          "ifEmpty": "Personne concernée ? Rien à traiter.",
+          "content": [],
+          "links": [
+            "prospects",
+            "instagram"
+          ],
+          "message": "As-tu eu l’occasion d’essayer un accord ? Si ce n’est pas le moment, aucun souci."
+        },
+        {
+          "kind": "reel",
+          "title": "Reel · Coordination des mains",
+          "steps": [
+            "Prépare la démonstration et filme un essai. Vérifie le son avant publication."
+          ],
+          "max": null,
+          "ifEmpty": "",
+          "content": [
+            "piano3d-j05-reel"
+          ],
+          "links": [
+            "profile"
+          ]
+        },
+        {
+          "kind": "story",
+          "title": "Story · Coordination des mains",
+          "steps": [
+            "Utilise un seul écran si tu manques de temps. La publication reste manuelle."
+          ],
+          "max": null,
+          "ifEmpty": "",
+          "content": [
+            "piano3d-j05-story"
+          ],
+          "links": [
+            "profile"
+          ]
+        }
+      ]
+    },
+    {
+      "day": 6,
+      "tasks": [
+        {
+          "kind": "inbox",
+          "title": "Répondre aux DM",
+          "steps": [
+            "Boîte Instagram → DM qui attendent et réponses écrites aux stories.",
+            "Choisis les demandes laissées ouvertes. Réponds sur le même fil ; pose une question si besoin.",
+            "Un J’aime ou un vote seul ne devient pas un DM à traiter."
+          ],
+          "max": 3,
+          "ifEmpty": "Aucun DM qui attend ? Rien à traiter.",
+          "content": [],
+          "links": [
+            "instagram"
+          ],
+          "message": "Merci pour ton message ! Tu veux un exercice à tenter seul ou un programme guidé ?"
+        },
+        {
+          "kind": "welcome",
+          "title": "Accueillir les abonnés",
+          "steps": [
+            "Notifications d’Instagram → nouveaux abonnés.",
+            "Choisis une personne récemment abonnée dont le profil public montre un intérêt clair pour le piano, même sans commentaire.",
+            "Un seul accueil personnalisé, sans lien ni vente. Jamais sur un J’aime seul."
+          ],
+          "max": 2,
+          "ifEmpty": "Personne de pertinent ? Rien à traiter.",
+          "content": [],
+          "links": [
+            "notifications",
+            "profile"
+          ],
+          "message": "Bonjour, merci de suivre ! Si tu as envie de me dire : tu débutes au piano ou tu reprends ?"
+        },
+        {
+          "kind": "engagement",
+          "title": "Commentaires et sondages",
+          "steps": [
+            "Activité → commentaires sur tes contenus ; ta story → résultats du sondage.",
+            "Réponds publiquement aux commentaires utiles. Les réponses écrites aux stories sont déjà traitées dans DM.",
+            "Un vote inspire un contenu, pas un DM. Ne poursuis en privé qu’avec l’accord de la personne."
+          ],
+          "max": 2,
+          "ifEmpty": "Aucune interaction ? Rien à traiter. La Story du jour peut ouvrir un échange.",
+          "content": [],
+          "links": [
+            "notifications",
+            "profile"
+          ],
+          "message": "Tu veux un exercice à tenter seul ou un programme guidé ?"
+        },
+        {
+          "kind": "followup",
+          "title": "Envoyer la présentation demandée",
+          "steps": [
+            "Prospects → prochaines actions.",
+            "Une personne qui a demandé les modalités ou cherche explicitement un suivi.",
+            "Annonce 497 € avec la présentation, seulement si la réponse est attendue. Ne reprends pas un fil déjà traité aujourd’hui."
+          ],
+          "max": 1,
+          "ifEmpty": "Personne concernée ? Rien à traiter.",
+          "content": [],
+          "links": [
+            "prospects",
+            "vsl"
+          ],
+          "message": "Voici la présentation de mon accompagnement Piano 3D à 497 € : {vsl}. Dis-moi ce qui reste à éclaircir."
+        },
+        {
+          "kind": "reel",
+          "title": "Reel · Suivi personnalisé",
+          "steps": [
+            "Prépare la démonstration et filme un essai. Vérifie le son avant publication."
+          ],
+          "max": null,
+          "ifEmpty": "",
+          "content": [
+            "piano3d-j06-reel"
+          ],
+          "links": [
+            "profile"
+          ]
+        },
+        {
+          "kind": "story",
+          "title": "Story · Suivi personnalisé",
+          "steps": [
+            "Utilise un seul écran si tu manques de temps. La publication reste manuelle."
+          ],
+          "max": null,
+          "ifEmpty": "",
+          "content": [
+            "piano3d-j06-story"
+          ],
+          "links": [
+            "profile"
+          ]
+        }
+      ]
+    },
+    {
+      "day": 7,
+      "tasks": [
+        {
+          "kind": "inbox",
+          "title": "Répondre aux DM",
+          "steps": [
+            "Boîte Instagram → DM qui attendent et réponses écrites aux stories.",
+            "Choisis les demandes laissées ouvertes. Réponds sur le même fil ; pose une question si besoin.",
+            "Un J’aime ou un vote seul ne devient pas un DM à traiter."
+          ],
+          "max": 3,
+          "ifEmpty": "Aucun DM qui attend ? Rien à traiter.",
+          "content": [],
+          "links": [
+            "instagram"
+          ],
+          "message": "Merci pour ton message ! Quel créneau serait réaliste cette semaine ?"
+        },
+        {
+          "kind": "welcome",
+          "title": "Accueillir les abonnés",
+          "steps": [
+            "Notifications d’Instagram → nouveaux abonnés.",
+            "Choisis une personne récemment abonnée dont le profil public montre un intérêt clair pour le piano, même sans commentaire.",
+            "Un seul accueil personnalisé, sans lien ni vente. Jamais sur un J’aime seul."
+          ],
+          "max": 2,
+          "ifEmpty": "Personne de pertinent ? Rien à traiter.",
+          "content": [],
+          "links": [
+            "notifications",
+            "profile"
+          ],
+          "message": "Bonjour, merci de suivre ! Si tu as envie de me dire : tu débutes au piano ou tu reprends ?"
+        },
+        {
+          "kind": "engagement",
+          "title": "Commentaires et sondages",
+          "steps": [
+            "Activité → commentaires sur tes contenus ; ta story → résultats du sondage.",
+            "Réponds publiquement aux commentaires utiles. Les réponses écrites aux stories sont déjà traitées dans DM.",
+            "Un vote inspire un contenu, pas un DM. Ne poursuis en privé qu’avec l’accord de la personne."
+          ],
+          "max": 2,
+          "ifEmpty": "Aucune interaction ? Rien à traiter. La Story du jour peut ouvrir un échange.",
+          "content": [],
+          "links": [
+            "notifications",
+            "profile"
+          ],
+          "message": "Quel créneau serait réaliste cette semaine ?"
+        },
+        {
+          "kind": "followup",
+          "title": "Proposer un appel si pertinent",
+          "steps": [
+            "Prospects → prochaines actions.",
+            "Une personne intéressée, dont l’objectif et le blocage sont clairs, et qui connaît déjà les 497 €.",
+            "Propose l’appel dès qu’elle veut vérifier que l’offre lui convient. Ne reprends pas un fil déjà traité aujourd’hui."
+          ],
+          "max": 1,
+          "ifEmpty": "Personne concernée ? Rien à traiter.",
+          "content": [],
+          "links": [
+            "prospects",
+            "call"
+          ],
+          "message": "Si l’accompagnement Piano 3D à 497 € te convient et que tu veux vérifier que c’est adapté, voici l’appel gratuit : {call}."
+        },
+        {
+          "kind": "reel",
+          "title": "Reel · Temps pour jouer",
+          "steps": [
+            "Prépare la démonstration et filme un essai. Vérifie le son avant publication."
+          ],
+          "max": null,
+          "ifEmpty": "",
+          "content": [
+            "piano3d-j07-reel"
+          ],
+          "links": [
+            "profile"
+          ]
+        },
+        {
+          "kind": "story",
+          "title": "Story · Temps pour jouer",
+          "steps": [
+            "Utilise un seul écran si tu manques de temps. La publication reste manuelle."
+          ],
+          "max": null,
+          "ifEmpty": "",
+          "content": [
+            "piano3d-j07-story"
+          ],
+          "links": [
+            "profile"
+          ]
+        }
+      ]
+    },
+    {
+      "day": 8,
+      "tasks": [
+        {
+          "kind": "inbox",
+          "title": "Répondre aux DM",
+          "steps": [
+            "Boîte Instagram → DM qui attendent et réponses écrites aux stories.",
+            "Choisis les demandes laissées ouvertes. Réponds sur le même fil ; pose une question si besoin.",
+            "Un J’aime ou un vote seul ne devient pas un DM à traiter."
+          ],
+          "max": 3,
+          "ifEmpty": "Aucun DM qui attend ? Rien à traiter.",
+          "content": [],
+          "links": [
+            "instagram"
+          ],
+          "message": "Merci pour ton message ! Tu perds la suite des basses ou le rythme ?"
+        },
+        {
+          "kind": "welcome",
+          "title": "Accueillir les abonnés",
+          "steps": [
+            "Notifications d’Instagram → nouveaux abonnés.",
+            "Choisis une personne récemment abonnée dont le profil public montre un intérêt clair pour le piano, même sans commentaire.",
+            "Un seul accueil personnalisé, sans lien ni vente. Jamais sur un J’aime seul."
+          ],
+          "max": 2,
+          "ifEmpty": "Personne de pertinent ? Rien à traiter.",
+          "content": [],
+          "links": [
+            "notifications",
+            "profile"
+          ],
+          "message": "Bonjour, merci de suivre ! Si tu as envie de me dire : tu débutes au piano ou tu reprends ?"
+        },
+        {
+          "kind": "engagement",
+          "title": "Commentaires et sondages",
+          "steps": [
+            "Activité → commentaires sur tes contenus ; ta story → résultats du sondage.",
+            "Réponds publiquement aux commentaires utiles. Les réponses écrites aux stories sont déjà traitées dans DM.",
+            "Un vote inspire un contenu, pas un DM. Ne poursuis en privé qu’avec l’accord de la personne."
+          ],
+          "max": 2,
+          "ifEmpty": "Aucune interaction ? Rien à traiter. La Story du jour peut ouvrir un échange.",
+          "content": [],
+          "links": [
+            "notifications",
+            "profile"
+          ],
+          "message": "Tu perds la suite des basses ou le rythme ?"
+        },
+        {
+          "kind": "followup",
+          "title": "Noter la prochaine action",
+          "steps": [
+            "Prospects → prochaines actions.",
+            "Les échanges qui attendent réellement une décision ou une action.",
+            "Une prochaine action par échange. N’invente pas de relance et ne rattrape rien. Ne reprends pas un fil déjà traité aujourd’hui."
+          ],
+          "max": 2,
+          "ifEmpty": "Personne concernée ? Rien à traiter.",
+          "content": [],
+          "links": [
+            "prospects",
+            "resultats"
+          ]
+        },
+        {
+          "kind": "reel",
+          "title": "Reel · Test de niveau",
+          "steps": [
+            "Prépare la démonstration et filme un essai. Vérifie le son avant publication."
+          ],
+          "max": null,
+          "ifEmpty": "",
+          "content": [
+            "piano3d-j08-reel"
+          ],
+          "links": [
+            "profile"
+          ]
+        },
+        {
+          "kind": "story",
+          "title": "Story · Test de niveau",
+          "steps": [
+            "Utilise un seul écran si tu manques de temps. La publication reste manuelle."
+          ],
+          "max": null,
+          "ifEmpty": "",
+          "content": [
+            "piano3d-j08-story"
+          ],
+          "links": [
+            "profile"
+          ]
+        }
+      ]
+    },
+    {
+      "day": 9,
+      "tasks": [
+        {
+          "kind": "inbox",
+          "title": "Répondre aux DM",
+          "steps": [
+            "Boîte Instagram → DM qui attendent et réponses écrites aux stories.",
+            "Choisis les demandes laissées ouvertes. Réponds sur le même fil ; pose une question si besoin.",
+            "Un J’aime ou un vote seul ne devient pas un DM à traiter."
+          ],
+          "max": 3,
+          "ifEmpty": "Aucun DM qui attend ? Rien à traiter.",
+          "content": [],
+          "links": [
+            "instagram"
+          ],
+          "message": "Merci pour ton message ! Quelle chanson voudrais-tu accompagner à ta manière ?"
+        },
+        {
+          "kind": "welcome",
+          "title": "Accueillir les abonnés",
+          "steps": [
+            "Notifications d’Instagram → nouveaux abonnés.",
+            "Choisis une personne récemment abonnée dont le profil public montre un intérêt clair pour le piano, même sans commentaire.",
+            "Un seul accueil personnalisé, sans lien ni vente. Jamais sur un J’aime seul."
+          ],
+          "max": 2,
+          "ifEmpty": "Personne de pertinent ? Rien à traiter.",
+          "content": [],
+          "links": [
+            "notifications",
+            "profile"
+          ],
+          "message": "Bonjour, merci de suivre ! Si tu as envie de me dire : tu débutes au piano ou tu reprends ?"
+        },
+        {
+          "kind": "engagement",
+          "title": "Commentaires et sondages",
+          "steps": [
+            "Activité → commentaires sur tes contenus ; ta story → résultats du sondage.",
+            "Réponds publiquement aux commentaires utiles. Les réponses écrites aux stories sont déjà traitées dans DM.",
+            "Un vote inspire un contenu, pas un DM. Ne poursuis en privé qu’avec l’accord de la personne."
+          ],
+          "max": 2,
+          "ifEmpty": "Aucune interaction ? Rien à traiter. La Story du jour peut ouvrir un échange.",
+          "content": [],
+          "links": [
+            "notifications",
+            "profile"
+          ],
+          "message": "Quelle chanson voudrais-tu accompagner à ta manière ?"
+        },
+        {
+          "kind": "followup",
+          "title": "Proposer un appel si pertinent",
+          "steps": [
+            "Prospects → prochaines actions.",
+            "Une personne intéressée, dont l’objectif et le blocage sont clairs, et qui connaît déjà les 497 €.",
+            "Propose l’appel dès qu’elle veut vérifier que l’offre lui convient. Ne reprends pas un fil déjà traité aujourd’hui."
+          ],
+          "max": 1,
+          "ifEmpty": "Personne concernée ? Rien à traiter.",
+          "content": [],
+          "links": [
+            "prospects",
+            "call"
+          ],
+          "message": "Si l’accompagnement Piano 3D à 497 € te convient et que tu veux vérifier que c’est adapté, voici l’appel gratuit : {call}."
+        },
+        {
+          "kind": "reel",
+          "title": "Reel · Accompagnement choisi",
+          "steps": [
+            "Prépare la démonstration et filme un essai. Vérifie le son avant publication."
+          ],
+          "max": null,
+          "ifEmpty": "",
+          "content": [
+            "piano3d-j09-reel"
+          ],
+          "links": [
+            "profile"
+          ]
+        },
+        {
+          "kind": "story",
+          "title": "Story · Accompagnement choisi",
+          "steps": [
+            "Utilise un seul écran si tu manques de temps. La publication reste manuelle."
+          ],
+          "max": null,
+          "ifEmpty": "",
+          "content": [
+            "piano3d-j09-story"
+          ],
+          "links": [
+            "profile"
+          ]
+        }
+      ]
+    },
+    {
+      "day": 10,
+      "tasks": [
+        {
+          "kind": "inbox",
+          "title": "Répondre aux DM",
+          "steps": [
+            "Boîte Instagram → DM qui attendent et réponses écrites aux stories.",
+            "Choisis les demandes laissées ouvertes. Réponds sur le même fil ; pose une question si besoin.",
+            "Un J’aime ou un vote seul ne devient pas un DM à traiter."
+          ],
+          "max": 3,
+          "ifEmpty": "Aucun DM qui attend ? Rien à traiter.",
+          "content": [],
+          "links": [
+            "instagram"
+          ],
+          "message": "Merci pour ton message ! Quelles trois notes veux-tu retrouver à l’oreille ?"
+        },
+        {
+          "kind": "welcome",
+          "title": "Accueillir les abonnés",
+          "steps": [
+            "Notifications d’Instagram → nouveaux abonnés.",
+            "Choisis une personne récemment abonnée dont le profil public montre un intérêt clair pour le piano, même sans commentaire.",
+            "Un seul accueil personnalisé, sans lien ni vente. Jamais sur un J’aime seul."
+          ],
+          "max": 2,
+          "ifEmpty": "Personne de pertinent ? Rien à traiter.",
+          "content": [],
+          "links": [
+            "notifications",
+            "profile"
+          ],
+          "message": "Bonjour, merci de suivre ! Si tu as envie de me dire : tu débutes au piano ou tu reprends ?"
+        },
+        {
+          "kind": "engagement",
+          "title": "Commentaires et sondages",
+          "steps": [
+            "Activité → commentaires sur tes contenus ; ta story → résultats du sondage.",
+            "Réponds publiquement aux commentaires utiles. Les réponses écrites aux stories sont déjà traitées dans DM.",
+            "Un vote inspire un contenu, pas un DM. Ne poursuis en privé qu’avec l’accord de la personne."
+          ],
+          "max": 2,
+          "ifEmpty": "Aucune interaction ? Rien à traiter. La Story du jour peut ouvrir un échange.",
+          "content": [],
+          "links": [
+            "notifications",
+            "profile"
+          ],
+          "message": "Quelles trois notes veux-tu retrouver à l’oreille ?"
+        },
+        {
+          "kind": "followup",
+          "title": "Préparer un appel réservé",
+          "steps": [
+            "Prospects → prochaines actions.",
+            "Uniquement un rendez-vous confirmé. Relis les réponses Calendly déjà données.",
+            "Avant l’appel, choisis une question utile. N’envoie pas un nouveau questionnaire. Ne reprends pas un fil déjà traité aujourd’hui."
+          ],
+          "max": 2,
+          "ifEmpty": "Personne concernée ? Rien à traiter.",
+          "content": [],
+          "links": [
+            "prospects",
+            "call"
+          ],
+          "message": "Merci pour ta réservation. Si tu veux, apporte simplement le nom d’un morceau et un exemple de blocage."
+        },
+        {
+          "kind": "reel",
+          "title": "Reel · Jouer à l’oreille",
+          "steps": [
+            "Prépare la démonstration et filme un essai. Vérifie le son avant publication."
+          ],
+          "max": null,
+          "ifEmpty": "",
+          "content": [
+            "piano3d-j10-reel"
+          ],
+          "links": [
+            "profile"
+          ]
+        },
+        {
+          "kind": "story",
+          "title": "Story · Jouer à l’oreille",
+          "steps": [
+            "Utilise un seul écran si tu manques de temps. La publication reste manuelle."
+          ],
+          "max": null,
+          "ifEmpty": "",
+          "content": [
+            "piano3d-j10-story"
+          ],
+          "links": [
+            "profile"
+          ]
+        }
+      ]
+    },
+    {
+      "day": 11,
+      "tasks": [
+        {
+          "kind": "inbox",
+          "title": "Répondre aux DM",
+          "steps": [
+            "Boîte Instagram → DM qui attendent et réponses écrites aux stories.",
+            "Choisis les demandes laissées ouvertes. Réponds sur le même fil ; pose une question si besoin.",
+            "Un J’aime ou un vote seul ne devient pas un DM à traiter."
+          ],
+          "max": 3,
+          "ifEmpty": "Aucun DM qui attend ? Rien à traiter.",
+          "content": [],
+          "links": [
+            "instagram"
+          ],
+          "message": "Merci pour ton message ! Tu veux essayer un premier exercice seul ou en parler ?"
+        },
+        {
+          "kind": "welcome",
+          "title": "Accueillir les abonnés",
+          "steps": [
+            "Notifications d’Instagram → nouveaux abonnés.",
+            "Choisis une personne récemment abonnée dont le profil public montre un intérêt clair pour le piano, même sans commentaire.",
+            "Un seul accueil personnalisé, sans lien ni vente. Jamais sur un J’aime seul."
+          ],
+          "max": 2,
+          "ifEmpty": "Personne de pertinent ? Rien à traiter.",
+          "content": [],
+          "links": [
+            "notifications",
+            "profile"
+          ],
+          "message": "Bonjour, merci de suivre ! Si tu as envie de me dire : tu débutes au piano ou tu reprends ?"
+        },
+        {
+          "kind": "engagement",
+          "title": "Commentaires et sondages",
+          "steps": [
+            "Activité → commentaires sur tes contenus ; ta story → résultats du sondage.",
+            "Réponds publiquement aux commentaires utiles. Les réponses écrites aux stories sont déjà traitées dans DM.",
+            "Un vote inspire un contenu, pas un DM. Ne poursuis en privé qu’avec l’accord de la personne."
+          ],
+          "max": 2,
+          "ifEmpty": "Aucune interaction ? Rien à traiter. La Story du jour peut ouvrir un échange.",
+          "content": [],
+          "links": [
+            "notifications",
+            "profile"
+          ],
+          "message": "Tu veux essayer un premier exercice seul ou en parler ?"
+        },
+        {
+          "kind": "followup",
+          "title": "Partager le cours gratuit",
+          "steps": [
+            "Prospects → prochaines actions.",
+            "Une personne qui a demandé ou accepté le lien de la formation.",
+            "Partage le lien une fois ; ne poursuis pas sans réponse. Ne reprends pas un fil déjà traité aujourd’hui."
+          ],
+          "max": 2,
+          "ifEmpty": "Personne concernée ? Rien à traiter.",
+          "content": [],
+          "links": [
+            "prospects",
+            "freebie"
+          ],
+          "message": "Voici Accord Éclair, la masterclass gratuite de 53 min : {freebie}. Essaie une idée au clavier et dis-moi si tu bloques quelque part."
+        },
+        {
+          "kind": "reel",
+          "title": "Reel · Débuter en improvisation",
+          "steps": [
+            "Prépare la démonstration et filme un essai. Vérifie le son avant publication."
+          ],
+          "max": null,
+          "ifEmpty": "",
+          "content": [
+            "piano3d-j11-reel"
+          ],
+          "links": [
+            "profile"
+          ]
+        },
+        {
+          "kind": "story",
+          "title": "Story · Débuter en improvisation",
+          "steps": [
+            "Utilise un seul écran si tu manques de temps. La publication reste manuelle."
+          ],
+          "max": null,
+          "ifEmpty": "",
+          "content": [
+            "piano3d-j11-story"
+          ],
+          "links": [
+            "profile"
+          ]
+        }
+      ]
+    },
+    {
+      "day": 12,
+      "tasks": [
+        {
+          "kind": "inbox",
+          "title": "Répondre aux DM",
+          "steps": [
+            "Boîte Instagram → DM qui attendent et réponses écrites aux stories.",
+            "Choisis les demandes laissées ouvertes. Réponds sur le même fil ; pose une question si besoin.",
+            "Un J’aime ou un vote seul ne devient pas un DM à traiter."
+          ],
+          "max": 3,
+          "ifEmpty": "Aucun DM qui attend ? Rien à traiter.",
+          "content": [],
+          "links": [
+            "instagram"
+          ],
+          "message": "Merci pour ton message ! Où es-tu obligé de recommencer ton morceau ?"
+        },
+        {
+          "kind": "welcome",
+          "title": "Accueillir les abonnés",
+          "steps": [
+            "Notifications d’Instagram → nouveaux abonnés.",
+            "Choisis une personne récemment abonnée dont le profil public montre un intérêt clair pour le piano, même sans commentaire.",
+            "Un seul accueil personnalisé, sans lien ni vente. Jamais sur un J’aime seul."
+          ],
+          "max": 2,
+          "ifEmpty": "Personne de pertinent ? Rien à traiter.",
+          "content": [],
+          "links": [
+            "notifications",
+            "profile"
+          ],
+          "message": "Bonjour, merci de suivre ! Si tu as envie de me dire : tu débutes au piano ou tu reprends ?"
+        },
+        {
+          "kind": "engagement",
+          "title": "Commentaires et sondages",
+          "steps": [
+            "Activité → commentaires sur tes contenus ; ta story → résultats du sondage.",
+            "Réponds publiquement aux commentaires utiles. Les réponses écrites aux stories sont déjà traitées dans DM.",
+            "Un vote inspire un contenu, pas un DM. Ne poursuis en privé qu’avec l’accord de la personne."
+          ],
+          "max": 2,
+          "ifEmpty": "Aucune interaction ? Rien à traiter. La Story du jour peut ouvrir un échange.",
+          "content": [],
+          "links": [
+            "notifications",
+            "profile"
+          ],
+          "message": "Où es-tu obligé de recommencer ton morceau ?"
+        },
+        {
+          "kind": "followup",
+          "title": "Faire le suivi après l’appel",
+          "steps": [
+            "Prospects → prochaines actions.",
+            "Une personne qui attend le récapitulatif et souhaite connaître la suite.",
+            "Suis le délai convenu. Donne le lien de paiement seulement si son intérêt est confirmé. Ne reprends pas un fil déjà traité aujourd’hui."
+          ],
+          "max": 1,
+          "ifEmpty": "Personne concernée ? Rien à traiter.",
+          "content": [],
+          "links": [
+            "prospects",
+            "payment"
+          ],
+          "message": "Merci pour l’appel. Si tu décides de démarrer, Piano 3D coûte 497 € et voici le lien : {payment}."
+        },
+        {
+          "kind": "reel",
+          "title": "Reel · Isoler une transition",
+          "steps": [
+            "Prépare la démonstration et filme un essai. Vérifie le son avant publication."
+          ],
+          "max": null,
+          "ifEmpty": "",
+          "content": [
+            "piano3d-j12-reel"
+          ],
+          "links": [
+            "profile"
+          ]
+        },
+        {
+          "kind": "story",
+          "title": "Story · Isoler une transition",
+          "steps": [
+            "Utilise un seul écran si tu manques de temps. La publication reste manuelle."
+          ],
+          "max": null,
+          "ifEmpty": "",
+          "content": [
+            "piano3d-j12-story"
+          ],
+          "links": [
+            "profile"
+          ]
+        }
+      ]
+    },
+    {
+      "day": 13,
+      "tasks": [
+        {
+          "kind": "inbox",
+          "title": "Répondre aux DM",
+          "steps": [
+            "Boîte Instagram → DM qui attendent et réponses écrites aux stories.",
+            "Choisis les demandes laissées ouvertes. Réponds sur le même fil ; pose une question si besoin.",
+            "Un J’aime ou un vote seul ne devient pas un DM à traiter."
+          ],
+          "max": 3,
+          "ifEmpty": "Aucun DM qui attend ? Rien à traiter.",
+          "content": [],
+          "links": [
+            "instagram"
+          ],
+          "message": "Merci pour ton message ! Tu voudrais mieux entendre ton rythme ou ta mélodie ?"
+        },
+        {
+          "kind": "welcome",
+          "title": "Accueillir les abonnés",
+          "steps": [
+            "Notifications d’Instagram → nouveaux abonnés.",
+            "Choisis une personne récemment abonnée dont le profil public montre un intérêt clair pour le piano, même sans commentaire.",
+            "Un seul accueil personnalisé, sans lien ni vente. Jamais sur un J’aime seul."
+          ],
+          "max": 2,
+          "ifEmpty": "Personne de pertinent ? Rien à traiter.",
+          "content": [],
+          "links": [
+            "notifications",
+            "profile"
+          ],
+          "message": "Bonjour, merci de suivre ! Si tu as envie de me dire : tu débutes au piano ou tu reprends ?"
+        },
+        {
+          "kind": "engagement",
+          "title": "Commentaires et sondages",
+          "steps": [
+            "Activité → commentaires sur tes contenus ; ta story → résultats du sondage.",
+            "Réponds publiquement aux commentaires utiles. Les réponses écrites aux stories sont déjà traitées dans DM.",
+            "Un vote inspire un contenu, pas un DM. Ne poursuis en privé qu’avec l’accord de la personne."
+          ],
+          "max": 2,
+          "ifEmpty": "Aucune interaction ? Rien à traiter. La Story du jour peut ouvrir un échange.",
+          "content": [],
+          "links": [
+            "notifications",
+            "profile"
+          ],
+          "message": "Tu voudrais mieux entendre ton rythme ou ta mélodie ?"
+        },
+        {
+          "kind": "followup",
+          "title": "Clore une relance",
+          "steps": [
+            "Prospects → prochaines actions.",
+            "Une conversation où une suite prévue reste ouverte.",
+            "Si une relance est restée sans réponse, archive sans envoyer un deuxième rappel. Ne reprends pas un fil déjà traité aujourd’hui."
+          ],
+          "max": 1,
+          "ifEmpty": "Personne concernée ? Rien à traiter.",
+          "content": [],
+          "links": [
+            "prospects",
+            "instagram"
+          ]
+        },
+        {
+          "kind": "reel",
+          "title": "Reel · Écoute ciblée",
+          "steps": [
+            "Prépare la démonstration et filme un essai. Vérifie le son avant publication."
+          ],
+          "max": null,
+          "ifEmpty": "",
+          "content": [
+            "piano3d-j13-reel"
+          ],
+          "links": [
+            "profile"
+          ]
+        },
+        {
+          "kind": "story",
+          "title": "Story · Écoute ciblée",
+          "steps": [
+            "Utilise un seul écran si tu manques de temps. La publication reste manuelle."
+          ],
+          "max": null,
+          "ifEmpty": "",
+          "content": [
+            "piano3d-j13-story"
+          ],
+          "links": [
+            "profile"
+          ]
+        }
+      ]
+    },
+    {
+      "day": 14,
+      "tasks": [
+        {
+          "kind": "inbox",
+          "title": "Répondre aux DM",
+          "steps": [
+            "Boîte Instagram → DM qui attendent et réponses écrites aux stories.",
+            "Choisis les demandes laissées ouvertes. Réponds sur le même fil ; pose une question si besoin.",
+            "Un J’aime ou un vote seul ne devient pas un DM à traiter."
+          ],
+          "max": 3,
+          "ifEmpty": "Aucun DM qui attend ? Rien à traiter.",
+          "content": [],
+          "links": [
+            "instagram"
+          ],
+          "message": "Merci pour ton message ! Tu veux comprendre les accords ou être guidé avec tes morceaux ?"
+        },
+        {
+          "kind": "welcome",
+          "title": "Accueillir les abonnés",
+          "steps": [
+            "Notifications d’Instagram → nouveaux abonnés.",
+            "Choisis une personne récemment abonnée dont le profil public montre un intérêt clair pour le piano, même sans commentaire.",
+            "Un seul accueil personnalisé, sans lien ni vente. Jamais sur un J’aime seul."
+          ],
+          "max": 2,
+          "ifEmpty": "Personne de pertinent ? Rien à traiter.",
+          "content": [],
+          "links": [
+            "notifications",
+            "profile"
+          ],
+          "message": "Bonjour, merci de suivre ! Si tu as envie de me dire : tu débutes au piano ou tu reprends ?"
+        },
+        {
+          "kind": "engagement",
+          "title": "Commentaires et sondages",
+          "steps": [
+            "Activité → commentaires sur tes contenus ; ta story → résultats du sondage.",
+            "Réponds publiquement aux commentaires utiles. Les réponses écrites aux stories sont déjà traitées dans DM.",
+            "Un vote inspire un contenu, pas un DM. Ne poursuis en privé qu’avec l’accord de la personne."
+          ],
+          "max": 2,
+          "ifEmpty": "Aucune interaction ? Rien à traiter. La Story du jour peut ouvrir un échange.",
+          "content": [],
+          "links": [
+            "notifications",
+            "profile"
+          ],
+          "message": "Tu veux comprendre les accords ou être guidé avec tes morceaux ?"
+        },
+        {
+          "kind": "followup",
+          "title": "Donner le lien demandé",
+          "steps": [
+            "Prospects → prochaines actions.",
+            "Une personne qui a demandé ACCORD ou SUIVI ; ne donne pas les deux systématiquement.",
+            "Réponds à la demande : masterclass gratuite ou VSL annoncée à 497 €, puis appel si pertinent. Ne reprends pas un fil déjà traité aujourd’hui."
+          ],
+          "max": 2,
+          "ifEmpty": "Personne concernée ? Rien à traiter.",
+          "content": [],
+          "links": [
+            "prospects",
+            "vsl"
+          ],
+          "message": "ACCORD : Voici la masterclass gratuite de 53 min : {freebie}.\nSUIVI : Voici la présentation de mon suivi de trois mois à 497 € : {vsl}."
+        },
+        {
+          "kind": "reel",
+          "title": "Reel · Deux parcours",
+          "steps": [
+            "Prépare la démonstration et filme un essai. Vérifie le son avant publication."
+          ],
+          "max": null,
+          "ifEmpty": "",
+          "content": [
+            "piano3d-j14-reel"
+          ],
+          "links": [
+            "profile"
+          ]
+        },
+        {
+          "kind": "story",
+          "title": "Story · Deux parcours",
+          "steps": [
+            "Utilise un seul écran si tu manques de temps. La publication reste manuelle."
+          ],
+          "max": null,
+          "ifEmpty": "",
+          "content": [
+            "piano3d-j14-story"
+          ],
+          "links": [
+            "profile"
+          ]
+        }
+      ]
+    },
+    {
+      "day": 15,
+      "tasks": [
+        {
+          "kind": "inbox",
+          "title": "Répondre aux DM",
+          "steps": [
+            "Boîte Instagram → DM qui attendent et réponses écrites aux stories.",
+            "Choisis les demandes laissées ouvertes. Réponds sur le même fil ; pose une question si besoin.",
+            "Un J’aime ou un vote seul ne devient pas un DM à traiter."
+          ],
+          "max": 3,
+          "ifEmpty": "Aucun DM qui attend ? Rien à traiter.",
+          "content": [],
+          "links": [
+            "instagram"
+          ],
+          "message": "Merci pour ton message ! Qu’aimerais-tu jouer plus librement maintenant ?"
+        },
+        {
+          "kind": "welcome",
+          "title": "Accueillir les abonnés",
+          "steps": [
+            "Notifications d’Instagram → nouveaux abonnés.",
+            "Choisis une personne récemment abonnée dont le profil public montre un intérêt clair pour le piano, même sans commentaire.",
+            "Un seul accueil personnalisé, sans lien ni vente. Jamais sur un J’aime seul."
+          ],
+          "max": 2,
+          "ifEmpty": "Personne de pertinent ? Rien à traiter.",
+          "content": [],
+          "links": [
+            "notifications",
+            "profile"
+          ],
+          "message": "Bonjour, merci de suivre ! Si tu as envie de me dire : tu débutes au piano ou tu reprends ?"
+        },
+        {
+          "kind": "engagement",
+          "title": "Commentaires et sondages",
+          "steps": [
+            "Activité → commentaires sur tes contenus ; ta story → résultats du sondage.",
+            "Réponds publiquement aux commentaires utiles. Les réponses écrites aux stories sont déjà traitées dans DM.",
+            "Un vote inspire un contenu, pas un DM. Ne poursuis en privé qu’avec l’accord de la personne."
+          ],
+          "max": 2,
+          "ifEmpty": "Aucune interaction ? Rien à traiter. La Story du jour peut ouvrir un échange.",
+          "content": [],
+          "links": [
+            "notifications",
+            "profile"
+          ],
+          "message": "Qu’aimerais-tu jouer plus librement maintenant ?"
+        },
+        {
+          "kind": "followup",
+          "title": "Noter la prochaine action",
+          "steps": [
+            "Prospects → prochaines actions.",
+            "Les échanges qui attendent réellement une décision ou une action.",
+            "Une prochaine action par échange. N’invente pas de relance et ne rattrape rien. Ne reprends pas un fil déjà traité aujourd’hui."
+          ],
+          "max": 2,
+          "ifEmpty": "Personne concernée ? Rien à traiter.",
+          "content": [],
+          "links": [
+            "prospects",
+            "resultats"
+          ]
+        },
+        {
+          "kind": "reel",
+          "title": "Reel · Bilan de campagne",
+          "steps": [
+            "Prépare la démonstration et filme un essai. Vérifie le son avant publication."
+          ],
+          "max": null,
+          "ifEmpty": "",
+          "content": [
+            "piano3d-j15-reel"
+          ],
+          "links": [
+            "profile"
+          ]
+        },
+        {
+          "kind": "story",
+          "title": "Story · Bilan de campagne",
+          "steps": [
+            "Utilise un seul écran si tu manques de temps. La publication reste manuelle."
+          ],
+          "max": null,
+          "ifEmpty": "",
+          "content": [
+            "piano3d-j15-story"
+          ],
+          "links": [
+            "profile"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
   dayNumber, localDate, METRICS, LEGACY_KEY, STORAGE_KEY, newRun, openStore,
-  validateCampaign, STAGES,
+  validateCampaign, STAGES, resultCounts, newMilestones,
 } from "../espace/daily-store.mjs";
 
 function memory(initial = {}) {
@@ -70,8 +70,9 @@ test("restauration v2 transactionnelle et résumé sans texte privé", () => {
   assert.deepEqual(summary, {
     version: 2, day: 1, completedTasks: 2, daysWorked: 2,
     conversations: 0, qualified: 0, calls: 0, sales: 0, revenue: 497,
+    recorded: {conversations: 0, qualified: 0, booked: 0, completed: 0, sales: 0, revenue: 0},
   });
-  assert.ok(Object.values(summary).every(n => typeof n === "number"));
+  assert.doesNotMatch(JSON.stringify(summary), /strictement|Alias|original-lead|privée/);
   const exportObject = s.backup();
   const t = openStore(memory());
   const identity = t.state;
@@ -157,4 +158,72 @@ test('migration et restauration des sauvegardes v2 antérieures à l’éditeur'
   assert.equal(read.state.campaigns.exemple.done[1]["jour-prochain"],true);
   read.restore(old);
   assert.deepEqual(JSON.parse(db.getItem(STORAGE_KEY)).state.editorial,{});
+});
+
+test("an older v2 backup keeps campaign dates, progress, counters and personal notes unchanged", () => {
+  const prior = openStore(memory({[LEGACY_KEY]:JSON.stringify(legacyCrm)}));
+  prior.state.campaigns.exemple = {...newRun(), start:"2026-12-01", difficult:true,
+    reflection:"Note conservée", done:{2:{one:true, two:false}}, stats:{...newRun().stats, calls:8}};
+  const snapshot = prior.backup();
+  delete snapshot.state.campaigns.exemple.dispositions;
+  for (const l of snapshot.state.leads) {
+    delete l.milestones;
+    delete l.campaignId;
+    delete l.contactedAt;
+  }
+  const raw = JSON.stringify(snapshot);
+  const memoryStore = memory({[STORAGE_KEY]:raw});
+  const restored = openStore(memoryStore);
+  assert.equal(restored.error,"");
+  assert.equal(memoryStore.getItem(STORAGE_KEY),raw);
+  const r = restored.state.campaigns.exemple;
+  assert.equal(r.start,"2026-12-01");
+  assert.equal(r.difficult,true);
+  assert.equal(r.reflection,"Note conservée");
+  assert.equal(r.stats.calls,8);
+  assert.deepEqual(r.done,{2:{one:true,two:false}});
+  assert.deepEqual(r.dispositions,{});
+  assert.equal(restored.state.leads[0].stage,"Appel réservé");
+  assert.deepEqual(restored.state.leads[0].milestones,newMilestones());
+  assert.equal(restored.state.leads[0].campaignId,"");
+  assert.equal(restored.state.leads[0].contactedAt,"");
+  r.dispositions[2] = {two:"deferred", three:"empty", four:"skipped"};
+  restored.persist();
+  assert.deepEqual(openStore(memoryStore).state.campaigns.exemple.dispositions,r.dispositions);
+});
+
+test("result counters separate confirmed milestones, imported totals and unrelated prospects", () => {
+  const s = openStore(memory({[LEGACY_KEY]:JSON.stringify(legacyCrm)}));
+  const run = {...newRun(), stats:{conversations:6, qualified:2, calls:3, sales:1, revenue:497}};
+  s.state.campaigns.exemple = run;
+  const priorLead = s.state.leads[0];
+  const lead = (id,campaignId,milestones,more={}) => ({
+    ...priorLead,id,campaignId,milestones:{...newMilestones(),...milestones},...more,
+  });
+  const a = lead("lead-a","exemple",{conversation:true,qualified:true,booked:true,sale:true,revenue:497.50});
+  const b = lead("lead-b","exemple",{booked:true,completed:true,revenue:100},{contactedAt:"2026-12-05"});
+  const c = lead("lead-c","",{conversation:true,booked:true});
+  const d = lead("lead-d","unrelated",{conversation:true,completed:true,sale:true,revenue:300});
+  s.state.leads.push(a,b,c,d);
+  const counts=resultCounts([...s.state.leads, a],run,"exemple");
+  assert.deepEqual(counts.recorded,{conversations:1,qualified:1,booked:2,completed:1,sales:1,revenue:497.50});
+  assert.deepEqual(counts.legacy,run.stats);
+  assert.deepEqual(counts.unattributed,{conversations:1,qualified:0,booked:1,completed:0,sales:0,revenue:0});
+  assert.deepEqual(s.summary({id:"exemple"}).recorded,counts.recorded);
+  s.persist();
+});
+
+test("invalid dispositions or milestone records cannot replace a valid backup", () => {
+  const db = memory({[LEGACY_KEY]:JSON.stringify(legacyCrm)});
+  const s = openStore(db);
+  s.state.campaigns.exemple = newRun();
+  s.persist();
+  const raw = db.getItem(STORAGE_KEY);
+  const bad = s.backup();
+  bad.state.campaigns.exemple.dispositions[1] = {one:"not-a-disposition"};
+  assert.throws(() => s.restore(bad), /invalide/);
+  const invalidLead = s.backup();
+  invalidLead.state.leads[0].milestones.revenue = -1;
+  assert.throws(() => s.restore(invalidLead), /invalide/);
+  assert.equal(db.getItem(STORAGE_KEY),raw);
 });
