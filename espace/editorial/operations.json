@@ -277,7 +277,7 @@
         },
         {
           "kind": "reel",
-          "title": "Reel · Première improvisation",
+          "title": "Reel · Sens du rythme",
           "steps": [
             "Prépare la démonstration et filme un essai. Vérifie le son avant publication."
           ],
@@ -292,7 +292,7 @@
         },
         {
           "kind": "story",
-          "title": "Story · Première improvisation",
+          "title": "Story · Sens du rythme",
           "steps": [
             "Utilise un seul écran si tu manques de temps. La publication reste manuelle."
           ],
@@ -786,7 +786,7 @@
         },
         {
           "kind": "reel",
-          "title": "Reel · Test de niveau",
+          "title": "Reel · Structure du morceau",
           "steps": [
             "Prépare la démonstration et filme un essai. Vérifie le son avant publication."
           ],
@@ -801,7 +801,7 @@
         },
         {
           "kind": "story",
-          "title": "Story · Test de niveau",
+          "title": "Story · Structure du morceau",
           "steps": [
             "Utilise un seul écran si tu manques de temps. La publication reste manuelle."
           ],
@@ -1092,7 +1092,7 @@
         },
         {
           "kind": "reel",
-          "title": "Reel · Débuter en improvisation",
+          "title": "Reel · Accords avec basse",
           "steps": [
             "Prépare la démonstration et filme un essai. Vérifie le son avant publication."
           ],
@@ -1107,7 +1107,7 @@
         },
         {
           "kind": "story",
-          "title": "Story · Débuter en improvisation",
+          "title": "Story · Accords avec basse",
           "steps": [
             "Utilise un seul écran si tu manques de temps. La publication reste manuelle."
           ],
