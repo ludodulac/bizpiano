@@ -1,4 +1,5 @@
 /** Versioned, device-only storage for BizPiano. No network or browser globals. */
+import {validateOverrides} from "./editorial-model.mjs";
 export const STORAGE_KEY = "bizpiano-daily-v2";
 export const LEGACY_KEY = "bizpiano-crm-v1";
 export const METRICS = Object.freeze({
@@ -90,7 +91,7 @@ export function validateCampaign(campaign) {
 const blank = () => ({
   campaigns: {}, active: "", leads: [],
   legacy: { tasks: [], history: [], metrics: { clics: null, rdv: null, ventes: null }, notes: "" },
-  custom: [],
+  custom: [], editorial: {},
 });
 
 const leadFields = ["id", "alias", "stage", "note", "next", "date", "vsl", "freebie"];
@@ -122,12 +123,15 @@ function validRun(r) {
 }
 
 function validateState(s) {
-  check(sameFields(s, ["campaigns", "active", "leads", "legacy", "custom"]) &&
+  // Read existing v2 backups without an editorial field; persist it only on a successful save.
+  if (sameFields(s, ["campaigns", "active", "leads", "legacy", "custom"])) s = {...s, editorial:{}};
+  check(sameFields(s, ["campaigns", "active", "leads", "legacy", "custom", "editorial"]) &&
     (s.active === "" || idValid(s.active)) && isObject(s.campaigns) &&
     Object.entries(s.campaigns).every(([k, r]) => idValid(k) && validRun(r)) &&
     arrayValid(s.leads, 10000) && s.leads.every(leadValid) &&
     new Set(s.leads.map(l => l.id)).size === s.leads.length &&
     legacyValid(s.legacy) && arrayValid(s.custom, 100), "Format de sauvegarde BizPiano invalide.");
+  validateOverrides(s.editorial);
   const customIds = new Set();
   for (const c of s.custom) {
     validateCampaign(c);

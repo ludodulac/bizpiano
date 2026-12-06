@@ -20,3 +20,9 @@ GitHub Pages ne fournit pas de stockage confidentiel par utilisateur. Un compte 
 Pour une synchronisation future : hébergement séparé des documents publics, compte authentifié avec accès aux seules données du propriétaire, chiffrement et export/suppression, permissions de lecture distinctes pour le bilan agrégé, aucun jeton dans le code servi. Tester refus anonyme et séparation de deux comptes avant tout transfert. Comparer les coûts et obtenir l'accord avant de créer le service. Même en local, évite coordonnées, identifiants Instagram et messages privés dans un site servi sur une origine partagée.
 
 Les archives historiques déjà présentes dans le Git public ne deviennent pas privées par ce changement. Les nouveaux écrans n'affichent pas ces contenus personnels et aucun export utilisateur n'est publié.
+
+## Missions et édition des scripts
+
+- Depuis Aujourd’hui, ouvre une mission. Les liens, textes prêts à copier et indications s’affichent dans la fiche. Une validation enregistre la progression sur cet appareil et ouvre la prochaine mission. Parcours fournit les liens directs `#jour-1` à `#jour-15` ; consulter une journée future ne la coche pas.
+- La stratégie et les textes partagés se modifient dans [le catalogue éditorial](../espace/editorial/README.md), sans changer le JavaScript. Les scripts de départ sont des **brouillons**, pas des publications ni une approbation. Un changement de texte ajoute une version ; un changement de statut ne change que la version active. Une mise à jour partagée ne remplace jamais un brouillon local.
+- Dans l’interface, **Ressources → Versions de mes contenus** exporte les révisions pour les retravailler avec ChatGPT. Cet export ne contient pas le CRM ; vérifie le texte libre avant de le partager. Renvoyer une révision au catalogue du dépôt est une opération distincte, non automatique.

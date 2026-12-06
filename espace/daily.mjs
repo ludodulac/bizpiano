@@ -1,12 +1,17 @@
 import { METRICS, STAGES, dayNumber, localDate, newRun, openStore, validateCampaign } from './daily-store.mjs';
 
+import { STATUSES, FIELDS, validateCatalog, currentVersion, editContent, setContentStatus, resolveContent } from './editorial-model.mjs';
+
 const links = Object.freeze({
+  instagram: 'https://www.instagram.com/direct/inbox/',
+  prospects: '#prospects',
+  resultats: '#resultats',
   vsl: 'https://www.ludovicdulac.com/premium-piano-3d',
   freebie: 'https://www.ludovicdulac.com/public/47389361fade1549d5d30263f3f76bf17b909702/show',
   call: 'https://calendly.com/ludovicpiano/rdv-gratuit',
   payment: 'https://www.ludovicdulac.com/premium-piano-3d#formulaire-accompagnement',
 });
-const labels = {vsl:'Présentation à 497 €', freebie:'Formation gratuite', call:'Appel découverte', payment:'Paiement direct'};
+const labels = {instagram:'Messages Instagram', prospects:'Ouvrir Prospects', resultats:'Ouvrir Résultats', vsl:'Présentation à 497 €', freebie:'Formation gratuite', call:'Appel découverte', payment:'Paiement direct'};
 const esc = v => String(v ?? '').replace(/[&<>"']/g,c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const fill = v => String(v ?? '').replace(/\{(vsl|freebie|call|payment)\}/g,(_,k)=>links[k]);
 const node = document.querySelector('#view');
@@ -14,7 +19,9 @@ const notice = document.querySelector('#notice');
 const routes = new Set(['aujourdhui','parcours','prospects','resultats','ressources']);
 const oldTabs = {accueil:'aujourdhui',taches:'aujourdhui',indicateurs:'resultats',notes:'resultats',archives:'ressources'};
 const stageList = [...new Set([...STAGES, 'Qualifié', 'VSL envoyée', 'Masterclass envoyée', 'Appel réalisé'])];
-let store, bundled, preview = null, activeProspect = null, messageTimer;
+let store, bundled, catalog, missionBindings;
+let preview = null, selectedTask = null, activeProspect = null, messageTimer;
+let shownVersions = new Map();
 const state = () => store.state;
 const catalogs = () => [bundled,...state().custom];
 const campaign = () => catalogs().find(c=>c.id===state().active) || bundled;
@@ -23,6 +30,7 @@ const today = () => dayNumber(run().start);
 const shownDay = () => preview ?? today();
 const tab = () => {
   const name = location.hash.slice(1);
+  if (/^jour-(?:[1-9]|1[0-5])$/.test(name)) return 'aujourdhui';
   return routes.has(name) ? name : oldTabs[name] || (name ? 'ressources' : 'aujourdhui');
 };
 
@@ -49,7 +57,8 @@ function change(mutator, text='Enregistré sur cet appareil.', refresh=true) {
   return true;
 }
 const currentRun = s => s.campaigns[campaign().id] ||= newRun();
-const linkSet = (keys=['vsl','freebie','call','payment']) => keys.map(k=>'<a class="btn" target="_blank" rel="noopener noreferrer" href="'+links[k]+'">'+labels[k]+'</a>').join('');
+const linkSet = (keys=['vsl','freebie','call','payment']) => keys.filter(k=>Object.hasOwn(links,k)).map(k=>
+  '<a class="btn" '+(links[k].startsWith('#')?'':'target="_blank" rel="noopener noreferrer" ')+'href="'+links[k]+'">'+labels[k]+'</a>').join('');
 const action = (label,cmd,value='',cls='') =>
   '<button type="button" class="btn '+cls+'" data-action="'+cmd+'" data-value="'+esc(value)+'">'+label+'</button>';
 const dayTasks = day => (run().done[day] || {});
@@ -58,36 +67,123 @@ const amount = new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR',ma
 const prettyDate = iso => !iso ? '' : new Date(iso+'T12:00:00').toLocaleDateString('fr-FR',{day:'numeric',month:'short'});
 const routeTo = name => {location.hash=name;};
 
-function sp(title,key,text) {
-  if (!text) return '';
-  return '<details><summary>'+title+'</summary><div class="script">'+esc(fill(text))+'</div><div class="actions">'+action('Copier '+title.toLowerCase(),'copy',key)+'</div></details>';
+const kindName = {reel:'Reel',story:'Story',dm:'Message',followup:'Relance',call:'Appel'};
+function campaignContentId(c,n,kind) {
+  // For old imported plans that have plain strings, make deterministic IDs
+  // without rewriting their file or including its text in the identifier.
+  let hash=2166136261;
+  for(const ch of c.id)hash=Math.imul(hash^ch.charCodeAt(0),16777619)>>>0;
+  return 'legacy-'+c.id.slice(0,62)+'-'+hash.toString(36)+'-j'+n+'-'+kind;
 }
-function allDay(n, tasks) {
-  return '<details><summary>Toutes les missions du jour</summary>'+tasks.map(t=>
-    '<label class="check"><input type="checkbox" data-task="'+esc(t.id)+'" '+(dayTasks(n)[t.id]?'checked':'')+'><span>'+esc(t.label)+(t.essential?' <small> · essentielle</small>':'')+'</span></label>').join('')+'</details>';
+function importedContent(c,n,kind){
+  const day=c.days[n-1], base={version:1,status:'brouillon',title:day.title,objective:'À préciser pour ce contenu.'};
+  const fields={
+    reel:{hook:'',development:day.reel,demonstration:'',durationSeconds:60,description:'',cta:day.cta},
+    story:{text:day.stories,cta:day.cta},
+    dm:{text:day.dm,cta:day.cta},
+  };
+  return {id:campaignContentId(c,n,kind),kind,versions:[{...base,...fields[kind]}]};
+}
+function baseItem(id){
+  const shared=catalog.items.find(i=>i.id===id);
+  if(shared)return shared;
+  for(const c of state().custom) for(const [i] of c.days.entries()) for(const kind of ['reel','story','dm']){
+    if(campaignContentId(c,i+1,kind)===id)return importedContent(c,i+1,kind);
+  }
+  return undefined;
+}
+function getItem(id){
+  const base=baseItem(id);
+  return resolveContent({items:base?[base]:[]},state().editorial,id);
+}
+function missionFor(n,t){
+  const c=campaign();
+  if(c.id===bundled.id) return missionBindings[t.id];
+  const label=t.label.toLowerCase();
+  const kinds=/reel|vidéo|filme|tourne|publie|démonstration/.test(label)?['reel','story']:
+    /story|stories|sondage/.test(label)?['story']:
+    /message|répond|relanc|appel|prospect|abonn/.test(label)?['dm']:['dm','reel','story'];
+  return {content:kinds.map(k=>campaignContentId(c,n,k)),links:['instagram','prospects','vsl','freebie','call','payment'],
+          steps:'Campagne importée : supports disponibles ci-dessous. Les éléments manquants du brouillon restent à compléter.'};
+}
+function itemCard(id, index){
+  const item=getItem(id);
+  if(!item) return '<p class="hint">Contenu indisponible : '+esc(id)+'.</p>';
+  const last=currentVersion(item);
+  const choice=shownVersions.get(id);
+  const shared=baseItem(id);
+  const v=(choice==='shared'&&shared ? currentVersion(shared) :
+    item.versions.find(x=>String(x.version)===choice) || last);
+  const isCurrent=v===last;
+  const fields=Object.entries(FIELDS[item.kind]);
+  const context=(item.versions.length>1 || (Object.hasOwn(state().editorial,id)&&shared)) ?
+    '<label class="field">Historique des versions<select data-editorial-view="'+esc(id)+'">'+
+    item.versions.slice().reverse().map(x=>'<option value="'+x.version+'" '+(v===x?'selected':'')+'>Version '+x.version+' · '+esc(x.status)+'</option>').join('')+
+    (Object.hasOwn(state().editorial,id)&&shared?'<option value="shared" '+(choice==='shared'?'selected':'')+'>Catalogue partagé · v'+currentVersion(shared).version+'</option>':'')+
+    '</select></label>' : '';
+  return '<section class="mission-content card" id="content-'+esc(id)+'"><p class="eyebrow">'+esc(kindName[item.kind])+' · v'+v.version+' · '+esc(v.status)+'</p>'+
+    '<h3>'+esc(v.title)+'</h3>'+
+    (v.status==='brouillon'||v.status==='à valider'?'<p class="hint">Relis et adapte avant de publier ou d’envoyer.</p>':'')+
+    fields.filter(([k])=>k!=='title').map(([key,label])=>
+      '<section class="content-field" id="content-'+esc(id)+'-'+key+'"><h4>'+esc(label)+'</h4><div class="script">'+esc(fill(key==='durationSeconds'?v[key]+' s':v[key]||'À compléter'))+'</div>'+
+        (key==='description'?'<div class="actions">'+action('Copier la description','copy-content',id+'|description')+'</div>':'')+
+      '</section>').join('')+
+    '<div class="actions">'+action(item.kind==='reel'?'Copier le texte à dire':'Copier le texte','copy-content',id+'|'+(item.kind==='reel'?'spoken':'text'))+'</div>'+
+    context+
+    '<details><summary>Versions et édition</summary><p class="hint">Identifiant : '+esc(item.id)+'</p>'+
+    (isCurrent?'<label class="field">Statut du contenu<select data-editorial-status="'+esc(id)+'">'+
+      STATUSES.map(x=>'<option '+(x===last.status?'selected':'')+'>'+esc(x)+'</option>').join('')+'</select></label>':'')+
+    '<form class="editor-form" data-edit-content="'+esc(id)+'">'+
+    fields.map(([key,label])=>'<label class="field">'+esc(label)+
+      (key==='durationSeconds'?'<input required type="number" min="1" max="600" name="'+key+'" value="'+esc(v[key])+'">':
+        '<textarea required maxlength="8000" name="'+key+'">'+esc(v[key])+'</textarea>')+'</label>').join('')+
+    '<button class="btn primary" type="submit">Enregistrer une nouvelle version</button>'+
+    '</form></details></section>';
+}
+function missionCard(n,t,allowComplete){
+  const m=missionFor(n,t);
+  const options=campaign().days[n-1].tasks;
+  const here=options.findIndex(x=>x.id===t.id);
+  const items=m.content.map(getItem).filter(Boolean);
+  const reel=items.find(i=>i.kind==='reel');
+  const story=items.find(i=>i.kind==='story');
+  const jump=reel?'<div class="actions mission-jumps" aria-label="Aller directement à un support">'+
+    action('Démo','jump-content',reel.id+'-demonstration')+
+    action('Description','jump-content',reel.id+'-description')+
+    (story?action('Story','jump-content',story.id):'')+'</div>':'';
+  return '<section class="mission-card"><p class="eyebrow">Mission '+(here+1)+' / '+options.length+'</p>'+
+    '<h2>'+esc(t.label)+'</h2><p class="mission-steps">'+esc(m.steps)+'</p>'+
+    '<div class="actions">'+linkSet(m.links)+'</div>'+
+    jump+m.content.map(itemCard).join('')+
+    '<div class="actions mission-bottom">'+(allowComplete?action(dayTasks(n)[t.id]?'Rouvrir la mission':'Valider et passer à la suivante',
+      'finish-task',t.id,'primary'):'<p class="hint">Jour futur : les contenus sont consultables, la validation sera ouverte le jour prévu.</p>')+
+    action('Revenir aux missions','close-mission')+'</div></section>';
+}
+function dayLinks(n,tasks){
+  return '<section class="card"><h2>Missions du jour</h2>'+tasks.map(t=>
+    '<div class="mission-row">'+action((dayTasks(n)[t.id]?'✓ ':'')+esc(t.label),'open-mission',t.id,
+      'wide mission-link'+(selectedTask===t.id?' selected':''))+'</div>').join('')+'</section>';
 }
 function todayView() {
   const r=run(), n=shownDay(), d=campaign().days[n-1];
   const selected=r.difficult ? d.tasks.filter(t=>t.essential) : d.tasks;
   const count=selected.filter(t=>dayTasks(n)[t.id]).length;
   const next=selected.find(t=>!dayTasks(n)[t.id]);
-  const actual=n===today(), upcoming=n>today();
-  const ending=r.start && dayNumber(r.start)>=15 && actual;
+  const opened=d.tasks.find(t=>t.id===selectedTask);
+  const actual=n===today(), upcoming=n>today(), ending=r.start && dayNumber(r.start)>=15 && actual;
   const reduced=r.difficult?'mode léger':'environ '+esc(d.minutes)+' min';
-  return '<p class="eyebrow">'+esc(campaign().title)+'</p><h1>'+(actual?'Aujourd’hui':'Jour '+n)+'</h1>'+
+  return '<p class="eyebrow">'+esc(campaign().title)+'</p><h1>'+(actual&&preview===null?'Aujourd’hui':'Jour '+n)+'</h1>'+
     '<div class="bar"><span class="hint">Jour '+n+' / 15 · '+reduced+'</span><span class="chip">'+count+' / '+selected.length+' faites</span>'+
     '<progress aria-label="Progression du jour" value="'+count+'" max="'+selected.length+'"></progress></div>'+
-    (actual?'':'<p class="hint">Aperçu du jour '+n+'. <a href="#aujourdhui" data-action="back-today">Revenir à aujourd’hui</a></p>')+
-    '<section class="hero"><p class="eyebrow">'+(next?(upcoming?'À venir':'Une chose maintenant'):'Terminé pour ce mode')+'</p>'+
-    '<h2>'+esc(next?.label || 'Tu peux t’arrêter là.')+'</h2>'+
-    '<p class="hint">'+esc(d.title)+'</p>'+
-    (next?action(r.start?'Marquer comme faite':'Commencer cette campagne','finish-task',next.id,'primary wide'):ending?'<a class="btn primary wide" href="#resultats">Faire le bilan</a>':'<a class="btn wide" href="#parcours">Voir les autres jours</a>')+
-    '</section>'+
+    (preview!==null?'<p class="hint"><a href="#aujourdhui" data-action="back-today">Revenir à aujourd’hui</a> · '+esc(d.title)+'</p>':'')+
+    (!opened?'<section class="hero"><p class="eyebrow">'+(next?(upcoming?'À venir':'Une chose maintenant'):'Terminé pour ce mode')+'</p>'+
+    '<h2>'+esc(next?.label || 'Tu peux t’arrêter là.')+'</h2><p class="hint">'+esc(d.title)+'</p>'+
+    (next?(!r.start&&n===1?action('Commencer cette campagne','start-campaign',next.id,'primary wide'):
+      action('Ouvrir la mission','open-mission',next.id,'primary wide')):ending?'<a class="btn primary wide" href="#resultats">Faire le bilan</a>':'<a class="btn wide" href="#parcours">Voir les autres jours</a>')+
+    '</section>':'')+
     '<div class="row"><label class="toggle"><input type="checkbox" id="difficult" '+(r.difficult?'checked':'')+'> Journée difficile</label><a class="quiet" href="#parcours">Voir les 15 jours</a></div>'+
-    (r.difficult?'<p class="hint">Seulement l’essentiel. Les autres actions restent facultatives.</p>':'')+
-    (!r.start?'<p class="hint">La campagne commence le jour où tu appuies sur le bouton. Aucune mission passée à rattraper.</p>':'')+
-    allDay(n,d.tasks)+sp('Script Reel','reel',d.reel)+sp('Stories','stories',d.stories)+sp('Appel à l’action','cta',d.cta)+sp('Message privé','dm',d.dm)+
-    '<details><summary>Liens utiles</summary><div class="actions">'+linkSet()+'</div></details>';
+    (opened?missionCard(n,opened,!upcoming):'')+
+    dayLinks(n,selected)+(r.difficult?'<details><summary>Voir aussi les missions facultatives</summary>'+dayLinks(n,d.tasks.filter(t=>!t.essential))+'</details>':'');
 }
 
 function parcoursView() {
@@ -166,6 +262,8 @@ function resourcesView() {
     '<details><summary>Bibliothèque et archives</summary><p class="hint">Fiches de référence et stratégie, séparées des tâches du jour.</p>'+
     '<div class="actions"><a class="btn" href="../knowledge/">Bibliothèque de connaissances</a>'+
     '<a class="btn" href="https://github.com/ludodulac/bizpiano/blob/main/compte-rendu/REPRISE-BIZPIANO.md" target="_blank" rel="noopener noreferrer">Reprise ChatGPT / Dot</a></div></details>'+
+    '<details><summary>Versions de mes contenus</summary><p class="hint">Les révisions locales restent sur ce navigateur. Exporte uniquement les textes que tu souhaites retravailler. Le catalogue du dépôt et les prospects ne sont pas modifiés.</p>'+
+    '<div class="actions">'+action('Exporter mes contenus édités','export-editorial')+'</div></details>'+
     '<details><summary>Installer sur ton téléphone</summary><p>Sur Android, ouvre ce lien dans Chrome puis ⋮ → Ajouter à l’écran d’accueil (ou Installer l’application).</p>'+
     '<p class="hint">Utilise le même profil Chrome pour retrouver tes données locales. La synchronisation entre appareils n’est pas activée.</p></details>';
 }
@@ -202,8 +300,8 @@ function refreshOnRejection(message){render();announce(message,true);}
 function markTask(id,val){
   const n=shownDay();
   if (!run().start && n!==1){refreshOnRejection('Démarre la campagne au jour 1.');return;}
-  if (n>today()){refreshOnRejection('Cette mission n’est pas encore prévue. Tu peux lire le jour en aperçu.');return;}
-  change(s=>{
+  if (n>today()){refreshOnRejection('Cette mission n’est pas encore prévue. Tu peux lire le jour en aperçu.');return false;}
+  return change(s=>{
     const g=currentRun(s);
     if(!g.start)g.start=localDate();
     const d=g.done[n] ||= {};
@@ -213,23 +311,49 @@ function markTask(id,val){
 node.addEventListener('click',e=>{
   const button=e.target.closest('[data-action]');if(!button)return;
   const {action:a,value:v}=button.dataset;
-  if(a==='back-today'){preview=null;if(tab()==='aujourdhui'){e.preventDefault();render(true);}return;}
+  if(a==='back-today'){preview=null;selectedTask=null;if(location.hash==='#aujourdhui'){e.preventDefault();render(true);}return;}
+  if(a==='start-campaign'){
+    selectedTask=v;
+    if(!change(s=>{currentRun(s).start=localDate();},'Jour 1 commencé.'))selectedTask=null;
+    else render(true);
+  }
+  if(a==='open-mission'||a==='close-mission'){
+    selectedTask=a==='open-mission'?v:null;
+    shownVersions.clear();
+    render(true);
+    node.querySelector('.mission-card h2')?.scrollIntoView({block:'start'});
+  }
   if(a==='finish-task'){
-    if(!run().start){
-      if(shownDay()!==1){preview=null;render(true);return;}
-      change(s=>{currentRun(s).start=localDate();},'Jour 1 commencé.');
-    }else markTask(v,true);
+    const n=shownDay(), day=campaign().days[n-1], done=dayTasks(n)[v];
+    if(markTask(v,!done)){
+      selectedTask=done?v:(day.tasks.find(t=>!dayTasks(n)[t.id]&&(!run().difficult||t.essential))?.id??null);
+      shownVersions.clear();render(true);
+      node.querySelector('.mission-card h2')?.scrollIntoView({block:'start'});
+    }
   }
   if(a==='preview'){
-    preview=Number(v);
-    routeTo('aujourdhui');
+    selectedTask=null;shownVersions.clear();
+    routeTo('jour-'+Number(v));
+  }
+  if(a==='jump-content'){
+    const target=document.getElementById('content-'+v);
+    if(target){target.tabIndex=-1;target.focus({preventScroll:true});target.scrollIntoView({block:'start'});}
+  }
+  if(a==='copy-content'){
+    const [id,key]=v.split('|'), item=getItem(id);
+    const choice=shownVersions.get(id), shared=baseItem(id);
+    const ver=choice==='shared'&&shared?currentVersion(shared):item.versions.find(x=>String(x.version)===choice)||currentVersion(item);
+    clipboard(fill(key==='spoken'?[ver.hook,ver.development,ver.cta].join('\n\n'):ver[key]));
+  }
+  if(a==='export-editorial'){
+    download('bizpiano-edition-'+localDate()+'.json',{schema:1,items:Object.values(state().editorial)});
   }
   if(a==='add-lead'||a==='edit-lead'||a==='close-lead'){
     activeProspect=a==='close-lead'?null:(v||'new');
     render();
     node.querySelector('#lead-form input')?.focus();
   }
-  if(a==='copy')clipboard(fill(campaign().days[shownDay()-1][v]));
+
   if(a==='copy-summary')clipboard(JSON.stringify(store.summary(campaign()),null,2));
   if(a==='backup')download('bizpiano-sauvegarde-'+localDate()+'.json',store.backup());
 });
@@ -252,6 +376,17 @@ function saveProspect(form, refresh=false){
 node.addEventListener('submit',e=>{
   e.preventDefault();
   if(e.target.id==='lead-form')saveProspect(e.target,true);
+  const id=e.target.dataset.editContent;
+  if(id){
+    const fields=Object.fromEntries(new FormData(e.target));
+    if('durationSeconds' in fields) fields.durationSeconds=Number(fields.durationSeconds);
+    try {
+      const updated=editContent(getItem(id),fields);
+      shownVersions.delete(id);
+      change(s=>{s.editorial[id]=updated;},'Nouvelle version enregistrée en brouillon.');
+      node.querySelector('[data-edit-content="'+id+'"]')?.closest('section')?.scrollIntoView({block:'start'});
+    } catch (error) {announce(error.message,true,true);}
+  }
 });
 node.addEventListener('input',e=>{
   const field=e.target;
@@ -259,7 +394,24 @@ node.addEventListener('input',e=>{
 });
 node.addEventListener('change',async e=>{
   const f=e.target;
-  if(f.dataset.task)markTask(f.dataset.task,f.checked);
+  if(f.dataset.editorialView){
+    shownVersions.set(f.dataset.editorialView,f.value);
+    const id=f.dataset.editorialView;
+    render();
+    node.querySelector('[data-editorial-view="'+id+'"]')?.focus({preventScroll:true});
+  }
+  if(f.dataset.editorialStatus){
+    const id=f.dataset.editorialStatus, item=getItem(id);
+    const form=f.closest('.mission-content').querySelector('.editor-form');
+    if([...form.querySelectorAll('textarea,input')].some(x=>x.value!==x.defaultValue)){
+      f.value=currentVersion(item).status;
+      announce('Enregistre d’abord tes modifications de texte.',true);return;
+    }
+    try {
+      const updated=setContentStatus(item,currentVersion(item).version,f.value);
+      change(s=>{s.editorial[id]=updated;},'Statut enregistré.');
+    } catch (error) {announce(error.message,true,true);}
+  }
   if(f.id==='difficult')change(s=>{currentRun(s).difficult=f.checked;},'');
   if(f.id==='choose-campaign'){
     preview=null;change(s=>{s.active=f.value;},'Campagne sélectionnée.');
@@ -286,14 +438,35 @@ node.addEventListener('change',async e=>{
   } catch(e) {announce('Import refusé : '+(e.message||'fichier illisible'),true,true);}
   finally{f.value='';}
 });
-window.addEventListener('hashchange',()=>{if(tab()!=='aujourdhui')preview=null;render(true);});
-document.querySelector('[data-tab="aujourdhui"]').addEventListener('click',()=>{preview=null;if(tab()==='aujourdhui')render(true);});
+function syncDayRoute(){
+  const m=/^#jour-([1-9]|1[0-5])$/.exec(location.hash);
+  preview=m?Number(m[1]):null;
+}
+window.addEventListener('hashchange',()=>{syncDayRoute();selectedTask=null;shownVersions.clear();render(true);});
+document.querySelector('[data-tab="aujourdhui"]').addEventListener('click',()=>{preview=null;selectedTask=null;if(tab()==='aujourdhui')render(true);});
 
 try {
-  const r=await fetch('./campaigns/campagne-01.json');
-  if(!r.ok)throw Error('Campagne indisponible');
-  bundled=validateCampaign(await r.json());
+  async function json(path){
+    const r=await fetch(path);
+    if(!r.ok)throw Error('Ressource indisponible');
+    return r.json();
+  }
+  const [base,editorial,support,bindings]=await Promise.all([
+    json('./campaigns/campagne-01.json'),json('./editorial/catalogue.json'),
+    json('./editorial/support.json'),json('./editorial/mission-resources.json')
+  ]);
+  bundled=validateCampaign(base);
+  catalog=validateCatalog({schema:1,items:[...validateCatalog(editorial).items,...validateCatalog(support).items]});
+  missionBindings=bindings;
+  for(const d of bundled.days) for(const t of d.tasks){
+    const m=bindings[t.id];
+    if(!m || typeof m.steps!=='string' || !m.content?.length ||
+      !m.content.every(id=>catalog.items.some(i=>i.id===id)) ||
+      !Array.isArray(m.links) || !m.links.every(k=>Object.hasOwn(links,k)))
+      throw Error('Ressource de mission invalide');
+  }
   store=openStore(localStorage);
+  syncDayRoute();
   render();
   if(store.error)announce('Le stockage local ne peut pas être lu. Les données existantes ne seront pas écrasées.',true,true);
 } catch{

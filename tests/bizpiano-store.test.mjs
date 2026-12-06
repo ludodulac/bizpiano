@@ -140,3 +140,21 @@ test("validation stricte des 15 jours, métriques, clés et missions essentielle
   const raw = JSON.stringify(p.backup()).replace('"campaigns":{}', '"campaigns":{"constructor":{}}');
   assert.throws(() => p.restore(raw), /invalide/i);
 });
+
+test('migration et restauration des sauvegardes v2 antérieures à l’éditeur', () => {
+  const historical = openStore(memory({[LEGACY_KEY]:JSON.stringify(legacyCrm)}));
+  historical.state.campaigns.exemple = newRun();
+  historical.state.campaigns.exemple.done[1] = {"jour-prochain":true};
+  const oldSnapshot = historical.backup();
+  delete oldSnapshot.state.editorial;
+  const old = JSON.stringify(oldSnapshot);
+  const db = memory({[STORAGE_KEY]:old});
+  const read = openStore(db);
+  assert.equal(read.error,"");
+  assert.equal(db.getItem(STORAGE_KEY),old);
+  assert.deepEqual(read.state.editorial,{});
+  assert.equal(read.state.leads.length,1);
+  assert.equal(read.state.campaigns.exemple.done[1]["jour-prochain"],true);
+  read.restore(old);
+  assert.deepEqual(JSON.parse(db.getItem(STORAGE_KEY)).state.editorial,{});
+});
