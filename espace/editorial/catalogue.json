@@ -50,6 +50,14 @@
           "objective": "Harmonie : notes communes et renversements ; autonomie",
           "text": "Arrives-tu à jouer sans partition ni tutoriel ? Sondage Oui / Pas encore. Puis boîte à questions : que voudrais-tu jouer dans trois mois ?",
           "cta": "Réponds à la boîte à questions."
+        },
+        {
+          "version": 3,
+          "status": "brouillon",
+          "title": "Story · Et si tu apprenais le piano de la mauvaise façon ?",
+          "objective": "Harmonie : notes communes et renversements ; autonomie",
+          "text": "Aucun tournage : photo du piano ou fond uni, musique au choix dans Instagram.\n\nÉcran 1 — Si je t’enlève ta partition, arrives-tu encore à jouer du piano ?\nSondage : Oui, un peu ! / Non, je bloque.\n\nÉcran 2 — Si tu pouvais réaliser un seul rêve au piano dans les 3 prochains mois, ce serait quoi ?\nBoîte à questions",
+          "cta": "Inviter à répondre au sticker, sans imposer de message privé."
         }
       ]
     },
@@ -102,6 +110,14 @@
           "objective": "Structure : écoute active",
           "text": "Écran 1 — Pourquoi écouter avant de jouer ?\nÉcran 2 — Montrer un extrait de la démonstration : Jouer A–B–A avec deux motifs originaux, faire taper la pulsation puis identifier A.\nÉcran 3 — Essaie avec ton morceau préféré et dis-moi ce que tu as découvert.",
           "cta": "Essaie avec ton morceau préféré et dis-moi ce que tu as découvert."
+        },
+        {
+          "version": 3,
+          "status": "brouillon",
+          "title": "Story · Pourquoi écouter avant de jouer ?",
+          "objective": "Structure : écoute active",
+          "text": "Aucun tournage : photo du piano ou fond uni, musique au choix dans Instagram.\n\nÉcran 1 — Quand tu apprends un morceau, tu commences par quoi ?\nSondage : Je l’écoute / Je cherche les notes\n\nÉcran 2 — Quel morceau écoutes-tu en boucle en ce moment ?\nBoîte à questions",
+          "cta": "Inviter à répondre au sticker, sans imposer de message privé."
         }
       ]
     },
@@ -154,6 +170,14 @@
           "objective": "Rythme : distinguer pulsation et rythme ; lever une croyance",
           "text": "Sondage : tu perds le rythme quand tu ajoutes la deuxième main ? Oui / Non. Montre quatre pulsations et invite à les reproduire.",
           "cta": "Réponds au sondage ou au quiz."
+        },
+        {
+          "version": 3,
+          "status": "brouillon",
+          "title": "Story · Tu crois que tu n’as pas le sens du rythme ?",
+          "objective": "Rythme : distinguer pulsation et rythme ; lever une croyance",
+          "text": "Aucun tournage : photo du piano ou fond uni, musique au choix dans Instagram.\n\nÉcran 1 — Tu arrives à garder le rythme quand tu joues des deux mains ?\nSondage : Oui / Je me perds\n\nÉcran 2 — Qu’est-ce qui te fait perdre le rythme ?\nBoîte à questions",
+          "cta": "Inviter à répondre au sticker, sans imposer de message privé."
         }
       ]
     },
@@ -206,6 +230,14 @@
           "objective": "Harmonie : septième majeure",
           "text": "Écran 1 — Une seule note pour une couleur complètement différente\nÉcran 2 — Montrer un extrait de la démonstration : Comparer Do et Do maj7, puis Fa et Fa maj7 ; faire entendre Si vers Do.\nÉcran 3 — Envoie ACCORD en MP pour recevoir Accord Éclair.",
           "cta": "Envoie ACCORD en MP pour recevoir Accord Éclair."
+        },
+        {
+          "version": 3,
+          "status": "brouillon",
+          "title": "Story · Une seule note pour une couleur complètement différente",
+          "objective": "Harmonie : septième majeure",
+          "text": "Aucun tournage : photo du piano ou fond uni, musique au choix dans Instagram.\n\nÉcran 1 — Tu aimerais comprendre les accords plutôt que les mémoriser ?\nSondage : Carrément / Je les comprends déjà\n\nÉcran 2 — Je t’offre ma formation Accord Éclair pour comprendre les accords.\nSticker lien : {freebie}",
+          "cta": "Ajouter le lien indiqué dans le sticker."
         }
       ]
     },
@@ -258,6 +290,14 @@
           "objective": "Harmonie : septième mineure",
           "text": "Écran 1 — Ton accord mineur peut sonner autrement\nÉcran 2 — Montrer un extrait de la démonstration : Comparer Lam et Lam7, Rém et Rém7, puis une courte progression originale.\nÉcran 3 — Abonne-toi pour découvrir d’autres couleurs d’accords.",
           "cta": "Abonne-toi pour découvrir d’autres couleurs d’accords."
+        },
+        {
+          "version": 3,
+          "status": "brouillon",
+          "title": "Story · Ton accord mineur peut sonner autrement",
+          "objective": "Harmonie : septième mineure",
+          "text": "Aucun tournage : photo du piano ou fond uni, musique au choix dans Instagram.\n\nÉcran 1 — Quand tu vois Am7 sur une grille, tu sais quoi jouer ?\nSondage : Oui / Pas encore\n\nÉcran 2 — Quel symbole musical te paraît mystérieux ?\nBoîte à questions",
+          "cta": "Inviter à répondre au sticker, sans imposer de message privé."
         }
       ]
     },
@@ -310,6 +350,14 @@
           "objective": "Harmonie : tension et résolution",
           "text": "Écran 1 — Pourquoi cet accord donne envie d’entendre la suite ?\nÉcran 2 — Montrer un extrait de la démonstration : Jouer Si diminué puis Do majeur ; isoler Si–Do et Fa–Mi.\nÉcran 3 — Essaie cette résolution et raconte-moi ce que tu entends.",
           "cta": "Essaie cette résolution et raconte-moi ce que tu entends."
+        },
+        {
+          "version": 3,
+          "status": "brouillon",
+          "title": "Story · Pourquoi cet accord donne envie d’entendre la suite ?",
+          "objective": "Harmonie : tension et résolution",
+          "text": "Aucun tournage : photo du piano ou fond uni, musique au choix dans Instagram.\n\nÉcran 1 — Un accord peut-il créer du suspense ?\nSondage : Oui / Je ne sais pas\n\nÉcran 2 — Quel type d’ambiance aimerais-tu savoir créer au piano ?\nBoîte à questions",
+          "cta": "Inviter à répondre au sticker, sans imposer de message privé."
         }
       ]
     },
@@ -362,6 +410,14 @@
           "objective": "Technique : stabilité avant vitesse",
           "text": "Écran 1 — Pourquoi jouer plus vite ne rend pas ton piano plus fluide ?\nÉcran 2 — Montrer un extrait de la démonstration : Comparer un motif Do–Mi–Sol–Do puis Fa–La–Do–Fa précipité et régulier ; isoler le raccord.\nÉcran 3 — Enregistre cette vidéo pour ta prochaine séance.",
           "cta": "Enregistre cette vidéo pour ta prochaine séance."
+        },
+        {
+          "version": 3,
+          "status": "brouillon",
+          "title": "Story · Pourquoi jouer plus vite ne rend pas ton piano plus fluide ?",
+          "objective": "Technique : stabilité avant vitesse",
+          "text": "Aucun tournage : photo du piano ou fond uni, musique au choix dans Instagram.\n\nÉcran 1 — Tu préfères jouer vite ou jouer sans hésiter ?\nSondage : Vite / Sans hésiter\n\nÉcran 2 — Quel passage te fait toujours ralentir ?\nBoîte à questions",
+          "cta": "Inviter à répondre au sticker, sans imposer de message privé."
         }
       ]
     },
@@ -414,6 +470,14 @@
           "objective": "Structure : cartographier les parties et les répétitions",
           "text": "Photo de la feuille : reconnais-tu les parties de tes morceaux ? Sondage Oui / Pas vraiment.",
           "cta": "Réponds au sondage ou au quiz."
+        },
+        {
+          "version": 3,
+          "status": "brouillon",
+          "title": "Story · Et si tu apprenais ton morceau sur une feuille blanche ?",
+          "objective": "Structure : cartographier les parties et les répétitions",
+          "text": "Aucun tournage : photo du piano ou fond uni, musique au choix dans Instagram.\n\nÉcran 1 — Tu apprends tes morceaux du début à la fin ?\nSondage : Toujours / Par petits blocs\n\nÉcran 2 — Un refrain qui revient trois fois ne s’apprend pas forcément trois fois.\nTexte seul",
+          "cta": "Inviter à répondre au sticker, sans imposer de message privé."
         }
       ]
     },
@@ -466,6 +530,14 @@
           "objective": "Rythme : accents et cycles",
           "text": "Écran 1 — Tu comptes quatre temps mais tu ne sens pas la mesure ?\nÉcran 2 — Montrer un extrait de la démonstration : Jouer Do répété avec accents tous les quatre puis trois temps ; taper les cycles.\nÉcran 3 — Partage cette astuce à un ami pianiste.",
           "cta": "Partage cette astuce à un ami pianiste."
+        },
+        {
+          "version": 3,
+          "status": "brouillon",
+          "title": "Story · Tu comptes quatre temps mais tu ne sens pas la mesure ?",
+          "objective": "Rythme : accents et cycles",
+          "text": "Aucun tournage : photo du piano ou fond uni, musique au choix dans Instagram.\n\nÉcran 1 — Tu sais reconnaître si un morceau est à trois ou quatre temps ?\nSondage : Oui / Pas vraiment\n\nÉcran 2 — Sur quel morceau aimerais-tu mieux comprendre le rythme ?\nBoîte à questions",
+          "cta": "Inviter à répondre au sticker, sans imposer de message privé."
         }
       ]
     },
@@ -518,6 +590,14 @@
           "objective": "Pédagogie : simplifier sans renoncer au morceau",
           "text": "Écran 1 — Ton morceau préféré est-il vraiment trop difficile ?\nÉcran 2 — Montrer un extrait de la démonstration : Jouer une mélodie originale avec arpèges, puis basses seules, puis accords simples.\nÉcran 3 — Donne-moi en commentaire le titre du morceau que tu rêves de jouer.",
           "cta": "Donne-moi en commentaire le titre du morceau que tu rêves de jouer."
+        },
+        {
+          "version": 3,
+          "status": "brouillon",
+          "title": "Story · Ton morceau préféré est-il vraiment trop difficile ?",
+          "objective": "Pédagogie : simplifier sans renoncer au morceau",
+          "text": "Aucun tournage : photo du piano ou fond uni, musique au choix dans Instagram.\n\nÉcran 1 — Quel morceau rêves-tu de jouer mais que tu trouves trop difficile ?\nBoîte à questions\n\nÉcran 2 — Et si tu commençais par une version adaptée à ton niveau ?\nSondage : Bonne idée / Je préfère l’original",
+          "cta": "Inviter à répondre au sticker, sans imposer de message privé."
         }
       ]
     },
@@ -570,6 +650,14 @@
           "objective": "Harmonie : comprendre les accords avec basse indiquée",
           "text": "Quiz : Do/Mi veut dire Do mineur ou Do avec Mi à la basse ? Révéler la réponse en jouant.",
           "cta": "Réponds au sondage ou au quiz."
+        },
+        {
+          "version": 3,
+          "status": "brouillon",
+          "title": "Story · C’est quoi ce symbole bizarre Do/Mi ?",
+          "objective": "Harmonie : comprendre les accords avec basse indiquée",
+          "text": "Aucun tournage : photo du piano ou fond uni, musique au choix dans Instagram.\n\nÉcran 1 — Sur une grille, Do/Mi signifie quoi ?\nSondage : Do mineur / Do avec Mi à la basse\n\nÉcran 2 — Réponse : Do majeur avec Mi à la basse. Envie de comprendre les accords ?\nSticker lien : {freebie}",
+          "cta": "Ajouter le lien indiqué dans le sticker."
         }
       ]
     },
@@ -622,6 +710,14 @@
           "objective": "Méthode : deux approches complémentaires",
           "text": "Écran 1 — Faut-il vraiment choisir entre partition et accords ?\nÉcran 2 — Montrer un extrait de la démonstration : Écrire une phrase originale sur Do puis Fa ; montrer la grille et une variante d’accompagnement.\nÉcran 3 — Dis-moi en commentaire : partition, accords ou les deux ?",
           "cta": "Dis-moi en commentaire : partition, accords ou les deux ?"
+        },
+        {
+          "version": 3,
+          "status": "brouillon",
+          "title": "Story · Faut-il vraiment choisir entre partition et accords ?",
+          "objective": "Méthode : deux approches complémentaires",
+          "text": "Aucun tournage : photo du piano ou fond uni, musique au choix dans Instagram.\n\nÉcran 1 — Tu apprends principalement avec quoi ?\nSondage : Partitions / Grilles d’accords\n\nÉcran 2 — Qu’aimerais-tu savoir faire sans ton support habituel ?\nBoîte à questions",
+          "cta": "Inviter à répondre au sticker, sans imposer de message privé."
         }
       ]
     },
@@ -674,6 +770,14 @@
           "objective": "Coordination : réduire les difficultés",
           "text": "Écran 1 — Tes deux mains se battent au piano ?\nÉcran 2 — Montrer un extrait de la démonstration : Do grave au temps 1, Mi–Sol–Fa–Mi à droite ; isoler les attaques simultanées puis réintroduire les notes.\nÉcran 3 — Décris-moi ton blocage en MP si tu veux qu’on regarde ensemble.",
           "cta": "Décris-moi ton blocage en MP si tu veux qu’on regarde ensemble."
+        },
+        {
+          "version": 3,
+          "status": "brouillon",
+          "title": "Story · Tes deux mains se battent au piano ?",
+          "objective": "Coordination : réduire les difficultés",
+          "text": "Aucun tournage : photo du piano ou fond uni, musique au choix dans Instagram.\n\nÉcran 1 — Tes deux mains se débrouillent seules mais ensemble ça bloque ?\nSondage : Exactement / Ça va\n\nÉcran 2 — Décris-moi le passage qui te pose problème.\nBoîte à questions",
+          "cta": "Inviter à répondre au sticker, sans imposer de message privé."
         }
       ]
     },
@@ -726,6 +830,14 @@
           "objective": "Diagnostic : identifier le besoin réel",
           "text": "Écran 1 — Pourquoi tu bloques quand tu veux improviser ?\nÉcran 2 — Montrer un extrait de la démonstration : Sur Do majeur, repérer Do Mi Sol, taper quatre temps, jouer une phrase libre sans recommencer.\nÉcran 3 — Envoie BLOCAGE en MP et dis-moi lequel te ressemble.",
           "cta": "Envoie BLOCAGE en MP et dis-moi lequel te ressemble."
+        },
+        {
+          "version": 3,
+          "status": "brouillon",
+          "title": "Story · Pourquoi tu bloques quand tu veux improviser ?",
+          "objective": "Diagnostic : identifier le besoin réel",
+          "text": "Aucun tournage : photo du piano ou fond uni, musique au choix dans Instagram.\n\nÉcran 1 — Qu’est-ce qui te bloque le plus pour improviser ?\nSondage : Choisir les notes / Garder le rythme\n\nÉcran 2 — Ou peut-être la peur de te tromper ? Raconte-moi.\nBoîte à questions",
+          "cta": "Inviter à répondre au sticker, sans imposer de message privé."
         }
       ]
     },
@@ -778,6 +890,14 @@
           "objective": "Conversion : personnalisation et accompagnement",
           "text": "Écran 1 — Pourquoi la même méthode ne marche pas pour tout le monde ?\nÉcran 2 — Montrer un extrait de la démonstration : Montrer une grille d’accords puis une courte phrase écrite originale ; jouer les deux approches.\nÉcran 3 — Découvre la présentation dans ma bio et réserve un appel si l’accompagnement te correspond.",
           "cta": "Découvre la présentation dans ma bio et réserve un appel si l’accompagnement te correspond."
+        },
+        {
+          "version": 3,
+          "status": "brouillon",
+          "title": "Story · Pourquoi la même méthode ne marche pas pour tout le monde ?",
+          "objective": "Conversion : personnalisation et accompagnement",
+          "text": "Aucun tournage : photo du piano ou fond uni, musique au choix dans Instagram.\n\nÉcran 1 — Si tu avais un professeur qui t’aide à savoir quoi travailler pendant trois mois, ça changerait quoi ?\nBoîte à questions\n\nÉcran 2 — Mon accompagnement Piano 3D : formation complète et trois mois de suivi personnalisé, 497 €.\nSticker lien : {vsl}",
+          "cta": "Ajouter le lien indiqué dans le sticker."
         }
       ]
     },
