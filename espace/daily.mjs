@@ -1,3 +1,4 @@
+import {mountInstagram} from './instagram-ui.mjs';
 import { STAGES, dayNumber, localDate, newRun, openStore, validateCampaign, resultCounts, newMilestones } from './daily-store.mjs?v=operations-2';
 
 import { STATUSES, FIELDS, validateCatalog, currentVersion, editContent, setContentStatus, resolveContent } from './editorial-model.mjs';
@@ -18,7 +19,7 @@ const esc = v => String(v ?? '').replace(/[&<>"']/g,c => ({'&':'&amp;','<':'&lt;
 const fill = v => String(v ?? '').replace(/\{(vsl|freebie|call|payment)\}/g,(_,k)=>links[k]);
 const node = document.querySelector('#view');
 const notice = document.querySelector('#notice');
-const routes = new Set(['aujourdhui','parcours','prospects','resultats','ressources']);
+const routes = new Set(['aujourdhui','parcours','prospects','resultats','ressources','instagram']);
 const oldTabs = {accueil:'aujourdhui',taches:'aujourdhui',indicateurs:'resultats',notes:'resultats',archives:'ressources'};
 const stageList = [...new Set([...STAGES, 'Qualifié', 'VSL envoyée', 'Masterclass envoyée', 'Appel réalisé'])];
 let store, bundled, catalog, missionBindings, operations;
@@ -350,13 +351,13 @@ function resourcesView() {
     '<p class="hint">Utilise le même profil Chrome pour retrouver tes données locales. La synchronisation entre appareils n’est pas activée.</p></details>';
 }
 const views={aujourdhui:todayView,parcours:parcoursView,prospects:prospectsView,resultats:resultsView,ressources:resourcesView};
-const pageTitles={aujourdhui:'Aujourd’hui',parcours:'Parcours',prospects:'Prospects',resultats:'Résultats',ressources:'Ressources'};
+const pageTitles={aujourdhui:'Aujourd’hui',parcours:'Parcours',prospects:'Prospects',resultats:'Résultats',ressources:'Ressources',instagram:'Instagram'};
 
 function render(focus=false){
   const current=tab();
   document.title='BizPiano · '+pageTitles[current];
   document.querySelectorAll('[data-tab]').forEach(a=>a.dataset.tab===current?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
-  node.innerHTML=views[current]();
+  if(current==='instagram')mountInstagram(node);else node.innerHTML=views[current]();
   if(focus){window.scrollTo(0,0);node.focus({preventScroll:true});}
 }
 async function clipboard(text){
