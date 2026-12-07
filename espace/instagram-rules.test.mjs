@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {matchesKeyword,validateRule,selectRule,buildActions} from './instagram-rules.mjs';
+const rule=validateRule({id:'1',keyword:'ACCORDS',enabled:true,publicReply:'Regarde tes DM',commentDm:'Voici le cours',incomingDm:'Bienvenue',link:'https://example.com/cours'});
+test('case accents punctuation and word boundaries',()=>{assert(matchesKeyword('Les ÁCCORDS !','accords'));assert(!matchesKeyword('désaccords','accords'));assert(!matchesKeyword('accord','accords'));});
+test('comment creates two actions',()=>{assert.deepEqual(buildActions(selectRule([rule],'accords','comment'),'comment'),[{type:'publicReply',text:'Regarde tes DM'},{type:'privateReply',text:'Voici le cours\nhttps://example.com/cours'}]);});
+test('private message uses its own response',()=>{assert.deepEqual(buildActions(selectRule([rule],'accords','message'),'message'),[{type:'messageReply',text:'Bienvenue\nhttps://example.com/cours'}]);});
+test('disabled and unmatched rules do nothing',()=>{assert.equal(selectRule([{...rule,enabled:false}],'accords','comment'),null);assert.equal(selectRule([rule],'bonjour','message'),null);});
+test('longest phrase wins',()=>{const longer={...rule,id:'2',keyword:'accords jazz'};assert.equal(selectRule([rule,longer],'accords jazz','comment').id,'2');});
+test('reject invalid links and empty rules',()=>{assert.throws(()=>validateRule({...rule,link:'javascript:alert(1)'}));assert.throws(()=>validateRule({keyword:'piano'}));});
