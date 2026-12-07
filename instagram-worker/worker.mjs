@@ -1,3 +1,4 @@
+import {sendAction} from './meta.mjs';
 import {validateRule,tokens,selectRule,buildActions} from '../espace/instagram-rules.mjs';
 const json=(v,status=200)=>Response.json(v,{status,headers:{'Cache-Control':'no-store'}});
 const enc=new TextEncoder();
@@ -29,11 +30,15 @@ export function events(payload,account){
   return out;
 }
 async function rules(db){return (await db.prepare('SELECT config FROM rules ORDER BY id').all()).results.map(r=>validateRule(JSON.parse(r.config)));}
-async function simulate(env,payload){
+async function processEvents(env,payload){
   const configured=await rules(env.DB);
   for(const event of events(payload,env.IG_ACCOUNT_ID)){
     for(const action of buildActions(selectRule(configured,event.text,event.type),event.type)){
-      await env.DB.prepare("INSERT OR IGNORE INTO deliveries(event_id,action,status) VALUES (?,?,'simulated')").bind(event.id,action.type).run();
+      const claim=await env.DB.prepare("INSERT OR IGNORE INTO deliveries(event_id,action,status) VALUES (?,?,'pending')").bind(event.id,action.type).run();
+      if(claim.meta.changes!==1)continue;
+      let status;
+      try{status=await sendAction(env,event,action);}catch{status='failed';}
+      await env.DB.prepare('UPDATE deliveries SET status=? WHERE event_id=? AND action=?').bind(status,event.id,action.type).run();
     }
   }
 }
@@ -50,7 +55,7 @@ export default {async fetch(request,env){
       const raw=await request.arrayBuffer();
       if(raw.byteLength>1024*1024)return json({error:'Too large'},413);
       if(!await signed(raw,request.headers.get('x-hub-signature-256'),env.META_APP_SECRET))return json({error:'Forbidden'},403);
-      await simulate(env,JSON.parse(new TextDecoder().decode(raw)));
+      await processEvents(env,JSON.parse(new TextDecoder().decode(raw)));
       return json({ok:true});
     }
     if(!env.ADMIN_TOKEN||!await equal(request.headers.get('Authorization')||'','Bearer '+env.ADMIN_TOKEN))return json({error:'Unauthorized'},401);
