@@ -42,7 +42,7 @@ async function processEvents(env,payload){
     }
   }
 }
-export default {async fetch(request,env){
+async function handle(request,env){
   const url=new URL(request.url);
   try{
     if(url.pathname==='/webhook'){
@@ -74,4 +74,15 @@ export default {async fetch(request,env){
     if(url.pathname==='/api/history'&&request.method==='GET')return json((await env.DB.prepare('SELECT event_id,action,status,created_at FROM deliveries ORDER BY created_at DESC LIMIT 100').all()).results);
     return json({error:'Not found'},404);
   }catch{return json({error:'Request failed'},500);}
+}
+export default {async fetch(request,env){
+ const origin=request.headers.get('Origin');
+ const allowed=Boolean(origin&&env.CRM_ORIGIN&&origin===env.CRM_ORIGIN);
+ if(request.method==='OPTIONS'){
+   if(!allowed)return json({error:'Forbidden'},403);
+   return new Response(null,{status:204,headers:{'Access-Control-Allow-Origin':origin,'Access-Control-Allow-Methods':'GET,PUT,DELETE,OPTIONS','Access-Control-Allow-Headers':'Authorization,Content-Type','Vary':'Origin'}});
+ }
+ const response=await handle(request,env);
+ if(allowed){response.headers.set('Access-Control-Allow-Origin',origin);response.headers.set('Vary','Origin');}
+ return response;
 }};
